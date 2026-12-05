@@ -106,6 +106,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .opt{background:#fff;border-radius:26px;flex:0 1 28%;max-height:84%;aspect-ratio:1;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-size:clamp(22px,4vw,46px);font-weight:800;color:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.12);transition:transform .15s}
 .opt svg{width:72%;max-height:62%;height:auto}
+.opt.txt{font-size:clamp(17px,3.6vw,38px);line-height:1.25;padding:6px}
 .opt.big-num{font-size:clamp(60px,12vw,150px);color:var(--teal)}
 .opt.right{background:#d8f7dc;animation:yay .6s}
 .opt.wrong{animation:shake .4s}
@@ -311,7 +312,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.7.0';
+const VERSION='0.7.1';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -753,6 +754,27 @@ LESSONS[2]={id:'l3',title:'الوضوء',em:'💧',open:true,badge:'نجمة ا�
   {t:'reward',text:'صح! 🌟 عرفنا إزاي نتوضى.'}
  ]};
 
+/* ===== side-view poses for everyday scenes (shoes on) ===== */
+Object.assign(W2,{
+  legs(mode,pc='#2f4b7c'){
+    const shoe=(x,y)=>`<ellipse cx="${x+4}" cy="${y}" rx="11" ry="5" fill="#fff" stroke="#cfd8e3" stroke-width="2"/>`;
+    const seg=(pts)=>`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="${pc}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(mode==='walk')return seg([[0,-44],[-6,-24],[-14,-6]])+shoe(-16,-3)+seg([[2,-44],[10,-24],[16,-6]])+shoe(16,-3);
+    if(mode==='sit')return seg([[-2,-44],[22,-44],[24,-8]])+shoe(24,-4)+seg([[2,-42],[28,-42],[31,-8]])+shoe(31,-4);
+    return seg([[-3,-44],[-3,-6]])+shoe(-3,-3)+seg([[4,-44],[4,-6]])+shoe(4,-3);
+  },
+  boy2(p){const sk2='#e3b48a';
+    const far=W2.arm([0,-84],p.f,sk2,'#3d8bd0'),near=W2.arm([4,-84],p.n,SK,'#4fa3e3');
+    return `<g class="bob">${W2.legs(p.legs||'stand')}${far}<rect x="-16" y="-92" width="32" height="52" rx="12" fill="#4fa3e3"/><rect x="-10" y="-70" width="20" height="6" rx="3" fill="#f5b62e"/><circle cx="2" cy="-116" r="25" fill="${SK}"/><path d="M-24-110 Q-26-144 4-142 Q24-141 27-122 Q14-130 2-128 Q-6-122-10-112 Q-16-104-24-110Z" fill="#3b2414"/><ellipse cx="-6" cy="-114" rx="4" ry="7" fill="${sk2}"/>${p.hold||''}${near}</g>`},
+  girl2(p){const sk2='#e3b48a',dress='#f27aa5',hj='#7e57c2';
+    const far=W2.arm([0,-84],p.f,sk2,'#d9608c'),near=W2.arm([4,-84],p.n,SK,dress);
+    return `<g class="bob"><ellipse cx="-2" cy="-3" rx="10" ry="5" fill="#5a4636"/><ellipse cx="10" cy="-3" rx="10" ry="5" fill="#5a4636"/>${far}<path d="M-16 -92 Q2 -98 18 -92 L26 -6 H-24Z" fill="${dress}"/><path d="M-28 -104 Q-30 -146 4 -146 Q34 -146 32 -112 Q30 -84 6 -82 Q-20 -82 -28 -104Z" fill="${hj}"/><path d="M-26 -100 Q-34 -80 -18 -74 L-8 -86Z" fill="${hj}"/><ellipse cx="10" cy="-114" rx="17" ry="20" fill="${SK}"/>${near}</g>`},
+  chair(){return `<rect x="-26" y="-42" width="44" height="8" rx="3" fill="#a06b38"/><rect x="-26" y="-104" width="7" height="66" rx="3" fill="#8b5a2b"/><rect x="-24" y="-34" width="6" height="34" fill="#8b5a2b"/><rect x="10" y="-34" width="6" height="34" fill="#8b5a2b"/>`},
+  sideTable(){return `<rect x="34" y="-64" width="96" height="8" rx="3" fill="#a06b38"/><rect x="40" y="-56" width="6" height="56" fill="#8b5a2b"/><rect x="118" y="-56" width="6" height="56" fill="#8b5a2b"/>`},
+  doorAjar(){return `<rect x="70" y="-160" width="70" height="160" fill="#d9c49a"/><rect x="78" y="-152" width="54" height="152" fill="#fff6c8"/><rect x="78" y="-152" width="54" height="152" fill="url(#roomLight)"/><path d="M132 -152 L150 -160 L150 6 L132 0Z" fill="#8b5a2b"/><path d="M135 -140 L147 -145 L147 -86 L135 -82Z" fill="#a06b38"/><path d="M135 -70 L147 -74 L147 -14 L135 -10Z" fill="#a06b38"/><circle cx="137" cy="-78" r="2.5" fill="#f5b62e"/><rect x="60" y="0" width="90" height="5" rx="2" fill="#c46b52"/>`}
+});
+A.side=function(inner,tx=300,ty=385,s=1.9){return `<defs><linearGradient id="roomLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity=".6"/></linearGradient></defs><g transform="translate(${tx} ${ty}) scale(${s})">${inner}</g>`};
+
 /* ================= Lesson: بسم الله ================= */
 Object.assign(A,{
   bubble(x,y,txt='بِسْمِ ٱللَّهِ',w=190,d=0){return `<g class="popin" style="animation-delay:${d}s"><path d="M${x-w/2} ${y-38} h${w} a18 18 0 0 1 18 18 v40 a18 18 0 0 1 -18 18 h${-w/2+34} l-22 24 l2 -24 h${-w/2+20-34} a18 18 0 0 1 -18 -18 v-40 a18 18 0 0 1 18 -18Z" fill="#fff" stroke="#25a59c" stroke-width="4"/><text x="${x+9}" y="${y+12}" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="44" fill="#1b6f6a">${txt}</text></g>`},
@@ -781,13 +803,13 @@ LESSONS.splice(2,0,{id:'bism',title:'بسم الله',em:'🤲',open:true,badge:
    art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+`<g class="popin"><rect x="150" y="110" width="500" height="150" rx="30" fill="#1b6f6a"/><rect x="164" y="124" width="472" height="122" rx="22" fill="#fff8e6"/></g><text x="400" y="210" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="54" fill="#1b6f6a">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</text>`+A.ground('#e9d8b0','#dcc596')},
   {t:'scene',text:'قبل ما <b class="hl">ناكل</b> نقول: بسم الله 🍽️ وناكل بإيدنا <b class="hl">اليمين</b>.<span class="hadith">«يا غُلامُ، سَمِّ اللهَ، وكُلْ بيَمِينِكَ، وكُلْ مِمَّا يَلِيكَ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
    say:'قبل ما ناكل نقول: بسم الله، وناكل بإيدنا اليمين. والنبي صلى الله عليه وسلم قال: يا غلام، سمِّ الله، وكُل بيمينك، وكُل مما يليك.',
-   art:()=>roomBg()+A.kid(400,390,'boy',1.25)+A.table(400,300)+A.plateFood(400,290,1.3)+A.bubble(560,150)},
+   art:()=>roomBg()+A.side(W2.chair()+W2.boy2({legs:'sit',n:[24,-106],f:[46,-66],hold:''})+W2.sideTable()+A.plateFood(80,-70,.42)+'<g transform="translate(22 -110) rotate(-30)"><rect x="-2" y="-2" width="20" height="4" rx="2" fill="#b0bec5"/><ellipse cx="22" cy="0" rx="6" ry="4" fill="#b0bec5"/></g>',260,385,1.7)+A.bubble(440,95)},
   {t:'scene',text:'وقبل ما <b class="hl">نشرب</b> نقول: بسم الله 🥛',
-   art:()=>roomBg()+A.kid(360,410,'girl',1.35)+A.cup(406,365,1.25)+A.bubble(560,140)},
+   art:()=>roomBg()+A.side(W2.girl2({n:[26,-104],f:[8,-60]})+A.cup(28,-100,.5),330,385,1.7)+A.bubble(510,95)},
   {t:'scene',text:'ولما <b class="hl">ندخل البيت</b> نقول: بسم الله 🚪',
-   art:()=>roomBg()+A.door(470,380)+A.kid(270,410,'boy',1.3,true)+A.bubble(250,120)},
+   art:()=>roomBg()+A.side(W2.doorAjar()+W2.boy2({legs:'walk',n:[50,-82],f:[-18,-56]}),330,385,1.7)+A.bubble(170,95)},
   {t:'scene',text:'ولما نمسك أي حاجة، أو نبدأ أي حاجة نعملها… نقول: <b class="hl">بسم الله</b> ✏️',
-   art:()=>roomBg()+A.desk(470,300)+A.kid(250,410,'girl',1.3)+A.bubble(250,120)},
+   art:()=>roomBg()+A.side(W2.girl2({n:[48,-64],f:[4,-58]})+W2.sideTable()+'<rect x="58" y="-70" width="40" height="6" rx="2" fill="#fff" stroke="#cfd8dc"/><g transform="translate(52 -67)"><rect x="-14" y="-2" width="26" height="4" rx="1" fill="#f5b62e"/><path d="M12 -2 L17 0 L12 2Z" fill="#f2c9a0"/></g>',300,385,1.7)+A.bubble(480,95)},
   {t:'scene',text:'يلا نفتكر: بسم الله قبل <span class="w" style="animation-delay:.3s">الأكل،</span> <span class="w" style="animation-delay:1.3s">والشرب،</span> <span class="w" style="animation-delay:2.3s">ولما ندخل البيت،</span> <span class="w" style="animation-delay:3.3s">وقبل أي حاجة نعملها</span> 🤲',
    art:()=>A.sky('#d8f3ef','#ffffff')+BITEMS.map((b,i)=>{const x=595-i*130;return `<g class="seqhl" style="animation-delay:${.3+i}s"><circle cx="${x}" cy="210" r="60" fill="#fff" stroke="#25a59c" stroke-width="6"/><foreignObject x="${x-48}" y="${170}" width="96" height="80">${BI[b.k].replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="80"')}</foreignObject><text x="${x}" y="310" text-anchor="middle" font-size="21" font-weight="800" fill="#1b6f6a" font-family="Baloo Bhaijaan 2,sans-serif">${i===3?'أي حاجة':i===2?'البيت':b.n}</text></g>`}).join('')},
   {t:'tap',text:'يلا نلمس كل حاجة… ونقول قبلها <b class="hl">بسم الله</b> 👆',itemCls:'pillar wstep',
@@ -925,7 +947,7 @@ async function renderStep(){
   else if(s.t==='choose'){
     const order=s.opts.map((o,i)=>i).sort(()=>Math.random()-.5);
     stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">${s.bg()}</svg>
-      <div class="game">${order.map(i=>`<button class="opt ${s.cls||''}" data-i="${i}">${s.opts[i].h}</button>`).join('')}</div>`;
+      <div class="game">${order.map(i=>`<button class="opt ${s.cls||''} ${(!/</.test(s.opts[i].h)&&s.opts[i].h.length>6)?'txt':''}" data-i="${i}">${s.opts[i].h}</button>`).join('')}</div>`;
     let tries=0;
     stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
       if(stepDone)return;

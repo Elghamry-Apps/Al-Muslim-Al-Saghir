@@ -311,7 +311,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.5.0';
+const VERSION='0.5.1';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -665,36 +665,81 @@ Object.assign(A,{
     return `<g transform="translate(400 435) scale(2.05)">${kid}${g}</g>`;
   }
 });
+/* ===== Lesson 3 v2: side-view boy at a sink — barefoot, trousers rolled up ===== */
+const W2={
+  arm(S,H,col,sleeve){const L1=25,L2=25;let dx=H[0]-S[0],dy=H[1]-S[1],d=Math.hypot(dx,dy);
+    if(d>L1+L2-1){const k=(L1+L2-1)/d;H=[S[0]+dx*k,S[1]+dy*k];dx*=k;dy*=k;d=L1+L2-1}
+    const a=d/2,h=Math.sqrt(Math.max(0,L1*L1-a*a)),mx=S[0]+dx/2,my=S[1]+dy/2;
+    let px=-dy/d,py=dx/d;if(py<0){px=-px;py=-py} // bend the elbow downwards
+    const E=[mx+px*h,my+py*h];
+    return `<path d="M${S[0]} ${S[1]} L${E[0]} ${E[1]} L${H[0]} ${H[1]}" stroke="${col}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      +`<path d="M${S[0]} ${S[1]} L${S[0]+(E[0]-S[0])*.55} ${S[1]+(E[1]-S[1])*.55}" stroke="${sleeve}" stroke-width="15" stroke-linecap="round"/>`
+      +`<circle cx="${H[0]}" cy="${H[1]}" r="7" fill="${col}"/>`},
+  leg(x,lift){ // trousers rolled to mid-calf, bare foot pointing right
+    if(lift){const K=[x+16,-34],F=[x+40,-18];
+      return `<path d="M${x} -44 L${K[0]} ${K[1]}" stroke="#2f4b7c" stroke-width="15" stroke-linecap="round"/><path d="M${K[0]} ${K[1]} L${K[0]+8} ${K[1]+4}" stroke="#4a6aa5" stroke-width="16"/><path d="M${K[0]+6} ${K[1]+3} L${F[0]} ${F[1]}" stroke="${SK}" stroke-width="10" stroke-linecap="round"/><ellipse cx="${F[0]+6}" cy="${F[1]+2}" rx="10" ry="4.5" fill="${SK}" transform="rotate(25 ${F[0]+6} ${F[1]+2})"/>`}
+    return `<rect x="${x-7}" y="-46" width="14" height="30" rx="5" fill="#2f4b7c"/><rect x="${x-8}" y="-19" width="16" height="6" rx="3" fill="#4a6aa5"/><rect x="${x-5}" y="-14" width="10" height="12" rx="4" fill="${SK}"/><ellipse cx="${x+5}" cy="-2" rx="10" ry="4" fill="${SK}"/>`},
+  boy(p){ // p: {n:[x,y] near hand, f:[x,y] far hand, lean, lift}
+    const lean=p.lean||0, sk2='#e3b48a';
+    const far=W2.arm([0,-84],p.f,sk2,'#3d8bd0'), near=W2.arm([4,-84],p.n,SK,'#4fa3e3');
+    const upper=`<g transform="rotate(${lean} 0 -44)">${far}<rect x="-16" y="-92" width="32" height="52" rx="12" fill="#4fa3e3"/><rect x="-10" y="-70" width="20" height="6" rx="3" fill="#f5b62e"/><circle cx="2" cy="-116" r="25" fill="${SK}"/><path d="M-24-110 Q-26-144 4-142 Q24-141 27-122 Q14-130 2-128 Q-6-122-10-112 Q-16-104-24-110Z" fill="#3b2414"/><ellipse cx="-6" cy="-114" rx="4" ry="7" fill="${sk2}"/>${near}</g>`;
+    return `<g class="bob">${W2.leg(-4,false)}${W2.leg(5,!!p.lift)}${upper}</g>`;},
+  sink(){return `<rect x="58" y="-40" width="16" height="40" rx="4" fill="#e6eef3"/><path d="M36 -56 H100 Q98 -36 68 -34 Q38 -36 36 -56Z" fill="#f4f8fa" stroke="#b9cbd6" stroke-width="2.5"/><rect x="34" y="-60" width="68" height="6" rx="3" fill="#dfe9ef" stroke="#b9cbd6" stroke-width="1.5"/><rect x="88" y="-86" width="6" height="28" rx="2" fill="#a7b4bf"/><path d="M91 -86 Q91 -94 82 -94 H70 V-88 H82 Q85 -88 85 -84" fill="#b8c2cc"/><rect x="84" y="-96" width="12" height="5" rx="2" fill="#ef476f"/>`},
+  footTap(){return `<rect x="88" y="-40" width="6" height="40" fill="#a7b4bf"/><path d="M91 -40 Q91 -46 82 -46 H62 V-40 H82 Q85 -40 85 -36" fill="#b8c2cc"/><rect x="84" y="-48" width="12" height="5" rx="2" fill="#ef476f"/><ellipse cx="62" cy="0" rx="22" ry="4" fill="#9fc6d8"/>`},
+  stream(x,y1,y2){return `<rect x="${x-1.2}" y="${y1}" width="2.4" height="${y2-y1}" fill="#7cc8ff" opacity=".9"/>`+[0,.5,1].map(d=>`<g class="drip" style="animation-delay:${d}s"><path transform="translate(${x} ${y2}) scale(.32)" d="M0-9 C5-2 7 3 0 8 C-7 3-5-2 0-9Z" fill="#4fb3f0"/></g>`).join('')},
+  drops(pts){return pts.map(([x,y],i)=>`<g class="drip" style="animation-delay:${i*.45}s"><path transform="translate(${x} ${y}) scale(.4)" d="M0-9 C5-2 7 3 0 8 C-7 3-5-2 0-9Z" fill="#4fb3f0"/></g>`).join('')}
+};
+const WP={
+  rest:{n:[8,-38],f:[0,-40]},
+  hands:{n:[49,-66],f:[53,-64]},
+  mouth:{n:[30,-104],f:[33,-102]},
+  face:{n:[26,-118],f:[24,-112]},
+  arms:{n:[52,-67],f:[34,-70]},
+  head:{n:[10,-146],f:[-8,-144]},
+  feet:{n:[44,-28],f:[38,-30],lean:28,lift:true}
+};
+A.wScene=function(pose,{tap='sink',flow=true}={}){
+  const p=WP[pose];let water='';
+  if(tap==='sink'&&flow){const hit=(pose==='hands'||pose==='arms')?-70:-54;water=W2.stream(51,-87,hit)+(hit<-60?W2.drops([[46,-60],[56,-58]]):'');}
+  if(tap==='foot'&&flow)water=W2.stream(63,-39,-20)+W2.drops([[56,-12],[70,-10]]);
+  let extra='';
+  if(pose==='mouth')extra=W2.drops([[34,-98],[28,-94]]);
+  if(pose==='face')extra=W2.drops([[30,-108],[20,-104],[36,-112]]);
+  if(pose==='head')extra=W2.drops([[16,-140],[-2,-138]]);
+  const tapArt=tap==='sink'?`<g transform="translate(-20 0)">${W2.sink()}</g>`:W2.footTap();
+  return `<g transform="translate(290 438) scale(2.15)"><ellipse cx="30" cy="2" rx="80" ry="6" fill="#000" opacity=".08"/>${tapArt}${W2.boy(p)}${water}${extra}</g>`;
+};
+
 const WSTEPS=[{k:'hands',n:'إيدينا'},{k:'mouth',n:'بُقّنا ومناخيرنا'},{k:'face',n:'وشّنا'},{k:'arms',n:'دراعاتنا'},{k:'head',n:'راسنا وودانّا'},{k:'feet',n:'رجلينا'}];
 const wBg=()=>A.sky('#e0f4ff','#ffffff')+`<rect y="395" width="800" height="60" fill="#cfe8f3"/>`+[...Array(8)].map((_,i)=>`<rect x="${i*100}" y="395" width="98" height="60" fill="none" stroke="#b5d8e8" stroke-width="2"/>`).join('');
 LESSONS[2]={id:'l3',title:'الوضوء',em:'💧',open:true,badge:'نجمة الوضوء',
  steps:[
   {t:'scene',text:'السلام عليكم 👋 النهارده هنتعلم إزاي <b class="hl">نتوضى</b> 💧',
-   art:()=>wBg()+A.faucet(650,250)+A.kid(330,440,'boy',1.6,true)+A.drop(560,120,0,1.2)+A.drop(180,160,.6,1)},
+   art:()=>wBg()+A.wScene('rest')},
   {t:'scene',text:'قبل ما نصلي لازم <b class="hl">نتوضى</b>، عشان نبقى طاهرين ونضاف ✨',
-   art:()=>wBg()+A.sparkles()+A.mosque(560,390,.8,'#f3dfb3')+A.kid(260,440,'boy',1.4)+A.drop(380,150,0,1.3)+A.drop(430,200,.5,1)},
+   art:()=>wBg()+A.sparkles()+A.mosque(640,330,.55,'#f3dfb3')+A.wScene('rest',{flow:false})},
   {t:'scene',text:'الأول ننوي في قلبنا، ونقول: <b class="hl">بسم الله</b>',
-   art:()=>wBg()+`<g class="popin"><rect x="250" y="40" width="300" height="110" rx="26" fill="#fff" stroke="#f5b62e" stroke-width="6"/></g><text x="400" y="118" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="60" fill="#1b6f6a" class="glow">بِسْمِ ٱللَّهِ</text>`+A.heart(640,250,1.3)+A.kid(400,440,'boy',1.3)},
+   art:()=>wBg()+`<g class="popin"><rect x="250" y="40" width="300" height="110" rx="26" fill="#fff" stroke="#f5b62e" stroke-width="6"/></g><text x="400" y="118" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="60" fill="#1b6f6a" class="glow">بِسْمِ ٱللَّهِ</text>`+A.wScene('rest',{flow:false})},
   {t:'scene',text:'نغسل <b class="hl">إيدينا</b> تلات مرات 🖐️',
-   art:()=>wBg()+A.counter(3)+A.wuduKid([[33,-34,14],[-41,-36,14]])},
+   art:()=>wBg()+A.counter(3)+A.wScene('hands')},
   {t:'scene',text:'نمضمض <b class="hl">بُقّنا</b>، وننضّف <b class="hl">مناخيرنا</b> بالمية… تلات مرات 💦',
-   art:()=>wBg()+A.counter(3)+A.wuduKid([[0,-106,16,12]])},
+   art:()=>wBg()+A.counter(3)+A.wScene('mouth')},
   {t:'scene',text:'نغسل <b class="hl">وشّنا</b> تلات مرات',
-   art:()=>wBg()+A.counter(3)+A.wuduKid([[0,-114,30,30]])},
+   art:()=>wBg()+A.counter(3)+A.wScene('face')},
   {t:'scene',text:'نغسل <b class="hl">دراعنا اليمين</b> لحد الكوع تلات مرات، وبعدين <b class="hl">الشمال</b>',
-   art:()=>wBg()+A.counter(3)+A.wuduKid([[-36,-62,13,30],[34,-62,13,30]],true)},
+   art:()=>wBg()+A.counter(3)+A.wScene('arms')},
   {t:'scene',text:'نمسح على <b class="hl">راسنا</b> مرة واحدة، ونمسح <b class="hl">ودانّا</b> 👂',
-   art:()=>wBg()+A.counter(1)+A.wuduKid([[0,-145,28,12],[-30,-118,7,10],[30,-118,7,10]])},
+   art:()=>wBg()+A.counter(1)+A.wScene('head',{flow:false})},
   {t:'scene',text:'نغسل <b class="hl">رجلنا اليمين</b> لحد الكعب تلات مرات، وبعدين <b class="hl">الشمال</b>',
-   art:()=>wBg()+A.counter(3)+A.wuduKid([[-11,-6,13,10],[11,-6,13,10]],true)},
+   art:()=>wBg()+A.counter(3)+A.wScene('feet',{tap:'foot'})},
   {t:'scene',text:'خلصنا الوضوء 🎉 ونقول:<span class="hadith">«أشهدُ أن لا إلهَ إلا اللهُ وحدَه لا شريكَ له، وأشهدُ أنَّ محمدًا عبدُه ورسولُه»</span><span class="hsrc">رواه مسلم</span>',
    say:'خلصنا الوضوء! ونقول: أشهدُ أن لا إلهَ إلا اللهُ وحدَه لا شريكَ له، وأشهدُ أنَّ محمدًا عبدُه ورسولُه.',
-   art:()=>wBg()+A.sparkles()+A.kid(400,440,'boy',1.6,true)+A.heart(560,140,1.2)+A.heart(240,170,.9)},
+   art:()=>wBg()+A.sparkles()+A.wScene('rest',{flow:false})+A.heart(600,130,1.2)+A.heart(200,150,.9)},
   {t:'scene',text:'يلا نفتكر: <span class="w" style="animation-delay:.3s">إيدينا،</span> <span class="w" style="animation-delay:1.3s">بُقّنا ومناخيرنا،</span> <span class="w" style="animation-delay:2.3s">وشّنا،</span> <span class="w" style="animation-delay:3.3s">دراعاتنا،</span> <span class="w" style="animation-delay:4.3s">راسنا وودانّا،</span> <span class="w" style="animation-delay:5.3s">رجلينا</span> 💧',
    art:()=>wBg()+WSTEPS.map((w,i)=>{const x=650-i*100+(i>2?0:0),y=i<3?150:310,xx=i<3?600-i*200:600-(i-3)*200;
      return `<g class="seqhl" style="animation-delay:${.3+i}s"><circle cx="${xx}" cy="${y}" r="62" fill="#fff" stroke="#4fb3f0" stroke-width="5"/><g transform="translate(${xx} ${y-6}) scale(.95)">${WI[w.k]}</g><circle cx="${xx+46}" cy="${y-46}" r="18" fill="#1b6f6a"/><text x="${xx+46}" y="${y-37}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">${AR(i+1)}</text></g>`}).join('')},
   {t:'scene',text:'ومنسرفش في المية 💧 نقفل <b class="hl">الحنفية</b> كويس.',
-   art:()=>wBg()+A.faucet(560,250,false)+`<g class="popin"><circle cx="560" cy="290" r="40" fill="#5cbf6a"/><path d="M540 290 l14 14 l26 -28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`+A.kid(280,440,'boy',1.4,true)},
+   art:()=>wBg()+A.wScene('rest',{flow:false})+`<g class="popin"><circle cx="620" cy="150" r="40" fill="#5cbf6a"/><path d="M600 150 l14 14 l26 -28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`},
   {t:'tap',ordered:true,text:'يلا نتوضى بالترتيب 💧 ندوس على كل خطوة',itemCls:'pillar wstep',
    items:WSTEPS.map((w,i)=>({n:w.n,say:w.n,cap:`<b class="hl">${w.n}</b> 💧`,x:8+(i%3)*31,y:i<3?6:52,svg:wIcon(w.k)+`<span>${w.n}</span>`})),
    done:'صح! كده اتوضينا 🎉',bg:()=>wBg()},

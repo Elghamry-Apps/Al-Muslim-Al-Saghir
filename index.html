@@ -312,7 +312,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.7.2';
+const VERSION='0.7.3';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -824,6 +824,8 @@ LESSONS.splice(2,0,{id:'bism',title:'بسم الله',em:'🤲',open:true,badge:
   {t:'reward',text:'صح! 🌟 هنقول بسم الله قبل كل حاجة.'}
  ]});
 
+/* order: مين ربنا ← بسم الله (+ adab lessons) ← أركان الإسلام ← الوضوء ← الصلاة */
+{const i=LESSONS.findIndex(l=>l.id==='l2');const [x]=LESSONS.splice(i,1);LESSONS.splice(LESSONS.findIndex(l=>l.id==='bism')+1,0,x);}
 /* ================= Navigation ================= */
 const history_=[];
 function show(id,push=true){

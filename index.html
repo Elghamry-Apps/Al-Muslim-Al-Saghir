@@ -312,7 +312,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.7.1';
+const VERSION='0.7.2';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -773,7 +773,7 @@ Object.assign(W2,{
   sideTable(){return `<rect x="34" y="-64" width="96" height="8" rx="3" fill="#a06b38"/><rect x="40" y="-56" width="6" height="56" fill="#8b5a2b"/><rect x="118" y="-56" width="6" height="56" fill="#8b5a2b"/>`},
   doorAjar(){return `<rect x="70" y="-160" width="70" height="160" fill="#d9c49a"/><rect x="78" y="-152" width="54" height="152" fill="#fff6c8"/><rect x="78" y="-152" width="54" height="152" fill="url(#roomLight)"/><path d="M132 -152 L150 -160 L150 6 L132 0Z" fill="#8b5a2b"/><path d="M135 -140 L147 -145 L147 -86 L135 -82Z" fill="#a06b38"/><path d="M135 -70 L147 -74 L147 -14 L135 -10Z" fill="#a06b38"/><circle cx="137" cy="-78" r="2.5" fill="#f5b62e"/><rect x="60" y="0" width="90" height="5" rx="2" fill="#c46b52"/>`}
 });
-A.side=function(inner,tx=300,ty=385,s=1.9){return `<defs><linearGradient id="roomLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity=".6"/></linearGradient></defs><g transform="translate(${tx} ${ty}) scale(${s})">${inner}</g>`};
+A.side=function(inner,tx=300,ty=385,s=1.9,flip=false){return `<defs><linearGradient id="roomLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity=".6"/></linearGradient></defs><g transform="translate(${tx} ${ty}) scale(${flip?-s:s} ${s})">${inner}</g>`};
 
 /* ================= Lesson: بسم الله ================= */
 Object.assign(A,{
@@ -803,13 +803,13 @@ LESSONS.splice(2,0,{id:'bism',title:'بسم الله',em:'🤲',open:true,badge:
    art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+`<g class="popin"><rect x="150" y="110" width="500" height="150" rx="30" fill="#1b6f6a"/><rect x="164" y="124" width="472" height="122" rx="22" fill="#fff8e6"/></g><text x="400" y="210" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="54" fill="#1b6f6a">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</text>`+A.ground('#e9d8b0','#dcc596')},
   {t:'scene',text:'قبل ما <b class="hl">ناكل</b> نقول: بسم الله 🍽️ وناكل بإيدنا <b class="hl">اليمين</b>.<span class="hadith">«يا غُلامُ، سَمِّ اللهَ، وكُلْ بيَمِينِكَ، وكُلْ مِمَّا يَلِيكَ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
    say:'قبل ما ناكل نقول: بسم الله، وناكل بإيدنا اليمين. والنبي صلى الله عليه وسلم قال: يا غلام، سمِّ الله، وكُل بيمينك، وكُل مما يليك.',
-   art:()=>roomBg()+A.side(W2.chair()+W2.boy2({legs:'sit',n:[24,-106],f:[46,-66],hold:''})+W2.sideTable()+A.plateFood(80,-70,.42)+'<g transform="translate(22 -110) rotate(-30)"><rect x="-2" y="-2" width="20" height="4" rx="2" fill="#b0bec5"/><ellipse cx="22" cy="0" rx="6" ry="4" fill="#b0bec5"/></g>',260,385,1.7)+A.bubble(440,95)},
+   art:()=>roomBg()+A.side(W2.chair()+W2.boy2({legs:'sit',n:[36,-100],f:[50,-66],hold:'<path d="M38 -99 L29 -105" stroke="#9eaab3" stroke-width="3" stroke-linecap="round"/><ellipse cx="26" cy="-106" rx="5" ry="3" fill="#b0bec5" transform="rotate(-20 26 -106)"/><circle cx="26" cy="-108" r="1.6" fill="#fff3d6"/>'})+W2.sideTable()+A.plateFood(84,-70,.42),540,385,1.7,true)+A.bubble(330,95)},
   {t:'scene',text:'وقبل ما <b class="hl">نشرب</b> نقول: بسم الله 🥛',
-   art:()=>roomBg()+A.side(W2.girl2({n:[26,-104],f:[8,-60]})+A.cup(28,-100,.5),330,385,1.7)+A.bubble(510,95)},
+   art:()=>roomBg()+A.side(W2.girl2({n:[26,-104],f:[8,-60]})+A.cup(28,-100,.5),470,385,1.7,true)+A.bubble(300,95)},
   {t:'scene',text:'ولما <b class="hl">ندخل البيت</b> نقول: بسم الله 🚪',
-   art:()=>roomBg()+A.side(W2.doorAjar()+W2.boy2({legs:'walk',n:[50,-82],f:[-18,-56]}),330,385,1.7)+A.bubble(170,95)},
+   art:()=>roomBg()+A.side(W2.doorAjar()+W2.boy2({legs:'walk',n:[50,-82],f:[-4,-50]}),330,385,1.7)+A.bubble(170,95)},
   {t:'scene',text:'ولما نمسك أي حاجة، أو نبدأ أي حاجة نعملها… نقول: <b class="hl">بسم الله</b> ✏️',
-   art:()=>roomBg()+A.side(W2.girl2({n:[48,-64],f:[4,-58]})+W2.sideTable()+'<rect x="58" y="-70" width="40" height="6" rx="2" fill="#fff" stroke="#cfd8dc"/><g transform="translate(52 -67)"><rect x="-14" y="-2" width="26" height="4" rx="1" fill="#f5b62e"/><path d="M12 -2 L17 0 L12 2Z" fill="#f2c9a0"/></g>',300,385,1.7)+A.bubble(480,95)},
+   art:()=>roomBg()+A.side(W2.girl2({n:[48,-64],f:[4,-58]})+W2.sideTable()+'<rect x="58" y="-70" width="40" height="6" rx="2" fill="#fff" stroke="#cfd8dc"/><g transform="translate(52 -67)"><rect x="-14" y="-2" width="26" height="4" rx="1" fill="#f5b62e"/><path d="M12 -2 L17 0 L12 2Z" fill="#f2c9a0"/></g>',500,385,1.7,true)+A.bubble(660,95)},
   {t:'scene',text:'يلا نفتكر: بسم الله قبل <span class="w" style="animation-delay:.3s">الأكل،</span> <span class="w" style="animation-delay:1.3s">والشرب،</span> <span class="w" style="animation-delay:2.3s">ولما ندخل البيت،</span> <span class="w" style="animation-delay:3.3s">وقبل أي حاجة نعملها</span> 🤲',
    art:()=>A.sky('#d8f3ef','#ffffff')+BITEMS.map((b,i)=>{const x=595-i*130;return `<g class="seqhl" style="animation-delay:${.3+i}s"><circle cx="${x}" cy="210" r="60" fill="#fff" stroke="#25a59c" stroke-width="6"/><foreignObject x="${x-48}" y="${170}" width="96" height="80">${BI[b.k].replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="80"')}</foreignObject><text x="${x}" y="310" text-anchor="middle" font-size="21" font-weight="800" fill="#1b6f6a" font-family="Baloo Bhaijaan 2,sans-serif">${i===3?'أي حاجة':i===2?'البيت':b.n}</text></g>`}).join('')},
   {t:'tap',text:'يلا نلمس كل حاجة… ونقول قبلها <b class="hl">بسم الله</b> 👆',itemCls:'pillar wstep',

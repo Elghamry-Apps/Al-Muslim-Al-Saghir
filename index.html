@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المسلم الصغير</title>
+<meta name="theme-color" content="#1b6f6a">
+<meta name="description" content="تطبيق لتعليم الأطفال الصغار مبادئ الإسلام بالرسوم المتحركة">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fff6e4; --bg2:#ffe6c2; --teal:#1b6f6a; --teal2:#25a59c; --gold:#f5b62e;
+  --pink:#f27aa5; --blue:#4fa3e3; --green:#5cbf6a; --ink:#2d2a32; --card:#ffffff;
+  --r:22px; --fs:1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Baloo Bhaijaan 2",system-ui,"Segoe UI",Tahoma,sans-serif;
+  background:radial-gradient(circle at 20% 0%,#fffaf0 0,var(--bg1) 40%,var(--bg2) 100%);
+  color:var(--ink); overflow:hidden; user-select:none;
+}
+button{font-family:inherit;cursor:pointer;border:0}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;overflow:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.screen.active{display:flex;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+:focus{outline:none}
+:focus-visible,[data-f]:focus{outline:5px solid var(--gold);outline-offset:4px}
+
+/* ===== Splash ===== */
+#splash{align-items:center;justify-content:center;text-align:center;gap:14px;
+  background:linear-gradient(180deg,#1b6f6a 0%,#25a59c 60%,#7fd6c9 100%);color:#fff}
+#splash h1{font-size:calc(52px*var(--fs));margin:0;text-shadow:0 4px 0 rgba(0,0,0,.15)}
+#splash p{margin:0;font-size:calc(20px*var(--fs));opacity:.95}
+.logo-wrap{width:190px;height:190px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.big-btn{background:var(--gold);color:#3b2a00;font-size:calc(30px*var(--fs));font-weight:800;
+  padding:14px 54px;border-radius:999px;box-shadow:0 8px 0 #c98d0f,0 14px 24px rgba(0,0,0,.2);
+  transition:transform .1s}
+.big-btn:active{transform:translateY(6px);box-shadow:0 2px 0 #c98d0f}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* ===== Home ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px}
+.topbar h2{margin:0;font-size:calc(clamp(20px,5.5vw,28px)*var(--fs));color:var(--teal);white-space:nowrap}
+.chip{white-space:nowrap;flex:none;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:calc(20px*var(--fs));
+  box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.icon-btn{background:#fff;border-radius:50%;width:52px;height:52px;font-size:26px;box-shadow:0 4px 0 rgba(0,0,0,.1);flex:none}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:8px 16px 30px}
+.level{position:relative;background:var(--card);border-radius:var(--r);padding:16px 10px 14px;text-align:center;
+  box-shadow:0 7px 0 rgba(0,0,0,.08),0 10px 20px rgba(0,0,0,.06);font-size:calc(19px*var(--fs));font-weight:700;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.level:active{transform:scale(.96)}
+.level .em{font-size:54px;line-height:1.1}
+.level .num{position:absolute;top:8px;right:10px;background:var(--teal);color:#fff;border-radius:50%;width:30px;height:30px;
+  font-size:17px;display:grid;place-items:center}
+.level.locked{opacity:.55;filter:grayscale(.6)}
+.level .soon{font-size:14px;color:#8a7f6b}
+.level .stars{font-size:20px;letter-spacing:2px;min-height:24px}
+.level.open{background:linear-gradient(160deg,#fff 0%,#fff4d6 100%);outline:3px solid var(--gold)}
+.hello{padding:0 18px;font-size:calc(19px*var(--fs));color:#6b5d48}
+
+/* ===== Lesson ===== */
+#lesson{background:#fdf3df;overflow:hidden}
+#lesson .lesson-top,#lesson .controls{flex:none}
+.lesson-top{display:flex;align-items:center;gap:8px;padding:8px 10px}
+#lesson .icon-btn{width:46px;height:46px;font-size:22px}
+.dot{width:10px!important;height:10px!important}
+.dots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;background:#e6d6b8}
+.dot.done{background:var(--teal2)} .dot.now{background:var(--gold);transform:scale(1.35)}
+.stage-wrap{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 12px 8px;gap:10px;min-height:0;overflow-y:auto}
+.stage{flex:none;width:min(100%,calc(52vh*16/9));max-width:1100px;aspect-ratio:16/9;border-radius:26px;overflow:hidden;position:relative;
+  box-shadow:0 10px 0 rgba(0,0,0,.07),0 16px 30px rgba(0,0,0,.12);background:#bfe7ff}
+.stage svg{width:100%;height:100%;display:block}
+.caption{flex:none;max-width:1100px;width:100%;background:#fff;border-radius:22px;padding:12px 16px;font-size:calc(clamp(18px,4.8vw,26px)*var(--fs));
+  line-height:1.6;font-weight:700;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.06);min-height:70px}
+.caption .hl{color:var(--teal)}
+.verse{font-family:"Amiri Quran","Amiri",serif;font-size:calc(clamp(19px,5vw,30px)*var(--fs));color:#7a4b00;line-height:2.1;background:#fff8e6;border-radius:14px;padding:4px 8px;margin-top:10px!important;font-weight:400;display:block;margin-top:6px}
+.verse .ref{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:calc(15px*var(--fs));color:#8a7f6b}
+.verse .aya{transition:background .3s;border-radius:8px;padding:0 4px}
+.verse .aya.on{background:#ffe9a8}
+.verse .ref{white-space:nowrap}
+.verse .anum+.ref,.verse .basm~.ref{display:block;text-align:center}
+.verse .basm{display:block;text-align:center;color:#1b6f6a;margin-bottom:2px}
+.verse .anum{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border:2px solid #c9a24a;border-radius:50%;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:.6em;line-height:1;color:#7a4b00;background:#fff;vertical-align:middle;margin:0 2px}
+.controls{display:flex;gap:14px;justify-content:center;align-items:center;padding:10px 12px 14px;background:#fdf3df;box-shadow:0 -6px 12px rgba(253,243,223,.95);position:relative;z-index:5}
+.ctrl{background:#fff;border-radius:20px;font-size:calc(clamp(17px,4.6vw,22px)*var(--fs));font-weight:800;padding:10px 18px;box-shadow:0 6px 0 rgba(0,0,0,.1);color:var(--ink)}
+.ctrl.next{background:var(--green);color:#fff;box-shadow:0 6px 0 #3f9a4c;padding:10px 30px}
+.spk{display:flex;align-items:center;gap:8px;font-size:calc(17px*var(--fs));font-weight:800;margin:-2px 0 6px;justify-content:flex-start}
+.spk svg{width:40px;height:40px;flex:none;animation:bob 1.2s ease-in-out infinite}
+.spk.y{color:#2b7bbd}.spk.m{color:#c2497a}
+.spk span{background:currentColor;border-radius:999px;padding:2px 12px}.spk span b{color:#fff}
+.ctrl:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.ctrl[disabled]{opacity:.35}
+
+/* ===== Games ===== */
+.game{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;flex-wrap:nowrap;padding:4%}
+@media (orientation:portrait){.stage{aspect-ratio:4/3;width:min(100%,calc(40vh*4/3))}}
+.opt{background:#fff;border-radius:26px;flex:0 1 28%;max-height:84%;aspect-ratio:1;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:clamp(22px,4vw,46px);font-weight:800;color:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.12);transition:transform .15s}
+.opt svg{width:72%;max-height:62%;height:auto}
+.opt.big-num{font-size:clamp(60px,12vw,150px);color:var(--teal)}
+.opt.right{background:#d8f7dc;animation:yay .6s}
+.opt.wrong{animation:shake .4s}
+@keyframes yay{0%{transform:scale(1)}40%{transform:scale(1.15) rotate(-4deg)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.tap-item{position:absolute;width:15%;aspect-ratio:1;background:rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 6px 0 rgba(0,0,0,.1);transition:transform .2s}
+.tap-item svg{width:78%;height:78%}
+.tap-item.got{background:#fff5c9;transform:scale(1.15);box-shadow:0 0 0 6px var(--gold)}
+.tap-item.got::after{content:"⭐";position:absolute;top:-14px;left:-6px;font-size:30px;animation:yay .6s}
+
+/* ===== Reward ===== */
+.reward{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle,#fff8d9 0,#ffd977 70%,#f5b62e 100%);gap:2%}
+.badge{width:30%;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+.reward .st{font-size:clamp(40px,8vw,90px);letter-spacing:6px}
+.reward .st span{display:inline-block;animation:pop .6s both}
+.reward h3{margin:0;font-size:clamp(24px,4.4vw,52px);color:#5a3a00}
+.sah{position:absolute;left:50%;top:50%;z-index:20;pointer-events:none;font-size:clamp(46px,11vw,120px);font-weight:800;color:#fff;
+  background:#3fb350;border-radius:999px;padding:0 .45em;box-shadow:0 10px 0 #2d8a3b,0 0 0 10px rgba(255,255,255,.7);
+  animation:sah 1.6s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes sah{0%{transform:translate(-50%,-50%) scale(0) rotate(-12deg);opacity:1}25%{transform:translate(-50%,-50%) scale(1.15) rotate(4deg)}40%{transform:translate(-50%,-50%) scale(1) rotate(0)}80%{opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ===== Settings / sheets ===== */
+.sheet{padding:10px 16px 30px;display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto;width:100%}
+.row{background:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:calc(19px*var(--fs));font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.row small{display:block;font-weight:500;color:#7b6f5c;font-size:14px}
+.tog{width:64px;height:36px;border-radius:999px;background:#d9cfbf;position:relative;flex:none;transition:background .2s}
+.tog::after{content:"";position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:right .2s}
+.tog.on{background:var(--teal2)} .tog.on::after{right:32px}
+.sbtn{background:var(--teal);color:#fff;border-radius:14px;padding:9px 16px;font-size:17px;font-weight:700;flex:none}
+.sbtn.red{background:#d9534f}
+.rec-item{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.rec-item p{margin:0 0 8px;font-size:17px;line-height:1.6}
+.rec-item .btns{display:flex;gap:8px;flex-wrap:wrap}
+.rec-item .btns button{border-radius:12px;padding:8px 14px;font-size:16px;font-weight:700;background:#eef6f5;color:var(--teal)}
+.rec-item .btns .recording{background:#d9534f;color:#fff;animation:pulse 1s infinite}
+.rec-item.has{border-right:6px solid var(--green)}
+.note{background:#fff8e6;border:2px dashed #f0cf86;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.7}
+.src li{margin-bottom:8px;line-height:1.7}
+.ver{text-align:center;color:#9a8e78;font-size:14px}
+
+/* ===== TV mode ===== */
+body.tv{--fs:1.35}
+body.tv .icon-btn{width:70px;height:70px;font-size:34px}
+body.tv .levels{grid-template-columns:repeat(3,1fr);gap:26px;padding:10px 40px}
+body.tv .level .em{font-size:80px}
+body.tv .stage{max-width:min(1300px,calc((100vh - 260px)*16/9))}
+body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(1.05)}
+
+/* SVG animations */
+.bob{animation:bob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wave{animation:wave 1s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+@keyframes wave{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-110deg)}}
+.spin{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{animation:rise 3s ease-out both}
+@keyframes rise{from{transform:translateY(260px)}to{transform:translateY(0)}}
+.twinkle{animation:tw 2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.drift{animation:drift 22s linear infinite}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(900px)}}
+.swim{animation:swim 7s ease-in-out infinite alternate}
+@keyframes swim{from{transform:translateX(-60px)}to{transform:translateX(80px)}}
+.sway{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.fly{animation:fly 9s linear infinite}
+@keyframes fly{from{transform:translate(900px,0)}to{transform:translate(-150px,-40px)}}
+.waves{animation:waves 4s linear infinite}
+@keyframes waves{from{transform:translateX(0)}to{transform:translateX(-100px)}}
+.glow{animation:glow 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px #ffd54a)}50%{transform:scale(1.08);filter:drop-shadow(0 0 22px #ffd54a)}}
+.beat{animation:beat 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.popin{animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+.appear{animation:appear .7s cubic-bezier(.2,1.5,.4,1) both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes appear{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.jump{animation:jump 2.8s ease-in-out infinite both;opacity:0}
+@keyframes jump{0%{transform:translate(80px,70px) rotate(45deg);opacity:1}50%{transform:translate(0,-150px) rotate(0)}100%{transform:translate(-80px,70px) rotate(-45deg);opacity:1}}
+.ripple{animation:ripple 2.8s ease-out infinite both;opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes ripple{0%,8%{opacity:.9;transform:scale(.3)}30%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+.cross{animation:cross 7s linear infinite both}
+@keyframes cross{from{transform:translateX(860px)}to{transform:translateX(-80px)}}
+.flap{animation:flap .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom left}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.6)}}
+.caption .w{display:inline-block;animation:word 1.2s ease both;color:#b9ad97}
+@keyframes word{0%{color:#b9ad97;transform:none}30%{color:#1b6f6a;transform:scale(1.25)}100%{color:#1b6f6a;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media (max-height:560px) and (orientation:landscape){
+ .stage-wrap{flex-direction:row;align-items:flex-start;justify-content:center;gap:10px}
+ .stage{width:auto;height:calc(100vh - 150px);max-width:58%;aspect-ratio:4/3}
+ .caption{flex:1 1 0;width:auto;max-height:calc(100vh - 150px);overflow-y:auto;font-size:calc(17px*var(--fs));padding:8px 12px;min-height:0}
+ .verse{font-size:18px}
+ .controls{padding:6px 10px 8px}
+ .lesson-top{padding:4px 10px}
+ #lesson .icon-btn{width:40px;height:40px;font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<!-- Splash -->
+<section id="splash" class="screen active">
+  <div class="logo-wrap" id="logoBox"></div>
+  <h1>المسلم الصغير</h1>
+  <p>نتعلم ديننا ونحبه 🌙</p>
+  <button class="big-btn pulse" data-f id="startBtn">ابدأ</button>
+</section>
+
+<!-- Home -->
+<section id="home" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-f id="setBtn" aria-label="الإعدادات">⚙️</button>
+    <h2>المسلم الصغير</h2>
+    <span class="chip" id="starCount">⭐ ٠</span>
+  </div>
+  <p class="hello">يلا نختار الدرس 👇</p>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- Lesson -->
+<section id="lesson" class="screen">
+  <div class="lesson-top">
+    <button class="icon-btn" data-f id="homeBtn" aria-label="الرئيسية">🏠</button>
+    <div class="dots" id="dots"></div>
+    <button class="icon-btn" data-f id="replayBtn" aria-label="اسمع تاني">🔊</button>
+  </div>
+  <div class="stage-wrap">
+    <div class="stage" id="stage"></div>
+    <div class="caption" id="caption"></div>
+  </div>
+  <div class="controls">
+    <button class="ctrl" data-f id="prevBtn">→ رجوع</button>
+    <button class="ctrl next" data-f id="nextBtn">التالي ←</button>
+  </div>
+</section>
+
+<!-- Settings -->
+<section id="settings" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-f data-back aria-label="رجوع">→</button>
+    <h2>الإعدادات (للكبار)</h2><span style="width:52px"></span>
+  </div>
+  <div class="sheet">
+    <div class="row"><div>الصوت الآلي (يقرأ الكلام)<small id="voiceInfo"></small></div><button class="tog" data-f data-key="tts"></button></div>
+    <div class="row"><div>المؤثرات الصوتية<small>صوت خفيف عند الإجابة (بدون موسيقى)</small></div><button class="tog" data-f data-key="sfx"></button></div>
+    <div class="row"><div>وضع التلفزيون<small>خط أكبر وتحكم بالريموت</small></div><button class="tog" data-f data-key="tv"></button></div>
+    <div class="row"><div>سجّل الدروس بصوتك<small>صوتك يحل محل الصوت الآلي</small></div><button class="sbtn" data-f id="openRec">افتح</button></div>
+    <div class="row"><div>مشاهدة على التلفزيون<small>طريقة عرض التطبيق على الشاشة الكبيرة</small></div><button class="sbtn" data-f id="openTv">الطريقة</button></div>
+    <div class="row"><div>المصادر</div><button class="sbtn" data-f id="openSrc">عرض</button></div>
+    <div class="row"><div>مسح التقدم والنجوم</div><button class="sbtn red" data-f id="resetBtn">مسح</button></div>
+    <p class="ver">المسلم الصغير — الإصدار <span id="ver"></span></p>
+  </div>
+</section>
+
+<!-- Recording -->
+<section id="recorder" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-f data-back aria-label="رجوع">→</button>
+    <h2>سجّل بصوتك</h2><span style="width:52px"></span>
+  </div>
+  <div class="sheet" id="recList"></div>
+</section>
+
+<!-- Info pages -->
+<section id="info" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-f data-back aria-label="رجوع">→</button>
+    <h2 id="infoTitle"></h2><span style="width:52px"></span>
+  </div>
+  <div class="sheet" id="infoBody"></div>
+</section>
+
+<script>
+'use strict';
+const VERSION='0.3.0';
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $=s=>document.querySelector(s);
+
+/* ================= Storage ================= */
+const store={
+  get(k,d){try{const v=localStorage.getItem('ms_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('ms_'+k,JSON.stringify(v))}catch(e){}}
+};
+const isTVua=/SmartTV|SMART-TV|Tizen|Web0S|webOS|NetCast|BRAVIA|AFT[A-Z]|GoogleTV|Android TV|HbbTV|CrKey|Viera|Roku/i.test(navigator.userAgent);
+const settings=Object.assign({tts:true,sfx:true,tv:isTVua},store.get('settings',{}));
+const progress=store.get('progress',{});
+function saveSettings(){store.set('settings',settings)}
+
+/* IndexedDB for parent voice recordings */
+const idb={
+  db:null,
+  open(){return new Promise(res=>{
+    if(this.db)return res(this.db);
+    try{const r=indexedDB.open('muslim-saghir',1);
+      r.onupgradeneeded=()=>r.result.createObjectStore('voices');
+      r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>res(null);
+    }catch(e){res(null)}})},
+  async op(mode,fn){const db=await this.open();if(!db)return null;
+    return new Promise(res=>{const tx=db.transaction('voices',mode);const q=fn(tx.objectStore('voices'));
+      q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})},
+  get(k){return this.op('readonly',s=>s.get(k))},
+  put(k,v){return this.op('readwrite',s=>s.put(v,k))},
+  del(k){return this.op('readwrite',s=>s.delete(k))},
+  keys(){return this.op('readonly',s=>s.getAllKeys())}
+};
+
+/* ================= Sound ================= */
+let actx=null;
+function tone(freq,dur,type='sine',vol=.18,when=0){
+  if(!settings.sfx)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime+when,o=actx.createOscillator(),g=actx.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur);
+  }catch(e){}
+}
+const sfx={
+  pop(){tone(660,.12,'triangle',.15)},
+  right(){tone(880,.25,'sine',.2)},
+  wrong(){tone(220,.2,'triangle',.12)},
+  star(){tone(1100,.18,'sine',.15)}
+};
+
+/* ================= Narration (parent voice > device TTS) ================= */
+let arVoice=null, curAudio=null, narrToken=0, curSp=null;
+const missingAudio=new Set();
+const AUDIO_ALIAS={'l1-13-bad':'l1-11-bad'};
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices();
+  arVoice=vs.find(v=>/ar[-_]EG/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null;
+  const vi=$('#voiceInfo');
+  if(vi)vi.textContent=arVoice?('الصوت المستخدم: '+arVoice.name):'لا يوجد صوت عربي على هذا الجهاز — سجّل بصوتك أو اقرأ للطفل';
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function stopAll(){
+  narrToken++;
+  try{speechSynthesis.cancel()}catch(e){}
+  if(curAudio){curAudio.pause();curAudio=null}
+  document.querySelectorAll('.aya.on').forEach(a=>a.classList.remove('on'));
+}
+function playUrl(url,token){
+  return new Promise(res=>{
+    if(token!==narrToken)return res(false);
+    const a=new Audio(url);curAudio=a;
+    a.onended=()=>res(true);a.onerror=()=>res(false);
+    a.play().catch(()=>res(false));
+  });
+}
+async function say(key,text){
+  const token=++narrToken;
+  try{speechSynthesis.cancel()}catch(e){}
+  if(curAudio){curAudio.pause();curAudio=null}
+  const blob=await idb.get(key);
+  if(token!==narrToken)return false;
+  if(blob){const url=URL.createObjectURL(blob);const ok=await playUrl(url,token);URL.revokeObjectURL(url);return ok&&token===narrToken}
+  // ready-made voice files (audio/<key>.mp3) come before the device voice
+  if(location.protocol.startsWith('http')&&!missingAudio.has(key)){
+    const ok=await playUrl('audio/'+(AUDIO_ALIAS[key]||key)+'.mp3',token);
+    if(ok||token!==narrToken)return ok&&token===narrToken;
+    missingAudio.add(key);
+  }
+  if(!settings.tts||!arVoice)return token===narrToken;
+  let clean=text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim();
+  if(/^صح/.test(clean)){
+    const ex=new SpeechSynthesisUtterance('صَحّ!');ex.voice=arVoice;ex.lang=arVoice.lang;ex.rate=1.05;ex.pitch=1.7;ex.volume=1;
+    speechSynthesis.speak(ex);clean=clean.replace(/^صح!?\s*/,'');
+    if(!clean)return new Promise(r=>{ex.onend=()=>r(token===narrToken);ex.onerror=()=>r(false)});
+  }
+  return new Promise(res=>{
+    const u=new SpeechSynthesisUtterance(clean.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,''));
+    u.voice=arVoice;u.lang=arVoice.lang;u.rate=.85;u.pitch=1.1;
+    u.onend=()=>res(token===narrToken);u.onerror=()=>res(false);
+    speechSynthesis.speak(u);
+    // Chrome bug: long utterances stall — keep alive
+    const ka=setInterval(()=>{if(!speechSynthesis.speaking)clearInterval(ka);else{speechSynthesis.pause();speechSynthesis.resume()}},10000);
+  });
+}
+/* Quran is never read by the synthetic voice — real recitation only (Al-Husary, everyayah.com) */
+const QARI='https://everyayah.com/data/Husary_128kbps/';
+async function recite(ayat){
+  const token=narrToken;
+  for(let i=0;i<ayat.length;i++){
+    if(token!==narrToken)return;
+    const el=document.querySelector('.aya[data-i="'+i+'"]');
+    document.querySelectorAll('.aya.on').forEach(a=>a.classList.remove('on'));
+    if(el)el.classList.add('on');
+    const ok=await playUrl(QARI+ayat[i]+'.mp3',token);
+    if(!ok){if(el)el.classList.remove('on');
+      if(token===narrToken&&i===0){const n=$('#offlineNote');if(n)n.hidden=false}return}
+  }
+  document.querySelectorAll('.aya.on').forEach(a=>a.classList.remove('on'));
+}
+
+/* ================= SVG art (faceless characters) ================= */
+let uid=0;
+const A={
+  sky(c1='#8fd3ff',c2='#e6f7ff'){const id='g'+(++uid);return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="450" fill="url(#${id})"/>`},
+  night(){return A.sky('#0e1a40','#2b3d7a')},
+  ground(c='#7ccf6b',c2='#5cb85c'){return `<path d="M0 360 Q200 320 400 355 T800 345 V450 H0Z" fill="${c}"/><path d="M0 395 Q250 370 500 395 T800 390 V450 H0Z" fill="${c2}"/>`},
+  cloud(x,y,s=1,d=0){return `<g class="drift" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".95"><ellipse cx="0" cy="0" rx="42" ry="24"/><ellipse cx="34" cy="-12" rx="34" ry="26"/><ellipse cx="66" cy="2" rx="36" ry="22"/></g></g>`},
+  sun(x,y,r=55,cls='rise'){let rays='';for(let i=0;i<12;i++){rays+=`<rect x="-6" y="${-r-34}" width="12" height="26" rx="6" fill="#ffc62e" transform="rotate(${i*30})"/>`}
+    return `<g class="${cls}"><g transform="translate(${x} ${y})"><g class="spin">${rays}</g><circle r="${r}" fill="#ffd84d" stroke="#ffb703" stroke-width="6"/></g></g>`},
+  moon(x,y,r=50){const id='m'+(++uid);return `<g class="glow"><defs><mask id="${id}"><rect x="${x-r-5}" y="${y-r-5}" width="${2*r+10}" height="${2*r+10}" fill="#fff"/><circle cx="${x+r*.45}" cy="${y-r*.25}" r="${r*.85}" fill="#000"/></mask></defs><circle cx="${x}" cy="${y}" r="${r}" fill="#ffe98a" mask="url(#${id})"/></g>`},
+  star(x,y,s=1,d=0){return `<path class="twinkle" style="animation-delay:${d}s" transform="translate(${x} ${y}) scale(${s})" d="M0-12 3.5-3.7 12.4-3.7 5.2 1.6 7.9 10.4 0 5.1-7.9 10.4-5.2 1.6-12.4-3.7-3.5-3.7Z" fill="#fff6b0"/>`},
+  tree(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><g class="sway"><rect x="-10" y="-20" width="20" height="70" rx="6" fill="#8b5a2b"/><circle cx="0" cy="-50" r="42" fill="#3fa34d"/><circle cx="-32" cy="-25" r="30" fill="#4cb85a"/><circle cx="32" cy="-25" r="30" fill="#4cb85a"/><circle cx="12" cy="-62" r="8" fill="#e53935"/><circle cx="-22" cy="-36" r="7" fill="#e53935"/><circle cx="26" cy="-30" r="7" fill="#e53935"/></g></g>`},
+  flower(x,y,c='#f27aa5',s=1){let p='';for(let i=0;i<6;i++)p+=`<ellipse cx="0" cy="-13" rx="8" ry="13" fill="${c}" transform="rotate(${i*60})"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})"><g class="sway"><rect x="-2" y="0" width="4" height="40" fill="#3f9a4c"/><ellipse cx="9" cy="24" rx="10" ry="5" fill="#5cbf6a"/><g>${p}<circle r="8" fill="#ffd54a"/></g></g></g>`},
+  fish(x,y,c='#ff8a3d',s=1,d=0){return `<g class="swim" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="30" ry="18" fill="${c}"/><path d="M26 0 52-18 52 18Z" fill="${c}"/><path d="M-6-17 8-30 14-14Z" fill="${c}" opacity=".8"/></g></g>`},
+  bird(x,y,s=1,d=0){return `<g class="fly" style="animation-delay:${d}s"><path transform="translate(${x} ${y}) scale(${s})" d="M0 0 Q12-14 24 0 Q36-14 48 0" stroke="#33415c" stroke-width="5" fill="none" stroke-linecap="round"/></g>`},
+  sea(){return `<rect y="300" width="800" height="150" fill="#2f8fd8"/><g class="waves"><path d="M0 300 q25-14 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V320 H0Z" fill="#5bb6f0"/></g>`},
+  mosque(x,y,s=1,c='#ffffff'){return `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-70" y="-60" width="140" height="60"/><path d="M-50-60 Q-50-130 0-140 Q50-130 50-60Z"/><rect x="-3" y="-162" width="6" height="24"/><circle cx="0" cy="-166" r="7"/><rect x="85" y="-170" width="22" height="170"/><path d="M85-170 L96-200 L107-170Z"/><rect x="-107" y="-170" width="22" height="170"/><path d="M-107-170 L-96-200 L-85-170Z"/><path d="M-14 0 V-30 Q0-46 14-30 V0Z" fill="#1b6f6a" opacity=".35"/></g>`},
+  /* faceless kid — boy: ordinary Egyptian kid (t-shirt + jeans), girl with hijab */
+  kid(x,y,type='boy',s=1,waving=false,d=0,c=null,skin='#f2c9a0'){
+    const body=c||(type==='boy'?'#4fa3e3':'#f27aa5');
+    const head=type==='boy'
+      ? `<circle cx="0" cy="-118" r="30" fill="${skin}"/><path d="M-31-118 Q-33-153 0-152 Q33-153 31-118 Q27-133 14-137 Q4-130-8-136 Q-22-134-31-118Z" fill="#3b2414"/>`
+      : `<path d="M-40-100 Q-44-160 0-160 Q44-160 40-100 Q40-78 0-76 Q-40-78-40-100Z" fill="${({'#7e57c2':'#e9a23b','#25a59c':'#f27aa5','#4fa3e3':'#1b6f6a'})[body]||'#7e57c2'}"/><circle cx="0" cy="-116" r="25" fill="${skin}"/>`;
+    const dress=type==='boy'
+      ? `<path d="M-28-42 H28 L27-2 H3 L0-30 L-3-2 H-27Z" fill="#2f4b7c"/><rect x="-30" y="-8" width="27" height="10" rx="5" fill="#fff" stroke="#cfd8e3" stroke-width="2"/><rect x="3" y="-8" width="27" height="10" rx="5" fill="#fff" stroke="#cfd8e3" stroke-width="2"/><path d="M-30-88 Q0-96 30-88 L31-38 H-31Z" fill="${body}"/><path d="M-10-91 Q0-80 10-91" stroke="#2f7fc0" stroke-width="4" fill="none"/><rect x="-14" y="-70" width="28" height="7" rx="3" fill="#f5b62e"/>`
+      : `<path d="M-30-86 Q0-94 30-86 L44 0 H-44Z" fill="${body}"/>`;
+    const armR=`<g ${waving?'class="wave"':''} style="transform-box:fill-box;transform-origin:top center"><g transform="${waving?'':'rotate(-12 33 -86)'}"><rect x="26" y="-86" width="14" height="52" rx="7" fill="${type==='boy'?skin:body}"/>${type==='boy'?`<rect x="24" y="-88" width="18" height="22" rx="7" fill="${body}"/>`:''}</g><circle cx="33" cy="-34" r="8" fill="${skin}"/></g>`;
+    const armL=`<g transform="rotate(12 -33 -86)"><rect x="-40" y="-86" width="14" height="52" rx="7" fill="${type==='boy'?skin:body}"/>${type==='boy'?`<rect x="-42" y="-88" width="18" height="22" rx="7" fill="${body}"/>`:''}</g><circle cx="-41" cy="-36" r="8" fill="${skin}"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="animation-delay:${d}s"><ellipse cx="0" cy="4" rx="38" ry="7" fill="#000" opacity=".12"/><rect x="-18" y="-8" width="14" height="12" rx="5" fill="#5a4636"/><rect x="4" y="-8" width="14" height="12" rx="5" fill="#5a4636"/>${dress}${armL}${armR}${head}</g></g>`;
+  },
+  /* البحر والسمك والشجر والورد والعصافير — each appears in the order it is spoken */
+  seaScene(){
+    const ap=(d,inner)=>`<g class="appear" style="animation-delay:${d}s">${inner}</g>`;
+    const jf=(x,c,d,s=1)=>`<g transform="translate(${x} 318) scale(${s})"><g class="jump" style="animation-delay:${d}s"><ellipse rx="30" ry="17" fill="${c}"/><path d="M26 0 52-18 52 18Z" fill="${c}"/><path d="M-6-16 8-30 14-14Z" fill="${c}" opacity=".85"/></g></g>`;
+    const ripple=(x,d)=>`<g transform="translate(${x} 312)"><ellipse class="ripple" style="animation-delay:${d}s" rx="26" ry="7" fill="none" stroke="#fff" stroke-width="4"/></g>`;
+    const bird=(y,d,s=1)=>`<g class="cross" style="animation-delay:${d}s"><g transform="translate(0 ${y}) scale(${s})"><path d="M12 2 L30-6 L28 10Z" fill="#1f5fa8"/><ellipse cx="0" cy="4" rx="17" ry="10" fill="#2f7fd0"/><ellipse cx="-2" cy="8" rx="10" ry="5" fill="#e8f3ff"/><circle cx="-16" cy="-2" r="9" fill="#2f7fd0"/><path d="M-24-3 L-34 1 L-24 4Z" fill="#f5b62e"/><g class="flap"><path d="M-6 0 Q4-36 18-6Z" fill="#6fb4f2" stroke="#1f5fa8" stroke-width="2"/></g></g></g>`;
+    return A.sky('#7cc8ff','#e3f5ff')+A.cloud(560,60,.7,-4)+A.sun(185,72,28,'')
+      /* sea (right side) */
+      +ap(.3,`<rect x="250" y="300" width="560" height="160" fill="#2f8fd8"/><g class="waves"><path d="M250 300 q25-14 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V318 H250Z" fill="#5bb6f0"/></g>`)
+      +ap(1.7,jf(560,'#ff8a3d',1.7)+jf(430,'#ffd54a',3.1,.8)+jf(650,'#f27aa5',4.6,.75))
+      +`<rect x="250" y="322" width="560" height="140" fill="#2f8fd8"/>`
+      +ap(1.7,ripple(560,1.7)+ripple(430,3.1)+ripple(650,4.6))
+      /* land (left side) */
+      +`<path d="M0 290 Q150 255 300 300 L300 450 H0Z" fill="#7ccf6b"/><path d="M0 340 Q140 320 290 345 L300 450 H0Z" fill="#5cb85c"/>`
+      +ap(3,A.tree(170,300,1))
+      +ap(4.2,A.flower(105,345,'#f27aa5',1.2)+A.flower(255,350,'#ffd54a',1))
+      +ap(5.4,bird(165,5.4,1.6)+bird(215,7.2,1.25));
+  },
+  heart(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><path class="beat" d="M0 18 C-40-10-30-48 0-30 C30-48 40-10 0 18Z" fill="#ef476f"/></g>`},
+  sparkles(){let s='';for(let i=0;i<14;i++){s+=A.star(40+Math.random()*720,30+Math.random()*200,.6+Math.random()*.7,Math.random()*2)}return s},
+  allahWord(x,y,size=120,fill='#1b6f6a'){return `<g class="glow"><text x="${x}" y="${y}" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="${size}" fill="${fill}">الله</text></g>`}
+};
+
+/* ================= Lesson 1 content: مين ربنا؟ ================= */
+const LESSONS=[
+ {id:'l1',title:'مين ربنا؟',em:'☀️',open:true,badge:'نجمة التوحيد',
+  steps:[
+   {t:'scene',text:'السلام عليكم 👋 يلا نتعلم مع بعض: <b class="hl">مين ربنا؟</b>',
+    art:()=>A.sky()+A.cloud(80,80,1)+A.cloud(480,60,.8,-8)+A.mosque(590,335,.72,'#f3dfb3')+A.ground()+A.kid(215,405,'boy',1.15,true)+A.kid(375,405,'girl',1.1,true,.4)+A.flower(125,375)+A.flower(470,385,'#ffd54a')+A.flower(690,380,'#f27aa5')},
+   {t:'scene',text:'يلا نشوف الشمس ☀️ مين اللي خلقها؟ <b class="hl">ربنا!</b>',
+    art:()=>A.sky('#ffcf87','#fff1d6')+A.sun(400,170,62)+A.cloud(60,90,.8)+A.ground()+A.kid(170,410,'boy',1)+A.kid(640,410,'girl',1,false,.3)+A.tree(80,350,.8)},
+   {t:'scene',text:'ونشوف القمر والنجوم 🌙 <b class="hl">ربنا</b> اللي خلقهم.',
+    art:()=>A.night()+A.sparkles()+A.moon(560,130,60)+A.ground('#2f5d50','#244a40')+A.mosque(220,360,.9,'#1b2b55')},
+   {t:'scene',text:'ربنا خلق <span class="w" style="animation-delay:.3s">البحر 🌊</span> <span class="w" style="animation-delay:1.7s">والسمك 🐟</span> <span class="w" style="animation-delay:3s">والشجر 🌳</span> <span class="w" style="animation-delay:4.2s">والورد 🌸</span> <span class="w" style="animation-delay:5.4s">والعصافير 🐦</span><br><b class="hl">ربنا خلق كل حاجة</b>',
+    verse:{ayat:['039062'],parts:['ٱللَّهُ خَٰلِقُ كُلِّ شَىْءٍ'],ref:'الزمر: ٦٢'},
+    art:()=>A.seaScene()},
+   {t:'scene',text:'وربنا خلق <b class="hl">الناس كلها</b> 💗',
+    art:()=>A.sky('#ffe1ef','#fff7fb')+A.heart(400,105,2)+A.ground('#ffc8dd','#f9a8c8')+A.kid(150,400,'boy',1.25,false,0,'#5cbf6a','#e0ac7e')+A.kid(255,405,'girl',1.15,false,.5,'#7e57c2','#f2c9a0')+A.kid(345,415,'boy',.8,true,.2,'#f5b62e','#c68c5a')+A.kid(430,415,'girl',.75,true,.7,'#25a59c','#f6d5b5')+A.kid(530,405,'boy',1.2,false,.3,'#ef476f','#8d5a3b')+A.kid(645,405,'girl',1.15,false,.9,'#4fa3e3','#e8b98f')},
+   {t:'scene',text:'ربنا <b class="hl">واحد</b> ☝️ يلا نقول مع بعض: <b class="hl">ربنا واحد!</b>',
+    art:()=>A.sky('#d8f3ef','#ffffff')+A.sparkles()+`<g class="popin"><circle cx="400" cy="205" r="140" fill="#fff" stroke="#f5b62e" stroke-width="10"/></g>`+A.allahWord(400,250,130)+`<text x="400" y="415" text-anchor="middle" font-size="58" font-weight="800" fill="#f08c00" font-family="Baloo Bhaijaan 2,sans-serif" class="beat">واحد</text>`},
+   {t:'scene',text:'يلا نسمع <b class="hl">سورة الإخلاص</b> 👂',
+    verse:{ayat:['001001','112001','112002','112003','112004'],basm:true,nums:true,ref:'سورة الإخلاص',
+      parts:['قُلْ هُوَ ٱللَّهُ أَحَدٌ','ٱللَّهُ ٱلصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ']},
+    art:()=>A.sky('#fff4d6','#fffdf4')+`<g class="popin"><rect x="250" y="90" width="300" height="230" rx="16" fill="#1b6f6a"/><rect x="262" y="102" width="276" height="206" rx="10" fill="#fff8e6"/><line x1="400" y1="102" x2="400" y2="308" stroke="#c9a24a" stroke-width="4"/><g fill="#c9a24a"><rect x="285" y="140" width="95" height="8" rx="4"/><rect x="285" y="170" width="80" height="8" rx="4"/><rect x="285" y="200" width="95" height="8" rx="4"/><rect x="420" y="140" width="95" height="8" rx="4"/><rect x="420" y="170" width="85" height="8" rx="4"/><rect x="420" y="200" width="95" height="8" rx="4"/></g></g>`+A.ground('#e9d8b0','#dcc596')+A.kid(150,420,'boy',.95)+A.kid(650,420,'girl',.95,false,.4)+A.sparkles()},
+   {t:'scene',text:'ربنا <b class="hl">فوق السما</b> ☁️ وهو <b class="hl">شايفنا وسامعنا</b>.',
+    verse:{ayat:['020005'],parts:['ٱلرَّحْمَٰنُ عَلَى ٱلْعَرْشِ ٱسْتَوَىٰ'],ref:'طه: ٥'},
+    art:()=>A.sky('#6cc4ff','#dff4ff')+A.cloud(40,90,1.1)+A.cloud(380,50,.9,-6)+A.cloud(600,120,1,-12)+A.sparkles()+A.ground()+A.kid(330,410,'boy',1.1)+A.kid(470,410,'girl',1.05,false,.4)},
+   {t:'scene',text:'يلا نقول مع بعض: <b class="hl">لا إله إلا الله</b> ✨',
+    art:()=>A.sky('#1b6f6a','#25a59c')+A.sparkles()+`<text x="400" y="225" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="92" fill="#fff6b0" class="glow">لَا إِلَٰهَ إِلَّا ٱللَّهُ</text>`+A.ground('#1e8a7f','#16685f')+A.kid(170,420,'boy',.9,true)+A.kid(630,420,'girl',.9,true,.4)},
+   {t:'scene',text:'ربنا ادّانا أكل وبيت ولُعب… نقول: <b class="hl">الحمد لله</b> 🤲',
+    art:()=>A.sky('#ffe9c7','#fffaf0')+`<g class="popin"><path d="M300 300 L400 210 L500 300Z" fill="#e85d4a"/><rect x="320" y="300" width="160" height="110" fill="#ffd38a"/><rect x="380" y="340" width="40" height="70" fill="#8b5a2b"/><rect x="335" y="320" width="34" height="30" fill="#8fd3ff"/><rect x="431" y="320" width="34" height="30" fill="#8fd3ff"/></g>`+A.ground()+A.tree(110,360,.8)+A.kid(600,415,'girl',1)+A.kid(220,415,'boy',1,false,.3)+`<text x="400" y="140" text-anchor="middle" font-size="64" font-weight="800" fill="#1b6f6a" font-family="Baloo Bhaijaan 2,sans-serif" class="beat">الحمد لله</text>`},
+   /* ---- games ---- */
+   {t:'tap',text:'يلا ندوس على كل حاجة <b class="hl">ربنا خلقها</b> 👆',
+    items:[
+     {n:'الشمس',x:8,y:10,svg:'<svg viewBox="-100 -100 200 200">'+A.sun(0,0,45,'')+'</svg>'},
+     {n:'القمر',x:42,y:6,svg:'<svg viewBox="-70 -70 140 140">'+A.moon(0,0,48)+'</svg>'},
+     {n:'الشجرة',x:76,y:12,svg:'<svg viewBox="-80 -110 160 170">'+A.tree(0,0,1)+'</svg>'},
+     {n:'السمكة',x:14,y:58,svg:'<svg viewBox="-36 -34 92 68"><ellipse rx="30" ry="18" fill="#ff8a3d"/><path d="M26 0 52-18 52 18Z" fill="#ff8a3d"/><path d="M-6-17 8-30 14-14Z" fill="#ff8a3d" opacity=".8"/></svg>'},
+     {n:'الوردة',x:45,y:56,svg:'<svg viewBox="-30 -35 60 80">'+A.flower(0,0)+'</svg>'},
+     {n:'العصفورة',x:76,y:60,svg:'<svg viewBox="-40 -40 76 64"><path d="M12 2 L30-6 L28 10Z" fill="#1f5fa8"/><ellipse cx="0" cy="4" rx="17" ry="10" fill="#2f7fd0"/><ellipse cx="-2" cy="8" rx="10" ry="5" fill="#e8f3ff"/><circle cx="-16" cy="-2" r="9" fill="#2f7fd0"/><path d="M-24-3 L-34 1 L-24 4Z" fill="#f5b62e"/><path d="M-6 0 Q4-36 18-6Z" fill="#6fb4f2" stroke="#1f5fa8" stroke-width="2"/></svg>'}
+    ],
+    bg:()=>A.sky()+A.ground()},
+   {t:'choose',text:'ربنا كام؟ 🤔',
+    opts:[{h:'١',ok:true},{h:'٢'},{h:'٣'}],cls:'big-num',
+    good:'صح! ربنا واحد بس 🎉',bad:'يلا نحاول تاني',bg:()=>A.sky('#d8f3ef','#ffffff')},
+   {t:'choose',text:'مين اللي خلق كل حاجة؟',
+    opts:[{h:'<svg viewBox="0 0 200 140">'+A.allahWord(100,110,110)+'</svg>ربنا',ok:true},
+          {h:'<svg viewBox="-60 -180 120 190">'+A.kid(0,0,'boy',1)+'</svg>الناس'},
+          {h:'<svg viewBox="-100 -100 200 200">'+A.sun(0,0,45,'')+'</svg>الشمس'}],
+    good:'صح! ربنا هو اللي خلق كل حاجة',bad:'لأ… يلا نفكر تاني',bg:()=>A.sky('#fff1d6','#fffaf0')},
+   {t:'choose',text:'لما ربنا يدّينا حاجة حلوة نقول إيه؟',
+    opts:[{h:'الحمد لله',ok:true},{h:'باي باي'},{h:'مش عارف'}],
+    good:'صح! نقول الحمد لله',bad:'يلا نحاول تاني',bg:()=>A.sky('#ffe9c7','#fffaf0')},
+   {t:'reward',text:'صح! 🌟 عرفنا إن ربنا واحد، وهو اللي خلق كل حاجة.'}
+  ]},
+ {id:'l2',title:'أركان الإسلام الخمسة',em:'🕌'},
+ {id:'l3',title:'الوضوء',em:'💧'},
+ {id:'l4',title:'الصلاة',em:'🤲'},
+ {id:'l5',title:'أركان الإيمان',em:'📖'},
+ {id:'l6',title:'قصار السور',em:'🌙'}
+];
+
+/* ================= Navigation ================= */
+const history_=[];
+function show(id,push=true){
+  const cur=document.querySelector('.screen.active');
+  if(cur&&cur.id===id)return;
+  if(cur){cur.classList.remove('active');if(push)history_.push(cur.id)}
+  $('#'+id).classList.add('active');
+  if(id!=='lesson')stopAll();
+  setTimeout(()=>focusFirst(),60);
+}
+function back(){const p=history_.pop();if(p)show(p,false);else show('home',false)}
+function focusFirst(){
+  if(!settings.tv)return;
+  const s=document.querySelector('.screen.active');
+  for(const q of ['.level.open','.opt','.tap-item:not(.got)','#nextBtn:not([disabled])','.big-btn','[data-f]']){
+    const el=s.querySelector(q);if(el&&el.offsetParent!==null){el.focus();return}}
+}
+
+/* Remote / keyboard spatial navigation (TV) */
+function focusables(){return [...document.querySelectorAll('.screen.active [data-f], .screen.active .level, .screen.active .opt, .screen.active .tap-item')]
+  .filter(e=>!e.disabled&&e.offsetParent!==null)}
+function moveFocus(dir){
+  const els=focusables();if(!els.length)return;
+  const cur=document.activeElement;
+  if(!els.includes(cur)){els[0].focus();return}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let best=null,bs=1e9;
+  for(const e of els){if(e===cur)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;
+    const dx=x-cx,dy=y-cy;let main,side;
+    if(dir==='L'){if(dx>=-4)continue;main=-dx;side=Math.abs(dy)}
+    if(dir==='R'){if(dx<=4)continue;main=dx;side=Math.abs(dy)}
+    if(dir==='U'){if(dy>=-4)continue;main=-dy;side=Math.abs(dx)}
+    if(dir==='D'){if(dy<=4)continue;main=dy;side=Math.abs(dx)}
+    const sc=main+side*2.2;if(sc<bs){bs=sc;best=e}}
+  if(best){best.focus();best.scrollIntoView({block:'nearest'})}
+}
+document.addEventListener('keydown',e=>{
+  const k=e.key;
+  if(k==='ArrowLeft'){moveFocus('L');e.preventDefault()}
+  else if(k==='ArrowRight'){moveFocus('R');e.preventDefault()}
+  else if(k==='ArrowUp'){moveFocus('U');e.preventDefault()}
+  else if(k==='ArrowDown'){moveFocus('D');e.preventDefault()}
+  else if(k==='Escape'||k==='Backspace'||k==='GoBack'||e.keyCode===10009||e.keyCode===461){
+    if(document.querySelector('.screen.active').id==='lesson')show('home');else back();e.preventDefault()}
+  else if((k==='Enter'||k===' ')&&document.activeElement&&document.activeElement.matches('.level,.opt,.tap-item')){document.activeElement.click();e.preventDefault()}
+});
+
+/* ================= Home ================= */
+function totalStars(){return Object.values(progress).reduce((a,b)=>a+(b||0),0)}
+function renderHome(){
+  $('#starCount').textContent='⭐ '+AR(totalStars());
+  $('#levels').innerHTML=LESSONS.map((l,i)=>{
+    const st=progress[l.id]||0;
+    return `<div class="level ${l.open?'open':'locked'}" tabindex="0" data-i="${i}" role="button">
+      <span class="num">${AR(i+1)}</span><span class="em">${l.em}</span><span>${l.title}</span>
+      ${l.open?`<span class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</span>`:'<span class="soon">قريباً إن شاء الله</span>'}</div>`}).join('');
+}
+$('#levels').addEventListener('click',e=>{
+  const c=e.target.closest('.level');if(!c)return;
+  const l=LESSONS[+c.dataset.i];
+  if(!l.open){sfx.wrong();c.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:300});return}
+  sfx.pop();startLesson(l);
+});
+
+/* ================= Lesson player ================= */
+let L=null,idx=0,mistakes=0,stepDone=false;
+function startLesson(l){L=l;idx=0;mistakes=0;show('lesson');renderStep()}
+function renderDots(){$('#dots').innerHTML=L.steps.map((s,i)=>`<span class="dot ${i<idx?'done':i===idx?'now':''}"></span>`).join('')}
+function verseHtml(v){
+  const off=v.basm?1:0;
+  const basm=v.basm?`<span class="aya basm" data-i="0">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>`:'';
+  const body=v.nums
+    ? v.parts.map((p,i)=>`<span class="aya" data-i="${i+off}">${p}</span> <span class="anum">${AR(i+1)}</span>`).join(' ')
+    : `﴿${v.parts.map((p,i)=>`<span class="aya" data-i="${i+off}">${p}</span>`).join(' ')}﴾`;
+  return `<span class="verse">${basm}${body} <span class="ref">[${v.ref}]</span></span>
+  <span id="offlineNote" hidden style="font-size:15px;color:#a15c00;display:block">التلاوة تحتاج إنترنت — اقرأها مع طفلك 🤍</span>`;
+}
+const SPK={y:{n:'يوسف'},m:{n:'مريم'}};
+function spkHtml(w){if(!w)return'';const k=w==='y'?'boy':'girl';
+  return `<div class="spk ${w}"><svg viewBox="-46 -168 92 96">${A.kid(0,0,k,1)}</svg><span><b>${SPK[w].n}</b></span></div>`}
+function stripTags(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent}
+async function renderStep(){
+  stopAll();
+  const s=L.steps[idx];stepDone=(s.t==='scene');
+  renderDots();
+  $('#prevBtn').disabled=idx===0;
+  $('#nextBtn').disabled=!stepDone;
+  $('#nextBtn').textContent=idx===L.steps.length-1?'الرئيسية 🏠':'التالي ←';
+  const stage=$('#stage'),cap=$('#caption');
+  cap.innerHTML=spkHtml(s.sp)+s.text+(s.verse?verseHtml(s.verse):'');
+  curSp=s.sp;
+  const key=L.id+'-'+idx;
+  if(s.t==='scene'){
+    stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.art()}</svg>`;
+    const ok=await say(key,stripTags(s.text));
+    if(ok&&s.verse)await recite(s.verse.ayat);
+    if(settings.tv&&document.activeElement!==$('#prevBtn'))$('#nextBtn').focus();
+  }
+  else if(s.t==='tap'){
+    let got=0;
+    stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.bg()}</svg>`+
+      s.items.map((it,i)=>`<button class="tap-item" style="right:${it.x}%;top:${it.y}%" data-i="${i}" aria-label="${it.n}">${it.svg}</button>`).join('');
+    stage.querySelectorAll('.tap-item').forEach(b=>b.addEventListener('click',()=>{
+      if(b.classList.contains('got'))return;
+      b.classList.add('got');sfx.star();got++;
+      const it=s.items[+b.dataset.i];
+      say('tap-'+b.dataset.i,'ربنا خلق '+it.n);
+      cap.innerHTML=spkHtml(s.sp)+`ربنا خلق <b class="hl">${it.n}</b> ✨ (${AR(got)} من ${AR(s.items.length)})`;
+      if(got===s.items.length){finishStep('صح! ربنا خلق كل الحاجات دي 🎉','tap-done')}
+      else if(settings.tv){const n=stage.querySelector('.tap-item:not(.got)');if(n)n.focus()}
+    }));
+    say(key,stripTags(s.text));
+    if(settings.tv)setTimeout(()=>stage.querySelector('.tap-item').focus(),80);
+  }
+  else if(s.t==='choose'){
+    const order=s.opts.map((o,i)=>i).sort(()=>Math.random()-.5);
+    stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">${s.bg()}</svg>
+      <div class="game">${order.map(i=>`<button class="opt ${s.cls||''}" data-i="${i}">${s.opts[i].h}</button>`).join('')}</div>`;
+    let tries=0;
+    stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+      if(stepDone)return;
+      const o=s.opts[+b.dataset.i];
+      if(o.ok){b.classList.add('right');sfx.right();finishStep(s.good,key+'-good')}
+      else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');sfx.wrong();tries++;if(tries===1)mistakes++;
+        cap.innerHTML=spkHtml(s.sp)+s.bad+' 💪';say(key+'-bad',s.bad)}
+    }));
+    say(key,stripTags(s.text));
+    if(settings.tv)setTimeout(()=>stage.querySelector('.opt').focus(),80);
+  }
+  else if(s.t==='reward'){
+    const stars=mistakes===0?3:mistakes<=2?2:1;
+    if((progress[L.id]||0)<stars){progress[L.id]=stars;store.set('progress',progress)}
+    stage.innerHTML=`<div class="reward">${badgeSvg(L.badge)}
+      <div class="st">${[1,2,3].map(i=>`<span style="animation-delay:${.3+i*.35}s">${i<=stars?'⭐':'☆'}</span>`).join('')}</div>
+      <h3>${L.badge}</h3></div>`;
+    confetti();[0,1,2].forEach(i=>setTimeout(()=>i<stars&&sfx.star(),650+i*350));
+    stepDone=true;$('#nextBtn').disabled=false;
+    say(key,stripTags(s.text));
+    if(settings.tv)setTimeout(()=>$('#nextBtn').focus(),100);
+  }
+}
+function finishStep(msg,key){
+  stepDone=true;$('#nextBtn').disabled=false;
+  $('#caption').innerHTML=spkHtml(curSp)+msg;
+  if(/^صح/.test(msg))sahBurst();
+  say(key,stripTags(msg));
+  miniConfetti();
+  if(settings.tv)setTimeout(()=>$('#nextBtn').focus(),150);
+}
+function badgeSvg(name){
+  return `<svg class="badge" viewBox="-110 -110 220 220"><g>${Array.from({length:16},(_,i)=>`<path d="M0-104 L12-80 L-12-80Z" fill="#f08c00" transform="rotate(${i*22.5})"/>`).join('')}</g>
+  <circle r="82" fill="#1b6f6a" stroke="#fff" stroke-width="8"/><circle r="64" fill="#25a59c"/>
+  <text y="22" text-anchor="middle" font-size="62" font-family="Amiri Quran,Amiri,serif" fill="#fff6b0">الله</text>
+  <path d="M-30 66 L-46 108 L-24 98 L-12 116 L0 74Z M30 66 L46 108 L24 98 L12 116 L0 74Z" fill="#ef476f"/></svg>`;
+}
+function confetti(n=70){
+  const cols=['#f5b62e','#ef476f','#25a59c','#4fa3e3','#5cbf6a','#7e57c2'];
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'vw';d.style.background=cols[i%cols.length];
+    d.style.animationDuration=(2.2+Math.random()*2)+'s';d.style.animationDelay=(Math.random()*.8)+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5200)}
+}
+function miniConfetti(){confetti(24)}
+function sahBurst(){
+  const st=$('#stage');const d=document.createElement('div');d.className='sah';d.textContent='صح! ✔';st.appendChild(d);
+  sfx.right();setTimeout(()=>tone(1320,.25,'sine',.16),140);setTimeout(()=>d.remove(),1700);
+}
+
+$('#nextBtn').onclick=()=>{if(!stepDone)return;sfx.pop();
+  if(idx<L.steps.length-1){idx++;renderStep()}else{show('home');renderHome()}};
+$('#prevBtn').onclick=()=>{if(idx>0){idx--;sfx.pop();renderStep()}};
+$('#homeBtn').onclick=()=>{show('home');renderHome()};
+$('#replayBtn').onclick=()=>{if(L.steps[idx].t==='scene')renderStep();else say(L.id+'-'+idx,stripTags(L.steps[idx].text))};
+document.addEventListener('click',e=>{if(e.target.closest('[data-back]'))back()});
+
+/* ================= Settings ================= */
+function renderSettings(){
+  document.querySelectorAll('.tog').forEach(t=>t.classList.toggle('on',!!settings[t.dataset.key]));
+  $('#ver').textContent=VERSION;pickVoice();
+}
+document.querySelectorAll('.tog').forEach(t=>t.addEventListener('click',()=>{
+  settings[t.dataset.key]=!settings[t.dataset.key];saveSettings();applyTV();renderSettings();
+}));
+function applyTV(){document.body.classList.toggle('tv',!!settings.tv)}
+$('#setBtn').onclick=()=>{renderSettings();show('settings')};
+$('#resetBtn').onclick=()=>{
+  if(!confirm('مسح كل النجوم والتقدم؟'))return;
+  for(const k in progress)delete progress[k];store.set('progress',progress);renderHome();
+};
+$('#openSrc').onclick=()=>{
+  $('#infoTitle').textContent='المصادر';
+  $('#infoBody').innerHTML=`<div class="row" style="display:block"><ul class="src">
+   <li>﴿اللَّهُ خَالِقُ كُلِّ شَيْءٍ﴾ — سورة الزمر، الآية ٦٢</li>
+   <li>سورة الإخلاص كاملة — وحدانية الله، وأنه لم يلد ولم يولد</li>
+   <li>﴿الرَّحْمَٰنُ عَلَى الْعَرْشِ اسْتَوَىٰ﴾ — سورة طه، الآية ٥</li>
+   <li>سؤال النبي ﷺ للجارية «أين الله؟» قالت: في السماء — رواه مسلم</li>
+   <li>﴿إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ﴾ — سورة البقرة، الآية ١٩٥</li>
+   <li>التلاوة: الشيخ محمود خليل الحصري — من موقع everyayah.com</li>
+  </ul></div>
+  <div class="note">القرآن الكريم لا يُقرأ بالصوت الآلي أبداً في التطبيق — يُسمع بتلاوة القارئ فقط، وإن لم يتوفر الإنترنت تظهر الآية مكتوبة ليقرأها الأب.</div>`;
+  show('info');
+};
+$('#openTv').onclick=()=>{
+  $('#infoTitle').textContent='على التلفزيون';
+  $('#infoBody').innerHTML=`
+  <div class="row" style="display:block"><b>الطريقة ١ — عرض شاشة الجوال (الأسهل)</b><small>من الجوال: اسحب لأسفل ← «عرض الشاشة / Smart View / Cast» ← اختر التلفزيون. اقلب الجوال بالعرض ليملأ الشاشة.</small></div>
+  <div class="row" style="display:block"><b>الطريقة ٢ — متصفح التلفزيون</b><small>افتح متصفح التلفزيون واكتب الرابط:<br><span dir="ltr" id="tvUrl" style="font-weight:800;color:#1b6f6a"></span><br>يتفعّل «وضع التلفزيون» تلقائياً، والتنقل بأسهم الريموت وزر OK.</small></div>
+  <div class="note">التسجيلات بصوتك تُحفظ على الجهاز الذي سجّلت عليه فقط. للتلفزيون استخدم الطريقة ١ ليسمع الطفل صوتك.</div>`;
+  $('#tvUrl').textContent=location.href.replace(/[#?].*$/,'');
+  show('info');
+};
+
+/* ================= Parent voice recording ================= */
+function narrationList(){
+  const out=[];
+  LESSONS.filter(l=>l.steps).forEach(l=>l.steps.forEach((s,i)=>{
+    const w=s.sp?SPK[s.sp].n:'';
+    out.push({k:l.id+'-'+i,t:stripTags(s.text),w});
+    if(s.good)out.push({k:l.id+'-'+i+'-good',t:s.good,w});
+    if(s.bad)out.push({k:l.id+'-'+i+'-bad',t:s.bad,w});
+    if(s.items)s.items.forEach((it,j)=>out.push({k:'tap-'+j,t:'ربنا خلق '+it.n,w}));
+  }));
+  out.push({k:'tap-done',t:'صح! ربنا خلق كل الحاجات دي',w:''});
+  return out;
+}
+let mediaRec=null,recKey=null;
+async function renderRec(){
+  const have=new Set((await idb.keys())||[]);
+  const list=narrationList();
+  $('#recList').innerHTML=`<div class="note">اضغط 🎙️ واقرأ الجملة بصوتك بهدوء، ثم ⏹️. صوتك سيحل محل الصوت الآلي. سجّلها بصوت هادي وبطيء، كأنك بتحكي لطفلك. (${AR(have.size)} من ${AR(list.length)} مسجّلة)</div>`+
+   list.map(x=>`<div class="rec-item ${have.has(x.k)?'has':''}" data-k="${x.k}"><p>${x.w?`<b style="color:${x.w==='مريم'?'#c2497a':'#2b7bbd'}">${x.w}:</b> `:''}${x.t}</p><div class="btns">
+     <button data-f data-a="rec">🎙️ سجّل</button>${have.has(x.k)?'<button data-f data-a="play">▶️ اسمع</button><button data-f data-a="del">🗑️ احذف</button>':''}</div></div>`).join('');
+}
+$('#recList').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const k=b.closest('.rec-item').dataset.k,a=b.dataset.a;
+  if(a==='play'){say(k,'')}
+  else if(a==='del'){await idb.del(k);renderRec()}
+  else if(a==='rec'){
+    if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();return}
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const chunks=[];mediaRec=new MediaRecorder(stream);recKey=k;
+      mediaRec.ondataavailable=ev=>chunks.push(ev.data);
+      mediaRec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());
+        await idb.put(recKey,new Blob(chunks,{type:mediaRec.mimeType||'audio/webm'}));mediaRec=null;renderRec()};
+      mediaRec.start();b.textContent='⏹️ إيقاف';b.classList.add('recording');
+    }catch(err){alert('لازم تسمح للتطبيق باستخدام الميكروفون')}
+  }
+});
+$('#openRec').onclick=()=>{renderRec();show('recorder')};
+
+/* ================= Boot ================= */
+$('#logoBox').innerHTML=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff8e6"/>
+  ${A.moon(128,70,26)}${A.star(60,52,1.2)}${A.star(150,120,.9,.5)}
+  ${A.kid(78,182,'boy',.62,true)}${A.kid(128,182,'girl',.6,false,.4)}</svg>`;
+applyTV();renderHome();
+$('#startBtn').onclick=()=>{
+  sfx.pop();
+  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){} // unlock on iOS
+  show('home',false);
+};
+if(settings.tv)setTimeout(()=>$('#startBtn').focus(),300);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

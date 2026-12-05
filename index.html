@@ -311,7 +311,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.5.1';
+const VERSION='0.5.2';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -511,7 +511,7 @@ const LESSONS=[
     art:()=>A.sky('#6cc4ff','#dff4ff')+A.cloud(40,90,1.1)+A.cloud(380,50,.9,-6)+A.cloud(600,120,1,-12)+A.sparkles()+A.ground()+A.kid(330,410,'boy',1.1)+A.kid(470,410,'girl',1.05,false,.4)},
    {t:'scene',text:'يلا نقول مع بعض: <b class="hl">لا إله إلا الله</b> ✨',
     art:()=>A.sky('#1b6f6a','#25a59c')+A.sparkles()+`<text x="400" y="225" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="92" fill="#fff6b0" class="glow">لَا إِلَٰهَ إِلَّا ٱللَّهُ</text>`+A.ground('#1e8a7f','#16685f')+A.kid(170,420,'boy',.9,true)+A.kid(630,420,'girl',.9,true,.4)},
-   {t:'scene',text:'ربنا ادّانا أكل وبيت ولُعب… نقول: <b class="hl">الحمد لله</b> 🤲',
+   {t:'scene',text:'ربنا ادّانا أكل وبيت ولعب… نقول: <b class="hl">الحمد لله</b> 🤲',
     art:()=>A.sky('#ffe9c7','#fffaf0')+`<g class="popin"><path d="M300 300 L400 210 L500 300Z" fill="#e85d4a"/><rect x="320" y="300" width="160" height="110" fill="#ffd38a"/><rect x="380" y="340" width="40" height="70" fill="#8b5a2b"/><rect x="335" y="320" width="34" height="30" fill="#8fd3ff"/><rect x="431" y="320" width="34" height="30" fill="#8fd3ff"/></g>`+A.ground()+A.tree(110,360,.8)+A.kid(600,415,'girl',1)+A.kid(220,415,'boy',1,false,.3)+`<text x="400" y="140" text-anchor="middle" font-size="64" font-weight="800" fill="#1b6f6a" font-family="Baloo Bhaijaan 2,sans-serif" class="beat">الحمد لله</text>`},
    /* ---- games ---- */
    {t:'tap',text:'يلا ندوس على كل حاجة <b class="hl">ربنا خلقها</b> 👆',

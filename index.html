@@ -311,7 +311,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.5.3';
+const VERSION='0.5.4';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -690,7 +690,7 @@ const W2={
   drops(pts){return pts.map(([x,y],i)=>`<g class="drip" style="animation-delay:${i*.45}s"><path transform="translate(${x} ${y}) scale(.4)" d="M0-9 C5-2 7 3 0 8 C-7 3-5-2 0-9Z" fill="#4fb3f0"/></g>`).join('')}
 };
 const WP={
-  rest:{n:[8,-38],f:[0,-40]},
+  rest:{n:[5,-36],f:[-2,-36]},
   hands:{n:[49,-66],f:[53,-64]},
   mouth:{n:[30,-104],f:[33,-102]},
   face:{n:[26,-118],f:[24,-112]},
@@ -716,7 +716,7 @@ LESSONS[2]={id:'l3',title:'الوضوء',em:'💧',open:true,badge:'نجمة ا�
  steps:[
   {t:'scene',text:'السلام عليكم 👋 النهارده هنتعلم إزاي <b class="hl">نتوضى</b> 💧',
    art:()=>wBg()+A.wScene('rest')},
-  {t:'scene',text:'قبل ما نصلي لازم <b class="hl">نتوضى</b>، عشان نبقى طاهرين ونضاف ✨',
+  {t:'scene',text:'قبل ما نصلي لازم <b class="hl">نتوضى</b>، عشان نبقى طاهرين، وعشان <b class="hl">ربنا أمرنا بكده</b> ✨',
    art:()=>wBg()+A.sparkles()+A.mosque(640,330,.55,'#f3dfb3')+A.wScene('rest',{flow:false})},
   {t:'scene',text:'الأول ننوي في قلبنا، ونقول: <b class="hl">بسم الله</b>',
    art:()=>wBg()+`<g class="popin"><rect x="250" y="40" width="300" height="110" rx="26" fill="#fff" stroke="#f5b62e" stroke-width="6"/></g><text x="400" y="118" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="60" fill="#1b6f6a" class="glow">بِسْمِ ٱللَّهِ</text>`+A.wScene('rest',{flow:false})},

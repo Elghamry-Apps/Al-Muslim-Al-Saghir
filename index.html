@@ -198,6 +198,22 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.6)}}
 .caption .w{display:inline-block;animation:word 1.2s ease both;color:#b9ad97}
 @keyframes word{0%{color:#b9ad97;transform:none}30%{color:#1b6f6a;transform:scale(1.25)}100%{color:#1b6f6a;transform:none}}
+.tap-item.pillar{width:13%;height:58%;aspect-ratio:auto;border-radius:16px;background:rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 2px 6px;gap:2px}
+.tap-item.pillar svg{width:62%;height:78%}
+.tap-item.pillar span{font-size:clamp(11px,2.3vw,20px);font-weight:800;color:#5a3a00;font-family:"Baloo Bhaijaan 2",sans-serif}
+.tap-item.pillar:not(.got) svg{filter:grayscale(1);opacity:.4}
+.tap-item.pillar.got{transform:translateY(-6px);box-shadow:0 0 0 5px var(--gold)}
+.roofdrop{position:absolute;left:4%;right:4%;top:2%;height:30%;animation:roofdrop .9s cubic-bezier(.3,1.5,.5,1) both;pointer-events:none}
+.roofdrop svg{width:100%;height:100%}
+@keyframes roofdrop{from{transform:translateY(-120%)}to{transform:none}}
+.seqhl{animation:seqhl 1s ease both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes seqhl{0%{transform:none;filter:none}40%{transform:scale(1.12);filter:drop-shadow(0 0 14px #ffd54a)}100%{transform:none;filter:none}}
+.coinfall{animation:coinfall 2.8s ease-in infinite both}
+@keyframes coinfall{0%{transform:translateY(0);opacity:0}10%{opacity:1}80%{transform:translateY(180px);opacity:1}100%{transform:translateY(190px);opacity:0}}
+.swing{animation:swing 2.4s ease-in-out infinite;transform-origin:0 -90px}
+@keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.caption .hadith{display:block;font-family:"Amiri Quran","Amiri",serif;font-weight:400;font-size:1.25em;color:#7a4b00;background:#fff8e6;border-radius:14px;padding:4px 10px;margin-top:8px}
+.caption .hsrc{display:block;font-size:.6em;color:#8a7f6b;margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 @media (max-height:560px) and (orientation:landscape){
  .stage-wrap{flex-direction:row;align-items:flex-start;justify-content:center;gap:10px}
@@ -286,7 +302,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.3.0';
+const VERSION='0.4.0';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -338,7 +354,7 @@ const sfx={
 /* ================= Narration (parent voice > device TTS) ================= */
 let arVoice=null, curAudio=null, narrToken=0, curSp=null;
 const missingAudio=new Set();
-const AUDIO_ALIAS={'l1-13-bad':'l1-11-bad'};
+const AUDIO_ALIAS={'l1-13-bad':'l1-11-bad','l2-11-bad':'l1-11-bad'};
 function pickVoice(){
   if(!('speechSynthesis' in window))return;
   const vs=speechSynthesis.getVoices();
@@ -519,6 +535,90 @@ const LESSONS=[
  {id:'l6',title:'قصار السور',em:'🌙'}
 ];
 
+/* ================= Lesson 2 art: أركان الإسلام الخمسة ================= */
+const PIL=[{n:'الشهادة',c:'#25a59c'},{n:'الصلاة',c:'#4fa3e3'},{n:'الزكاة',c:'#5cbf6a'},{n:'الصوم',c:'#7e57c2'},{n:'الحج',c:'#f08c00'}];
+const pilX=i=>570-i*85; // first pillar on the right (RTL)
+Object.assign(A,{
+  pillar(i,lbl=true){const x=pilX(i),c=PIL[i].c;
+    return `<rect x="${x-29}" y="190" width="58" height="16" rx="4" fill="${c}"/><rect x="${x-23}" y="204" width="46" height="170" rx="6" fill="${c}"/><rect x="${x-17}" y="214" width="8" height="150" rx="4" fill="#fff" opacity=".25"/><rect x="${x-29}" y="370" width="58" height="12" rx="4" fill="${c}"/>`
+     +(lbl?`<text x="${x}" y="428" text-anchor="middle" font-size="21" font-weight="800" fill="#5a3a00" font-family="Baloo Bhaijaan 2,sans-serif">${PIL[i].n}</text>`:'');},
+  roof(){return `<path d="M165 192 L400 92 L635 192Z" fill="#fff3d6" stroke="#c9a24a" stroke-width="6" stroke-linejoin="round"/>${A.moon(400,70,20)}`},
+  islamHouse(o={}){
+    const {stagger=false,hl=-1,seq=false,tr=''}=o;
+    let p='';for(let i=0;i<5;i++){
+      const inner=A.pillar(i);
+      if(stagger)p+=`<g class="appear" style="animation-delay:${.5+i*.9}s">${inner}</g>`;
+      else if(seq)p+=`<g class="seqhl" style="animation-delay:${.3+i*1}s">${inner}</g>`;
+      else if(hl>=0)p+=i===hl?`<g class="glow">${inner}</g>`:`<g opacity=".3">${inner}</g>`;
+      else p+=inner;}
+    const base=`<rect x="175" y="380" width="450" height="18" rx="6" fill="#d9c49a"/><rect x="155" y="396" width="490" height="14" rx="6" fill="#c9b07e"/>`;
+    const roof=stagger?`<g class="appear" style="animation-delay:5.2s">${A.roof()}</g>`:A.roof();
+    return `<g ${tr?`transform="${tr}"`:''}>${base}${p}${roof}</g>`;
+  },
+  smallHouse(hl){return A.islamHouse({hl,tr:'translate(-5 95) scale(.62)'})},
+  shahadaCard(x,y){return `<g class="popin"><rect x="${x-140}" y="${y-95}" width="280" height="190" rx="22" fill="#fff8e6" stroke="#c9a24a" stroke-width="6"/>
+    <text x="${x}" y="${y-18}" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="36" fill="#1b6f6a">لَا إِلَٰهَ إِلَّا ٱللَّهُ</text>
+    <text x="${x}" y="${y+50}" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="36" fill="#7a4b00">مُحَمَّدٌ رَسُولُ ٱللَّهِ</text></g>`},
+  fivePrayers(){const pts=[[670,190],[620,135],[555,112],[490,135],[440,190]]; // ١ on the right (RTL)
+    const ic=[`<circle r="18" fill="#ffd9a0"/><circle r="10" fill="#ffb347"/>`,`<circle r="22" fill="#ffd84d" stroke="#ffb703" stroke-width="4"/>`,`<circle r="19" fill="#ffc94d" stroke="#f0a500" stroke-width="4"/>`,`<circle r="20" fill="#ff8a3d"/><rect x="-24" y="2" width="48" height="22" fill="#9fd7ff"/>`,`<circle r="18" fill="#ffe98a"/><circle cx="8" cy="-5" r="15" fill="#9fd7ff"/>`];
+    return pts.map((q,i)=>`<g class="appear" style="animation-delay:${1.6+i*.5}s"><g transform="translate(${q[0]} ${q[1]})">${ic[i]}<text y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#1b6f6a" font-family="Baloo Bhaijaan 2,sans-serif">${AR(i+1)}</text></g></g>`).join('')
+      +A.mosque(555,380,.62,'#f3dfb3');},
+  zakatBox(x,y){let c='';for(let i=0;i<4;i++)c+=`<g class="coinfall" style="animation-delay:${i*.7}s"><circle cx="${x-30+i*20}" cy="${y-200}" r="13" fill="#ffd54a" stroke="#e0a800" stroke-width="3"/></g>`;
+    return c+`<g class="popin"><rect x="${x-75}" y="${y-60}" width="150" height="100" rx="14" fill="#8b5a2b"/><rect x="${x-80}" y="${y-70}" width="160" height="20" rx="8" fill="#a06b38"/><rect x="${x-35}" y="${y-64}" width="70" height="8" rx="4" fill="#3d2410"/>${A.heart(x,y-10,1.1)}</g>`},
+  lantern(x,y){return `<g transform="translate(${x} ${y})"><g class="swing"><line x1="0" y1="-90" x2="0" y2="-40" stroke="#c9a24a" stroke-width="3"/><path d="M-14-40 H14 L20-28 H-20Z" fill="#c9a24a"/><path d="M-22-28 H22 L30 20 L18 52 H-18 L-30 20Z" fill="#f5b62e" stroke="#a87400" stroke-width="3"/><path d="M-12-20 H12 L18 18 L10 44 H-10 L-18 18Z" fill="#ff7043" opacity=".85"/><path d="M-18 52 H18 L10 64 H-10Z" fill="#c9a24a"/></g></g>`},
+  dates(x,y){return `<g class="popin"><ellipse cx="${x}" cy="${y}" rx="70" ry="16" fill="#e0e0e0"/><ellipse cx="${x}" cy="${y-4}" rx="60" ry="11" fill="#fafafa"/>${[-34,-12,10,32].map((d,i)=>`<ellipse cx="${x+d}" cy="${y-12-(i%2)*5}" rx="13" ry="8" fill="#6d3b1f"/>`).join('')}</g>`},
+  kaaba(x,y){const path=`M${x+150},${y+40} A150,34 0 1,0 ${x-150},${y+40} A150,34 0 1,0 ${x+150},${y+40}`;
+    let dots='';for(let i=0;i<9;i++)dots+=`<circle r="6" fill="#fff" stroke="#bbb"><animateMotion dur="9s" begin="-${i}s" repeatCount="indefinite" path="${path}"/></circle>`;
+    return `<ellipse cx="${x}" cy="${y+40}" rx="160" ry="40" fill="#f3ead7"/>
+     <g class="popin"><path d="M${x-80} ${y-110} L${x+40} ${y-125} L${x+90} ${y-100} L${x-30} ${y-85}Z" fill="#2b2b2b"/>
+     <path d="M${x-80} ${y-110} L${x-30} ${y-85} L${x-30} ${y+45} L${x-80} ${y+25}Z" fill="#141414"/>
+     <path d="M${x-30} ${y-85} L${x+90} ${y-100} L${x+90} ${y+30} L${x-30} ${y+45}Z" fill="#1f1f1f"/>
+     <path d="M${x-30} ${y-58} L${x+90} ${y-73} L${x+90} ${y-58} L${x-30} ${y-43}Z" fill="#d4a63a"/>
+     <path d="M${x-80} ${y-83} L${x-30} ${y-58} L${x-30} ${y-43} L${x-80} ${y-68}Z" fill="#b8902e"/>
+     <path d="M${x+40} ${y-18} L${x+66} ${y-21} L${x+66} ${y+22} L${x+40} ${y+25}Z" fill="#d4a63a"/></g>${dots}`},
+  fiveHand(){let c='';for(let i=0;i<5;i++){const a=(-90+i*72)*Math.PI/180;c+=`<g class="appear" style="animation-delay:${.4+i*.25}s"><circle cx="${400+Math.cos(a)*150}" cy="${215+Math.sin(a)*150}" r="34" fill="${PIL[i].c}"/></g>`}
+    return c+`<g class="popin"><circle cx="400" cy="215" r="95" fill="#fff" stroke="#f5b62e" stroke-width="8"/><text x="400" y="262" text-anchor="middle" font-size="130" font-weight="800" fill="#f08c00" font-family="Baloo Bhaijaan 2,sans-serif">٥</text></g>`}
+});
+const pillarIcon=i=>`<svg viewBox="0 0 60 200"><rect x="0" y="6" width="60" height="16" rx="4" fill="${PIL[i].c}"/><rect x="7" y="20" width="46" height="160" rx="6" fill="${PIL[i].c}"/><rect x="13" y="30" width="8" height="140" rx="4" fill="#fff" opacity=".3"/><rect x="0" y="178" width="60" height="14" rx="4" fill="${PIL[i].c}"/></svg>`;
+const houseIcon=`<svg viewBox="0 0 200 170"><path d="M30 80 L100 20 L170 80Z" fill="#e85d4a"/><rect x="45" y="80" width="110" height="80" fill="#ffd38a"/><rect x="88" y="110" width="26" height="50" fill="#8b5a2b"/><rect x="58" y="95" width="22" height="20" fill="#8fd3ff"/><rect x="122" y="95" width="22" height="20" fill="#8fd3ff"/></svg>`;
+const treeIcon=`<svg viewBox="-80 -110 160 170">${A.tree(0,0,1)}</svg>`;
+const kaabaIcon=`<svg viewBox="0 0 200 180"><path d="M30 40 L130 28 L175 48 L75 60Z" fill="#2b2b2b"/><path d="M30 40 L75 60 L75 165 L30 148Z" fill="#141414"/><path d="M75 60 L175 48 L175 152 L75 165Z" fill="#1f1f1f"/><path d="M75 82 L175 70 L175 82 L75 94Z" fill="#d4a63a"/><path d="M30 62 L75 82 L75 94 L30 74Z" fill="#b8902e"/><path d="M140 112 L160 110 L160 145 L140 147Z" fill="#d4a63a"/></svg>`;
+LESSONS[1]={id:'l2',title:'أركان الإسلام الخمسة',em:'🕌',open:true,badge:'نجمة الأركان',
+ steps:[
+  {t:'scene',text:'السلام عليكم 👋 النهارده هنتعلم <b class="hl">أركان الإسلام الخمسة</b> ✋',
+   art:()=>A.sky('#d8f3ef','#ffffff')+A.sparkles()+A.fiveHand()+A.kid(110,440,'boy',.75,true)+A.kid(690,440,'girl',.75,true,.4)},
+  {t:'scene',text:'الإسلام زي <b class="hl">بيت كبير</b> 🏠 واقف على <b class="hl">خمس عواميد</b>.',
+   art:()=>A.sky('#cdeeff','#f4fbff')+A.cloud(60,70,.8)+A.cloud(560,50,.7,-7)+A.islamHouse({stagger:true})},
+  {t:'scene',text:'العمود الأول: <b class="hl">الشهادة</b>. نقول: أشهد أن لا إله إلا الله، وأشهد أن محمدًا رسول الله.',
+   art:()=>A.sky('#d8f3ef','#ffffff')+A.smallHouse(0)+A.shahadaCard(550,215)},
+  {t:'scene',text:'العمود التاني: <b class="hl">الصلاة</b> 🕌 بنصلي لربنا خمس مرات كل يوم.',
+   art:()=>A.sky('#cfe9ff','#f4fbff')+A.smallHouse(1)+A.fivePrayers()},
+  {t:'scene',text:'العمود التالت: <b class="hl">الزكاة</b> 💝 بنِدّي من فلوسنا للفقرا والمحتاجين.',
+   art:()=>A.sky('#e3f7e5','#ffffff')+A.smallHouse(2)+A.zakatBox(550,330)},
+  {t:'scene',text:'العمود الرابع: <b class="hl">الصيام</b> 🌙 في رمضان بنصوم من الفجر لحد المغرب.',
+   art:()=>A.night()+A.sparkles()+A.moon(470,110,40)+A.smallHouse(3)+A.lantern(640,190)+A.dates(560,370)},
+  {t:'scene',text:'العمود الخامس: <b class="hl">الحج</b> 🕋 بنروح بيت ربنا، الكعبة، في مكة.',
+   art:()=>A.sky('#ffe9c7','#fffaf0')+A.smallHouse(4)+A.kaaba(555,300)},
+  {t:'scene',text:'دول أركان الإسلام الخمسة: <span class="w" style="animation-delay:.3s">الشهادة،</span> <span class="w" style="animation-delay:1.3s">والصلاة،</span> <span class="w" style="animation-delay:2.3s">والزكاة،</span> <span class="w" style="animation-delay:3.3s">والصيام،</span> <span class="w" style="animation-delay:4.3s">والحج</span> ✋',
+   art:()=>A.sky('#cdeeff','#f4fbff')+A.islamHouse({seq:true})},
+  {t:'scene',text:'والنبي ﷺ قال: <span class="hadith">«بُنِيَ الإسْلَامُ علَى خَمْسٍ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
+   say:'والنبي صلى الله عليه وسلم قال: بُنِيَ الإسلامُ على خَمْس.',
+   art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+A.islamHouse({tr:'translate(80 40) scale(.8)'})},
+  {t:'tap',text:'يلا نبني <b class="hl">بيت الإسلام</b> 👷 ندوس على العواميد',itemCls:'pillar',
+   items:PIL.map((p,i)=>({n:p.n,say:p.n,cap:`<b class="hl">${p.n}</b> ✨`,x:7+i*18,y:26,svg:pillarIcon(i)+`<span>${p.n}</span>`})),
+   done:'صح! بيت الإسلام بقى كامل 🎉',
+   onDone:st=>{const r=document.createElement('div');r.className='roofdrop';r.innerHTML=`<svg viewBox="150 50 500 160">${A.roof()}</svg>`;st.appendChild(r)},
+   bg:()=>A.sky('#cdeeff','#f4fbff')+`<rect x="0" y="392" width="800" height="60" fill="#d9c49a"/>`},
+  {t:'choose',text:'الإسلام واقف على كام عمود؟ 🤔',opts:[{h:'٣'},{h:'٥',ok:true},{h:'٤'}],cls:'big-num',
+   good:'صح! خمس عواميد ✋',bad:'يلا نعد تاني',bg:()=>A.sky('#d8f3ef','#ffffff')},
+  {t:'choose',text:'بنصلي كام مرة في اليوم؟ 🕌',opts:[{h:'٢'},{h:'٥',ok:true},{h:'١٠'}],cls:'big-num',
+   good:'صح! خمس صلوات كل يوم',bad:'يلا نحاول تاني',bg:()=>A.sky('#cfe9ff','#f4fbff')},
+  {t:'choose',text:'بيت ربنا اللي بنروحه في الحج اسمه إيه؟',
+   opts:[{h:kaabaIcon+'الكعبة',ok:true},{h:houseIcon+'بيتنا'},{h:treeIcon+'الجنينة'}],
+   good:'صح! الكعبة في مكة 🕋',bad:'لأ… يلا نفكر تاني',bg:()=>A.sky('#ffe9c7','#fffaf0')},
+  {t:'reward',text:'صح! 🌟 عرفنا أركان الإسلام الخمسة.'}
+ ]};
+
 /* ================= Navigation ================= */
 const history_=[];
 function show(id,push=true){
@@ -599,6 +699,8 @@ function verseHtml(v){
 const SPK={y:{n:'يوسف'},m:{n:'مريم'}};
 function spkHtml(w){if(!w)return'';const k=w==='y'?'boy':'girl';
   return `<div class="spk ${w}"><svg viewBox="-46 -168 92 96">${A.kid(0,0,k,1)}</svg><span><b>${SPK[w].n}</b></span></div>`}
+function tapKey(l,i,j){return l.id==='l1'?'tap-'+j:l.id+'-'+i+'-t'+j}
+function tapSay(it){return it.say||('ربنا خلق '+it.n)}
 function stripTags(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent}
 async function renderStep(){
   stopAll();
@@ -613,21 +715,21 @@ async function renderStep(){
   const key=L.id+'-'+idx;
   if(s.t==='scene'){
     stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.art()}</svg>`;
-    const ok=await say(key,stripTags(s.text));
+    const ok=await say(key,s.say||stripTags(s.text));
     if(ok&&s.verse)await recite(s.verse.ayat);
     if(settings.tv&&document.activeElement!==$('#prevBtn'))$('#nextBtn').focus();
   }
   else if(s.t==='tap'){
     let got=0;
     stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.bg()}</svg>`+
-      s.items.map((it,i)=>`<button class="tap-item" style="right:${it.x}%;top:${it.y}%" data-i="${i}" aria-label="${it.n}">${it.svg}</button>`).join('');
+      s.items.map((it,i)=>`<button class="tap-item ${s.itemCls||''}" style="right:${it.x}%;top:${it.y}%" data-i="${i}" aria-label="${it.n}">${it.svg}</button>`).join('');
     stage.querySelectorAll('.tap-item').forEach(b=>b.addEventListener('click',()=>{
       if(b.classList.contains('got'))return;
       b.classList.add('got');sfx.star();got++;
       const it=s.items[+b.dataset.i];
-      say('tap-'+b.dataset.i,'ربنا خلق '+it.n);
-      cap.innerHTML=spkHtml(s.sp)+`ربنا خلق <b class="hl">${it.n}</b> ✨ (${AR(got)} من ${AR(s.items.length)})`;
-      if(got===s.items.length){finishStep('صح! ربنا خلق كل الحاجات دي 🎉','tap-done')}
+      say(tapKey(L,idx,+b.dataset.i),tapSay(it));
+      cap.innerHTML=(it.cap||`ربنا خلق <b class="hl">${it.n}</b> ✨`)+` (${AR(got)} من ${AR(s.items.length)})`;
+      if(got===s.items.length){if(s.onDone)s.onDone(stage);finishStep(s.done||'صح! ربنا خلق كل الحاجات دي 🎉',tapKey(L,idx,'done'))}
       else if(settings.tv){const n=stage.querySelector('.tap-item:not(.got)');if(n)n.focus()}
     }));
     say(key,stripTags(s.text));
@@ -736,12 +838,12 @@ function narrationList(){
   const out=[];
   LESSONS.filter(l=>l.steps).forEach(l=>l.steps.forEach((s,i)=>{
     const w=s.sp?SPK[s.sp].n:'';
-    out.push({k:l.id+'-'+i,t:stripTags(s.text),w});
+    out.push({k:l.id+'-'+i,t:s.say||stripTags(s.text),w});
     if(s.good)out.push({k:l.id+'-'+i+'-good',t:s.good,w});
     if(s.bad)out.push({k:l.id+'-'+i+'-bad',t:s.bad,w});
-    if(s.items)s.items.forEach((it,j)=>out.push({k:'tap-'+j,t:'ربنا خلق '+it.n,w}));
+    if(s.items){s.items.forEach((it,j)=>out.push({k:tapKey(l,i,j),t:tapSay(it),w}));
+      out.push({k:tapKey(l,i,'done'),t:stripTags(s.done||'صح! ربنا خلق كل الحاجات دي'),w})}
   }));
-  out.push({k:'tap-done',t:'صح! ربنا خلق كل الحاجات دي',w:''});
   return out;
 }
 let mediaRec=null,recKey=null;

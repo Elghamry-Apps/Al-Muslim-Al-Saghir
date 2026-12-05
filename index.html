@@ -311,7 +311,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.5.2';
+const VERSION='0.5.3';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -514,7 +514,7 @@ const LESSONS=[
    {t:'scene',text:'ربنا ادّانا أكل وبيت ولعب… نقول: <b class="hl">الحمد لله</b> 🤲',
     art:()=>A.sky('#ffe9c7','#fffaf0')+`<g class="popin"><path d="M300 300 L400 210 L500 300Z" fill="#e85d4a"/><rect x="320" y="300" width="160" height="110" fill="#ffd38a"/><rect x="380" y="340" width="40" height="70" fill="#8b5a2b"/><rect x="335" y="320" width="34" height="30" fill="#8fd3ff"/><rect x="431" y="320" width="34" height="30" fill="#8fd3ff"/></g>`+A.ground()+A.tree(110,360,.8)+A.kid(600,415,'girl',1)+A.kid(220,415,'boy',1,false,.3)+`<text x="400" y="140" text-anchor="middle" font-size="64" font-weight="800" fill="#1b6f6a" font-family="Baloo Bhaijaan 2,sans-serif" class="beat">الحمد لله</text>`},
    /* ---- games ---- */
-   {t:'tap',text:'يلا ندوس على كل حاجة <b class="hl">ربنا خلقها</b> 👆',
+   {t:'tap',text:'يلا نلمس كل حاجة <b class="hl">ربنا خلقها</b> 👆',
     items:[
      {n:'الشمس',x:8,y:10,svg:'<svg viewBox="-100 -100 200 200">'+A.sun(0,0,45,'')+'</svg>'},
      {n:'القمر',x:42,y:6,svg:'<svg viewBox="-70 -70 140 140">'+A.moon(0,0,48)+'</svg>'},
@@ -626,7 +626,7 @@ LESSONS[1]={id:'l2',title:'أركان الإسلام الخمسة',em:'🕌',ope
   {t:'scene',text:'والنبي ﷺ قال: <span class="hadith">«بُنِيَ الإسْلَامُ علَى خَمْسٍ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
    say:'والنبي صلى الله عليه وسلم قال: بُنِيَ الإسلامُ على خَمْس.',
    art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+A.islamHouse({tr:'translate(80 40) scale(.8)'})},
-  {t:'tap',text:'يلا نبني <b class="hl">بيت الإسلام</b> 👷 ندوس على العواميد',itemCls:'pillar',
+  {t:'tap',text:'يلا نبني <b class="hl">بيت الإسلام</b> 👷 نلمس العواميد',itemCls:'pillar',
    items:PIL.map((p,i)=>({n:p.n,say:p.n,cap:`<b class="hl">${p.n}</b> ✨`,x:7+i*18,y:26,svg:pillarIcon(i)+`<span>${p.n}</span>`})),
    done:'صح! بيت الإسلام بقى كامل 🎉',
    onDone:st=>{const r=document.createElement('div');r.className='roofdrop';r.innerHTML=`<svg viewBox="150 50 500 160">${A.roof()}</svg>`;st.appendChild(r)},
@@ -740,7 +740,7 @@ LESSONS[2]={id:'l3',title:'الوضوء',em:'💧',open:true,badge:'نجمة ا�
      return `<g class="seqhl" style="animation-delay:${.3+i}s"><circle cx="${xx}" cy="${y}" r="62" fill="#fff" stroke="#4fb3f0" stroke-width="5"/><g transform="translate(${xx} ${y-6}) scale(.95)">${WI[w.k]}</g><circle cx="${xx+46}" cy="${y-46}" r="18" fill="#1b6f6a"/><text x="${xx+46}" y="${y-37}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">${AR(i+1)}</text></g>`}).join('')},
   {t:'scene',text:'ومنسرفش في المية 💧 نقفل <b class="hl">الحنفية</b> كويس.',
    art:()=>wBg()+A.wScene('rest',{flow:false})+`<g class="popin"><circle cx="620" cy="150" r="40" fill="#5cbf6a"/><path d="M600 150 l14 14 l26 -28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`},
-  {t:'tap',ordered:true,text:'يلا نتوضى بالترتيب 💧 ندوس على كل خطوة',itemCls:'pillar wstep',
+  {t:'tap',ordered:true,text:'يلا نتوضى بالترتيب 💧 نلمس كل خطوة',itemCls:'pillar wstep',
    items:WSTEPS.map((w,i)=>({n:w.n,say:w.n,cap:`<b class="hl">${w.n}</b> 💧`,x:8+(i%3)*31,y:i<3?6:52,svg:wIcon(w.k)+`<span>${w.n}</span>`})),
    done:'صح! كده اتوضينا 🎉',bg:()=>wBg()},
   {t:'choose',text:'بنغسل إيدينا كام مرة؟ 🖐️',opts:[{h:'١'},{h:'٢'},{h:'٣',ok:true}],cls:'big-num',

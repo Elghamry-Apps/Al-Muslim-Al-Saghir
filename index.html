@@ -303,7 +303,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
     <div class="row"><div>سجّل الدروس بصوتك<small>صوتك يحل محل الصوت الآلي</small></div><button class="sbtn" data-f id="openRec">افتح</button></div>
     <div class="row"><div>مشاهدة على التلفزيون<small>طريقة عرض التطبيق على الشاشة الكبيرة</small></div><button class="sbtn" data-f id="openTv">الطريقة</button></div>
     <div class="row"><div>المصادر</div><button class="sbtn" data-f id="openSrc">عرض</button></div>
-    <div class="row"><div>مسح التقدم والنجوم</div><button class="sbtn red" data-f id="resetBtn">مسح</button></div>
+    <div class="row"><div>مسح التقدم والنجوم<small>لإعادة استخدام التطبيق من الأول: لطفل تاني، أو عشان تعيدوا الدروس من جديد. تسجيلات صوتك مش بتتمسح.</small></div><button class="sbtn red" data-f id="resetBtn">مسح</button></div>
     <p class="ver">وعي المسلم الصغير — الإصدار <span id="ver"></span></p>
   </div>
 </section>
@@ -328,7 +328,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.9.9';
+const VERSION='0.9.10';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 

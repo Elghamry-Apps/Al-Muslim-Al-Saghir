@@ -299,9 +299,9 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
   <div class="sheet">
     <div class="row"><div>الصوت الآلي (يقرأ الكلام)<small id="voiceInfo"></small></div><button class="tog" data-f data-key="tts"></button></div>
     <div class="row"><div>المؤثرات الصوتية<small>صوت خفيف عند الإجابة (بدون موسيقى)</small></div><button class="tog" data-f data-key="sfx"></button></div>
-    <div class="row"><div>وضع التلفزيون<small>خط أكبر وتحكم بالريموت</small></div><button class="tog" data-f data-key="tv"></button></div>
+    <div class="row"><div>وضع التلفزيون 📺<small>خط أكبر وتحكم بالريموت</small></div><button class="tog" data-f data-key="tv"></button></div>
     <div class="row"><div>سجّل الدروس بصوتك<small>صوتك يحل محل الصوت الآلي</small></div><button class="sbtn" data-f id="openRec">افتح</button></div>
-    <div class="row"><div>مشاهدة على التلفزيون<small>طريقة عرض التطبيق على الشاشة الكبيرة</small></div><button class="sbtn" data-f id="openTv">الطريقة</button></div>
+    <div class="row"><div>مشاهدة على التلفزيون 📺<small>طريقة عرض التطبيق على الشاشة الكبيرة</small></div><button class="sbtn" data-f id="openTv">الطريقة</button></div>
     <div class="row"><div>المصادر</div><button class="sbtn" data-f id="openSrc">عرض</button></div>
     <div class="row"><div>مسح التقدم والنجوم<small>لإعادة استخدام التطبيق من الأول: لطفل تاني، أو عشان تعيدوا الدروس من جديد. تسجيلات صوتك مش بتتمسح.</small></div><button class="sbtn red" data-f id="resetBtn">مسح</button></div>
     <p class="ver">وعي المسلم الصغير — الإصدار <span id="ver"></span></p>
@@ -328,7 +328,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.9.10';
+const VERSION='0.9.11';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1344,17 +1344,17 @@ $('#openSrc').onclick=()=>{
   show('info');
 };
 $('#openTv').onclick=()=>{
-  $('#infoTitle').textContent='على التلفزيون';
+  $('#infoTitle').textContent='على التلفزيون 📺';
   $('#infoBody').innerHTML=`
-  <div class="row" style="display:block"><b>الطريقة ١ — عرض شاشة الجوال (الأسهل)</b><small>من الجوال: اسحب لأسفل ← «عرض الشاشة / Smart View / Cast» ← اختر التلفزيون. اقلب الجوال بالعرض ليملأ الشاشة.</small></div>
-  <div class="row" style="display:block"><b>الطريقة ٢ — متصفح التلفزيون</b><small>افتح متصفح التلفزيون واكتب الرابط:<br><span dir="ltr" id="tvUrl" style="font-weight:800;color:#1b6f6a"></span><br>يتفعّل «وضع التلفزيون» تلقائياً، والتنقل بأسهم الريموت وزر OK.</small></div>
-  <div class="note tvsound"><b>🔊 الصوت على التلفزيون: اعرف قبل ما تبدأ</b>
-   <p><b>لو استخدمت الطريقة ١ (عرض شاشة الجوال):</b><br>كل الأصوات بتطلع من سماعة التلفزيون: صوت الحكاية، وتسجيلاتك بصوتك لو سجّلت، وتلاوة القرآن. <b>ده أسهل وأضمن اختيار.</b></p>
-   <p><b>لو استخدمت الطريقة ٢ (متصفح التلفزيون):</b> التلفزيون هنا جهاز منفصل عن الجوال، وعشان كده:</p>
+  <div class="row" style="display:block"><b>الطريقة ١ — عرض شاشة الجوال (الأسهل)</b><small>من الجوال: اسحب لأسفل ← «عرض الشاشة / Smart View / Cast» ← اختر التلفزيون 📺. اقلب الجوال بالعرض ليملأ الشاشة.</small></div>
+  <div class="row" style="display:block"><b>الطريقة ٢ — متصفح التلفزيون 📺</b><small>افتح متصفح التلفزيون 📺 واكتب الرابط:<br><span dir="ltr" id="tvUrl" style="font-weight:800;color:#1b6f6a"></span><br>يتفعّل «وضع التلفزيون 📺» تلقائياً، والتنقل بأسهم الريموت وزر OK.</small></div>
+  <div class="note tvsound"><b>🔊 الصوت على التلفزيون 📺: اعرف قبل ما تبدأ</b>
+   <p><b>لو استخدمت الطريقة ١ (عرض شاشة الجوال):</b><br>كل الأصوات بتطلع من سماعة التلفزيون 📺: صوت الحكاية، وتسجيلاتك بصوتك لو سجّلت، وتلاوة القرآن. <b>ده أسهل وأضمن اختيار.</b></p>
+   <p><b>لو استخدمت الطريقة ٢ (متصفح التلفزيون 📺):</b> التلفزيون 📺 هنا جهاز منفصل عن الجوال، وعشان كده:</p>
    <ul><li><b>تسجيلاتك بصوتك مش هتشتغل.</b> التسجيل بيتحفظ جوه الجوال اللي سجّلت عليه بس، ومش بيتنقل لأي جهاز تاني.</li>
-   <li><b>صوت الحكاية ممكن ميطلعش.</b> الصوت الآلي بييجي من الجهاز نفسه، وتلفزيونات كتير مفيهاش صوت عربي. لو الحكاية طلعت من غير صوت، اقرأ الكلام المكتوب لطفلك.</li>
-   <li><b>تلاوة القرآن هتشتغل عادي</b> طالما التلفزيون متوصل بالإنترنت.</li></ul>
-   <p><b>الخلاصة:</b> لو سجّلت الدروس بصوتك (من الإعدادات ← «سجّل الدروس بصوتك»)، أو لقيت التلفزيون ساكت، استخدم <b>الطريقة ١</b>.</p></div>`;
+   <li><b>صوت الحكاية ممكن ميطلعش.</b> الصوت الآلي بييجي من الجهاز نفسه، وتلفزيونات 📺 كتير مفيهاش صوت عربي. لو الحكاية طلعت من غير صوت، اقرأ الكلام المكتوب لطفلك.</li>
+   <li><b>تلاوة القرآن هتشتغل عادي</b> طالما التلفزيون 📺 متوصل بالإنترنت.</li></ul>
+   <p><b>الخلاصة:</b> لو سجّلت الدروس بصوتك (من الإعدادات ← «سجّل الدروس بصوتك»)، أو لقيت التلفزيون 📺 ساكت، استخدم <b>الطريقة ١</b>.</p></div>`;
   $('#tvUrl').textContent=location.href.replace(/[#?].*$/,'');
   show('info');
 };

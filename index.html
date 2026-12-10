@@ -204,6 +204,13 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 .tap-item.pillar span{font-size:clamp(11px,2.3vw,20px);font-weight:800;color:#5a3a00;font-family:"Baloo Bhaijaan 2",sans-serif}
 .tap-item.pillar:not(.got) svg{filter:grayscale(1);opacity:.4}
 .tap-item.pillar.got{transform:translateY(-6px);box-shadow:0 0 0 5px var(--gold)}
+.binbox{position:absolute;left:41%;bottom:3%;width:18%;pointer-events:none}
+.binbox svg{width:100%;height:auto;overflow:visible}
+.binbox .lid{transform-box:fill-box;transform-origin:0% 100%;transform:rotate(-65deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.binbox.closed .lid{transform:none}
+.binbox.gulp{animation:gulp .35s}
+@keyframes gulp{50%{transform:scale(1.08,.92)}}
+.tap-item.trashItem.got::after{display:none}
 .roofdrop{position:absolute;left:4%;right:4%;top:2%;height:30%;animation:roofdrop .9s cubic-bezier(.3,1.5,.5,1) both;pointer-events:none}
 .roofdrop svg{width:100%;height:100%}
 @keyframes roofdrop{from{transform:translateY(-120%)}to{transform:none}}
@@ -320,7 +327,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.9.5';
+const VERSION='0.9.6';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -993,9 +1000,15 @@ ADAB.push({id:'clean',title:'النظافة والبيئة',em:'🌳',open:true,
   say:'النبي صلى الله عليه وسلم قال: ما من مسلم يغرس غرساً، أو يزرع زرعاً، فيأكل منه طير أو إنسان أو بهيمة، إلا كان له به صدقة.',
   art:()=>A.sky('#cdeeff','#f4fbff')+A.ground()+A.tree(400,360,1.4)+A.bird(0,110,1)+A.bird(60,150,.8,-3)},
  {t:'tap',text:'يلا نلمس الزبالة… ونرميها في <b class="hl">الصندوق</b> 🗑️',
-  items:[0,1,2,0,1].map((k,i)=>({n:['ورقة','إزازة','قشرة موز'][k],say:'في الزبالة',cap:`رمينا <b class="hl">${['الورقة','الإزازة','قشرة الموز'][k]}</b> في الصندوق 🗑️`,x:[8,30,52,74,40][i],y:[60,40,64,44,10][i],svg:`<svg viewBox="-24 -36 48 48">${A.trash(0,0,k)}</svg>`})),
-  done:'صح! الشارع بقى نضيف 🎉',bg:()=>outBg()+A.bin(400,430,.9)},
- {t:'choose',text:'لقينا ورقة على الأرض… نعمل إيه؟',opts:[{h:'نرميها في الزبالة',ok:true},{h:'نسيبها'}],good:'صح! نرميها في الزبالة',bad:'لأ… يلا نفكر تاني',bg:()=>outBg()},
+  items:[0,1,2,0,1].map((k,i)=>({n:['ورقة','إزازة','قشرة موز'][k],say:'في الزبالة',cap:`رمينا <b class="hl">${['الورقة','الإزازة','قشرة الموز'][k]}</b> في الصندوق 🗑️`,x:[8,28,74,76,50][i],y:[50,18,50,12,4][i],svg:`<svg viewBox="-24 -36 48 48">${A.trash(0,0,k)}</svg>`})),
+  itemCls:'trashItem',done:'صح! الشارع بقى نضيف 🎉',bg:()=>outBg(),
+  extra:()=>`<div class="binbox"><svg viewBox="-50 -120 100 124"><path d="M-34 -80 H34 L28 0 H-28Z" fill="#43a047"/>${[-14,0,14].map(d=>`<rect x="${d-2}" y="-70" width="4" height="58" rx="2" fill="#2e7d32"/>`).join('')}<g class="lid"><rect x="-40" y="-92" width="80" height="14" rx="5" fill="#2e7d32"/><rect x="-10" y="-100" width="20" height="9" rx="4" fill="#2e7d32"/></g></svg></div>`,
+  onTap:(b,st)=>{const bin=st.querySelector('.binbox');const r=b.getBoundingClientRect(),q=bin.getBoundingClientRect();
+    b.style.transition='transform .8s cubic-bezier(.4,-0.4,.6,1),opacity .8s';
+    b.style.transform=`translate(${q.left+q.width/2-(r.left+r.width/2)}px,${q.top+q.height*.35-(r.top+r.height/2)}px) scale(.35)`;b.style.opacity='0';
+    bin.classList.remove('gulp');void bin.offsetWidth;setTimeout(()=>bin.classList.add('gulp'),650)},
+  onDone:st=>setTimeout(()=>st.querySelector('.binbox').classList.add('closed'),900)},
+ {t:'choose',text:'لو معانا ورقة وعايزين نرميها… نرميها فين؟ 🗑️',opts:[{h:'<svg viewBox="-50 -100 100 104">'+A.bin(0,0,1)+'</svg>في الزبالة',ok:true},{h:'<svg viewBox="0 0 200 110"><rect width="200" height="110" fill="#9aa5b1"/><rect y="48" width="200" height="10" fill="#fff" opacity=".7"/><rect x="20" y="50" width="30" height="6" fill="#9aa5b1"/><rect x="90" y="50" width="30" height="6" fill="#9aa5b1"/><rect x="160" y="50" width="30" height="6" fill="#9aa5b1"/></svg>في الشارع'}],good:'صح! نرميها في الزبالة',bad:'لأ… يلا نفكر تاني',bg:()=>outBg()},
  {t:'choose',text:'بنغسل إيدينا إمتى؟ 🖐️',opts:[{h:'قبل الأكل',ok:true},{h:'ولا مرة'}],good:'صح! قبل الأكل وبعده',bad:'يلا نحاول تاني',bg:()=>A.sky('#e0f4ff','#ffffff')},
  {t:'reward',text:'صح! 🌟 بنحب النظافة، وبنحافظ على بيئتنا.'}
 ]});
@@ -1221,7 +1234,7 @@ async function renderStep(){
   else if(s.t==='tap'){
     let got=0;
     stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.bg()}</svg>`+
-      s.items.map((it,i)=>`<button class="tap-item ${s.itemCls||''}" style="right:${it.x}%;top:${it.y}%" data-i="${i}" aria-label="${it.n}">${it.svg}</button>`).join('');
+      (s.extra?s.extra():'')+s.items.map((it,i)=>`<button class="tap-item ${s.itemCls||''}" style="right:${it.x}%;top:${it.y}%" data-i="${i}" aria-label="${it.n}">${it.svg}</button>`).join('');
     stage.querySelectorAll('.tap-item').forEach(b=>b.addEventListener('click',()=>{
       if(b.classList.contains('got'))return;
       if(s.ordered&&+b.dataset.i!==got){sfx.wrong();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
@@ -1230,6 +1243,7 @@ async function renderStep(){
       const it=s.items[+b.dataset.i];
       say(tapKey(L,idx,+b.dataset.i),tapSay(it));
       cap.innerHTML=(it.cap||`ربنا خلق <b class="hl">${it.n}</b> ✨`)+` (${AR(got)} من ${AR(s.items.length)})`;
+      if(s.onTap)s.onTap(b,stage);
       if(s.ordered){stage.querySelectorAll('.tap-item').forEach((x,k)=>x.classList.toggle('next',k===got))}
       if(got===s.items.length){if(s.onDone)s.onDone(stage);finishStep(s.done||'صح! ربنا خلق كل الحاجات دي 🎉',tapKey(L,idx,'done'))}
       else if(settings.tv){const n=stage.querySelector('.tap-item:not(.got)');if(n)n.focus()}

@@ -327,7 +327,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.9.7';
+const VERSION='0.9.8';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -995,7 +995,7 @@ ADAB.push({id:'clean',title:'النظافة والبيئة',em:'🌳',open:true,
   say:'وما نرميش الزبالة في الشارع، نرميها في صندوق الزبالة. والنبي صلى الله عليه وسلم قال: وتميط الأذى عن الطريق صدقة.',
   art:()=>outBg()+A.side(W2.boy2({n:[40,-30],f:[30,-36]})+A.trash(42,-22,1),260,420,1.8)+A.bin(470,420,1.1)},
  {t:'scene',text:'وبنزرع <b class="hl">الشجر</b>، وليه ثواب كبير 🌱 وما نسرفش في <b class="hl">المية</b> 💧',
-  art:()=>outBg()+A.sapling(420,400)+A.side(W2.girl2({n:[46,-52],f:[38,-50]})+A.cup(52,-52,.6),240,420,1.7)+A.drop(450,340,.2,.8)+A.drop(460,320,.8,.7)},
+  art:()=>outBg()+A.sapling(450,400)+A.side(`<path d="M44 -66 Q20 -40 6 -6 Q-10 4 -40 2 Q-70 0 -90 4" stroke="#2e9e4f" stroke-width="5" fill="none" stroke-linecap="round"/>`+W2.boy2({n:[44,-68],f:[38,-66],hold:'<rect x="42" y="-72" width="14" height="7" rx="3" fill="#f5b62e"/>'}),230,420,1.7)+[0,.25,.5,.75,1,1.25].map(d=>`<circle r="5" fill="#5bb8f5" opacity="0"><animate attributeName="opacity" values="0;.9;.9;0" dur="1.5s" begin="${d}s" repeatCount="indefinite"/><animateMotion path="M330 300 Q400 270 440 360" dur="1.5s" begin="${d}s" repeatCount="indefinite"/></circle>`).join('')},
  {t:'scene',text:'<span class="hadith">«ما مِن مُسْلِمٍ يَغْرِسُ غَرْسًا، أوْ يَزْرَعُ زَرْعًا، فَيَأْكُلُ منه طَيْرٌ أوْ إنْسَانٌ أوْ بَهِيمَةٌ، إلَّا كانَ له به صَدَقَةٌ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
   say:'النبي صلى الله عليه وسلم قال: ما من مسلم يغرس غرساً، أو يزرع زرعاً، فيأكل منه طير أو إنسان أو بهيمة، إلا كان له به صدقة.',
   art:()=>A.sky('#cdeeff','#f4fbff')+A.ground()+A.tree(400,360,1.4)+A.bird(0,110,1)+A.bird(60,150,.8,-3)},
@@ -1023,8 +1023,10 @@ Object.assign(A,{
       return `<path d="M${L} L${top} L${mid}Z" fill="${lit}"/><path d="M${top} L${R} L${mid}Z" fill="${dark}"/>`
        +`<path d="M${top[0]} ${top[1]} L${top[0]-w*.12} ${top[1]+h*.28} L${top[0]-w*.04} ${top[1]+h*.22} L${top[0]+w*.02} ${top[1]+h*.34} L${top[0]+w*.1} ${top[1]+h*.26}Z" fill="${snow}" opacity=".55"/>`
        +`<path d="M${top[0]-w*.18} ${base-h*.45} l${w*.06} ${h*.08} M${top[0]+w*.16} ${base-h*.3} l${w*.05} ${h*.07} M${top[0]-w*.3} ${base-h*.18} l${w*.05} ${h*.06}" stroke="${dark}" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;};
-    return mt(110,362,300,190,'#b89470','#8f6d4c','#d8c1a2')+mt(690,362,320,210,'#b89470','#8f6d4c','#d8c1a2')
-     +mt(400,360,380,230,'#c9a27a','#9c7650','#e6d2b5')
+    const ridge='M150 362 Q200 330 240 300 Q262 272 292 262 Q312 236 334 214 Q352 176 380 150 Q398 124 418 118 Q438 122 452 146 Q470 170 494 186 Q520 214 548 236 Q576 252 600 280 Q640 318 690 362Z';
+    return `<path d="${ridge}" fill="#9c7650"/><path d="M150 362 Q200 330 240 300 Q262 272 292 262 Q312 236 334 214 Q352 176 380 150 Q398 124 418 118 Q424 200 440 260 Q450 320 470 362Z" fill="#c9a27a"/>`
+     +`<path d="M380 150 Q398 124 418 118 Q438 122 452 146 Q436 150 426 166 Q416 150 404 160 Q392 150 380 150Z" fill="#e6d2b5" opacity=".55"/>`
+     +`<path d="M300 300 l18 10 M520 250 l16 12 M560 300 l14 10 M340 330 l16 8" stroke="#8a6644" stroke-width="4" stroke-linecap="round" opacity=".6"/>`
      +(cave?`<path d="M372 236 Q392 214 414 236 L414 252 L372 252Z" fill="#2b1d12"/><path d="M366 252 H422" stroke="#7a5a3c" stroke-width="5" stroke-linecap="round"/>`:'')
      +`<rect y="356" width="800" height="100" fill="#a9835e"/><path d="M0 356 Q200 340 400 358 T800 352 V370 H0Z" fill="#b8916a"/>`;},
   mushaf(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-20" rx="120" ry="70" fill="#fff" opacity=".7" class="pulse-glow"/><path d="M-104 -60 Q-56 -76 0 -52 Q56 -76 104 -60 L112 60 Q56 40 0 68 Q-56 40 -112 60Z" fill="#1b8f86" stroke="#d4a63a" stroke-width="5"/><path d="M-96 -60 Q-52 -74 -4 -50 L-4 56 Q-52 34 -100 50Z" fill="#fffdf6"/><path d="M96 -60 Q52 -74 4 -50 L4 56 Q52 34 100 50Z" fill="#fffdf6"/><path d="M-84 -50 Q-50 -60 -14 -44 L-14 44 Q-50 28 -86 38Z M84 -50 Q50 -60 14 -44 L14 44 Q50 28 86 38Z" fill="none" stroke="#d4a63a" stroke-width="2.5"/>${[0,1,2,3,4].map(k=>`<path d="M-74 ${-36+k*14} Q-46 ${-40+k*14} -20 ${-30+k*14}" stroke="#b08a3e" stroke-width="2.5" fill="none"/><path d="M74 ${-36+k*14} Q46 ${-40+k*14} 20 ${-30+k*14}" stroke="#b08a3e" stroke-width="2.5" fill="none"/>`).join('')}</g>`},
@@ -1088,8 +1090,8 @@ PQS.push({id:'quran',title:'القرآن الكريم',em:'📖',open:true,badge
  {t:'scene',text:'وأحسن الناس اللي بيتعلم القرآن ويعلّمه 🌟<span class="hadith">«خَيْرُكُمْ مَن تَعَلَّمَ القُرْآنَ وعَلَّمَهُ»</span><span class="hsrc">رواه البخاري</span>',
   say:'وأحسن الناس اللي بيتعلم القرآن ويعلمه. والنبي صلى الله عليه وسلم قال: خيركم من تعلم القرآن وعلمه.',
   art:()=>A.sky('#e3f7ea','#ffffff')+A.ground()+A.adult(560,440,'boy',1.3,'#5cbf6a')+A.mushaf(400,250,.6)+A.kid(250,430,'girl',1.05)},
- {t:'scene',text:'بنمسك المصحف بـ<b class="hl">إيدين نضيفة</b>، ونقول <b class="hl">بسم الله</b>، ونحطه في <b class="hl">مكان كويس ونضيف</b> 💚',
-  art:()=>A.sky('#fff4e0','#fffaf2')+`<rect y="380" width="800" height="70" fill="#e8d3b0"/><rect x="470" y="200" width="240" height="14" rx="4" fill="#8b5a2b"/><rect x="480" y="214" width="10" height="20" fill="#6d4c2b"/><rect x="690" y="214" width="10" height="20" fill="#6d4c2b"/>`+A.mushaf(620,186,.42)+A.side(W2.boy2({n:[46,-70],f:[40,-68],hold:''})+`<g transform="translate(54 -82) scale(.2)">${A.mushaf(0,0,1)}</g>`,250,420,1.75)+A.bubble(330,95,'بِسْمِ ٱللَّهِ',190)},
+ {t:'scene',text:'بنمسك المصحف بـ<b class="hl">إيد نضيفة</b>، وبعد ما نخلص قراية بنحطه في <b class="hl">مكان أمين</b> 💚',
+  art:()=>A.sky('#fff4e0','#fffaf2')+`<rect y="380" width="800" height="70" fill="#e8d3b0"/><rect x="470" y="200" width="240" height="14" rx="4" fill="#8b5a2b"/><rect x="480" y="214" width="10" height="20" fill="#6d4c2b"/><rect x="690" y="214" width="10" height="20" fill="#6d4c2b"/>`+A.mushaf(620,186,.42)+A.side(W2.boy2({n:[46,-70],f:[40,-68],hold:''})+`<g transform="translate(54 -82) scale(.2)">${A.mushaf(0,0,1)}</g>`,250,420,1.75)},
  {t:'scene',text:'ولما حد يقرا القرآن، <b class="hl">بنسمع وإحنا ساكتين</b> 🤫',
   verse:{ayat:['007204'],parts:['وَإِذَا قُرِئَ ٱلْقُرْءَانُ فَٱسْتَمِعُوا۟ لَهُۥ وَأَنصِتُوا۟ لَعَلَّكُمْ تُرْحَمُونَ'],ref:'الأعراف: ٢٠٤'},
   art:()=>A.sky('#e3f7ea','#ffffff')+A.ground()+A.mushaf(400,190,.8)+A.kid(200,430,'boy',1)+A.kid(600,430,'girl',1,false,.3)},
@@ -1114,8 +1116,8 @@ const SALAH={id:'l4',title:'الصلاة',em:'🧎',open:true,badge:'نجمة ا
  {t:'scene',text:'نقف ونرفع إيدينا ونقول: <b class="hl">الله أكبر</b>',art:()=>PRAY('takbir','ٱللَّهُ أَكْبَرُ')},
  {t:'scene',text:'ونحط إيدينا على صدرنا، ونقرا <b class="hl">الفاتحة</b> وسورة صغيرة من القرآن 📖',art:()=>PRAY('qiyam','ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ',580)},
  {t:'scene',text:'و<b class="hl">نركع</b> ونقول: سبحان ربي العظيم <b class="hl">تلات مرات</b>',art:()=>PRAY('ruku','سُبْحَانَ رَبِّيَ ٱلْعَظِيمِ',580)},
- {t:'scene',text:'و<b class="hl">نسجد</b> ونقول: سبحان ربي الأعلى <b class="hl">تلات مرات</b><span class="hadith">كان النبي ﷺ يقول في ركوعه: «سُبْحَانَ رَبِّيَ العَظِيمِ»، وفي سجوده: «سُبْحَانَ رَبِّيَ الأَعْلَى»</span><span class="hsrc">رواه مسلم</span>',
-  say:'ونسجد ونقول: سبحان ربي الأعلى، تلات مرات. وكان النبي صلى الله عليه وسلم يقول في ركوعه: سبحان ربي العظيم، وفي سجوده: سبحان ربي الأعلى.',
+ {t:'scene',text:'و<b class="hl">نسجد</b> ونقول: سبحان ربي الأعلى <b class="hl">تلات مرات</b>، و<b class="hl">بندعي ربنا</b> 🤲<span class="hadith">كان النبي ﷺ يقول في ركوعه: «سُبْحَانَ رَبِّيَ العَظِيمِ»، وفي سجوده: «سُبْحَانَ رَبِّيَ الأَعْلَى»</span><span class="hsrc">رواه مسلم</span>',
+  say:'ونسجد ونقول: سبحان ربي الأعلى، تلات مرات، وبندعي ربنا. وكان النبي صلى الله عليه وسلم يقول في ركوعه: سبحان ربي العظيم، وفي سجوده: سبحان ربي الأعلى.',
   art:()=>PRAY('sujud','سُبْحَانَ رَبِّيَ ٱلْأَعْلَىٰ',580)},
  {t:'scene',text:'و<b class="hl">نقعد</b> بعد السجود',art:()=>PRAY('julus','')},
  {t:'scene',text:'وفي الآخر <b class="hl">نسلّم</b> يمين وشمال: السلام عليكم ورحمة الله',art:()=>PRAY('salam','ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّهِ',560)},

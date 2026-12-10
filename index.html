@@ -149,6 +149,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .rec-item .btns button{border-radius:12px;padding:8px 14px;font-size:16px;font-weight:700;background:#eef6f5;color:var(--teal)}
 .rec-item .btns .recording{background:#d9534f;color:#fff;animation:pulse 1s infinite}
 .rec-item.has{border-right:6px solid var(--green)}
+.tvsound p{margin:10px 0 0}.tvsound ul{margin:6px 0 0;padding-inline-start:22px}.tvsound li{margin:6px 0}
 .note{background:#fff8e6;border:2px dashed #f0cf86;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.7}
 .src li{margin-bottom:8px;line-height:1.7}
 .ver{text-align:center;color:#9a8e78;font-size:14px}
@@ -327,7 +328,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.9.8';
+const VERSION='0.9.9';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1347,7 +1348,13 @@ $('#openTv').onclick=()=>{
   $('#infoBody').innerHTML=`
   <div class="row" style="display:block"><b>الطريقة ١ — عرض شاشة الجوال (الأسهل)</b><small>من الجوال: اسحب لأسفل ← «عرض الشاشة / Smart View / Cast» ← اختر التلفزيون. اقلب الجوال بالعرض ليملأ الشاشة.</small></div>
   <div class="row" style="display:block"><b>الطريقة ٢ — متصفح التلفزيون</b><small>افتح متصفح التلفزيون واكتب الرابط:<br><span dir="ltr" id="tvUrl" style="font-weight:800;color:#1b6f6a"></span><br>يتفعّل «وضع التلفزيون» تلقائياً، والتنقل بأسهم الريموت وزر OK.</small></div>
-  <div class="note">التسجيلات بصوتك تُحفظ على الجهاز الذي سجّلت عليه فقط. للتلفزيون استخدم الطريقة ١ ليسمع الطفل صوتك.</div>`;
+  <div class="note tvsound"><b>🔊 الصوت على التلفزيون: اعرف قبل ما تبدأ</b>
+   <p><b>لو استخدمت الطريقة ١ (عرض شاشة الجوال):</b><br>كل الأصوات بتطلع من سماعة التلفزيون: صوت الحكاية، وتسجيلاتك بصوتك لو سجّلت، وتلاوة القرآن. <b>ده أسهل وأضمن اختيار.</b></p>
+   <p><b>لو استخدمت الطريقة ٢ (متصفح التلفزيون):</b> التلفزيون هنا جهاز منفصل عن الجوال، وعشان كده:</p>
+   <ul><li><b>تسجيلاتك بصوتك مش هتشتغل.</b> التسجيل بيتحفظ جوه الجوال اللي سجّلت عليه بس، ومش بيتنقل لأي جهاز تاني.</li>
+   <li><b>صوت الحكاية ممكن ميطلعش.</b> الصوت الآلي بييجي من الجهاز نفسه، وتلفزيونات كتير مفيهاش صوت عربي. لو الحكاية طلعت من غير صوت، اقرأ الكلام المكتوب لطفلك.</li>
+   <li><b>تلاوة القرآن هتشتغل عادي</b> طالما التلفزيون متوصل بالإنترنت.</li></ul>
+   <p><b>الخلاصة:</b> لو سجّلت الدروس بصوتك (من الإعدادات ← «سجّل الدروس بصوتك»)، أو لقيت التلفزيون ساكت، استخدم <b>الطريقة ١</b>.</p></div>`;
   $('#tvUrl').textContent=location.href.replace(/[#?].*$/,'');
   show('info');
 };

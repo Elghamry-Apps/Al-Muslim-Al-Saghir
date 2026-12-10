@@ -320,7 +320,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.9.3';
+const VERSION='0.9.4';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -889,10 +889,11 @@ ADAB.push({id:'hamd',title:'الحمد لله',em:'🌟',open:true,badge:'نجم
  {t:'scene',text:'دي اسمها <b class="hl">نِعَم</b>، ولما ربنا يدّينا نعمة نقول: الحمد لله',
   verse:{ayat:['001002'],parts:['ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ'],ref:'الفاتحة: ٢'},
   art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+`<g class="popin"><rect x="170" y="110" width="460" height="140" rx="30" fill="#1b6f6a"/><rect x="184" y="124" width="432" height="112" rx="22" fill="#fff8e6"/></g><text x="400" y="205" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="56" fill="#1b6f6a">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</text>`+A.ground('#e9d8b0','#dcc596')},
- {t:'scene',text:'لما نخلص <b class="hl">أكل</b> أو <b class="hl">شرب</b> نقول: الحمد لله، وربنا بيفرح بكده 💚<span class="hadith">«إنَّ اللهَ لَيَرْضَى عَنِ العَبْدِ أنْ يَأْكُلَ الأَكْلَةَ فَيَحْمَدَهُ عَلَيْهَا، أوْ يَشْرَبَ الشَّرْبَةَ فَيَحْمَدَهُ عَلَيْهَا»</span><span class="hsrc">رواه مسلم</span>',
-  say:'لما نخلص أكل أو شرب نقول: الحمد لله، وربنا بيفرح بكده. والنبي صلى الله عليه وسلم قال: إن الله ليرضى عن العبد أن يأكل الأكلة فيحمده عليها، أو يشرب الشربة فيحمده عليها.',
+ {t:'scene',text:'لما نخلص <b class="hl">أكل</b> أو <b class="hl">شرب</b> نقول: الحمد لله، و<b class="hl">ربنا بيحب كده</b> 💚<span class="hadith">«إنَّ اللهَ لَيَرْضَى عَنِ العَبْدِ أنْ يَأْكُلَ الأَكْلَةَ فَيَحْمَدَهُ عَلَيْهَا، أوْ يَشْرَبَ الشَّرْبَةَ فَيَحْمَدَهُ عَلَيْهَا»</span><span class="hsrc">رواه مسلم</span>',
+  say:'لما نخلص أكل أو شرب نقول: الحمد لله، وربنا بيحب كده. والنبي صلى الله عليه وسلم قال: إن الله ليرضى عن العبد أن يأكل الأكلة فيحمده عليها، أو يشرب الشربة فيحمده عليها.',
   art:()=>A.sky('#fff4e0','#fffaf2')+`<rect y="380" width="800" height="70" fill="#e8d3b0"/>`+A.side(W2.chair()+W2.boy2({legs:'sit',n:[44,-64],f:[50,-66]})+W2.sideTable()+A.plateFood(84,-70,.42),540,385,1.7,true)+A.bubble(330,95,'ٱلْحَمْدُ لِلَّهِ',210)},
- {t:'scene',text:'ولما <b class="hl">نصحى من النوم</b> الصبح نقول: الحمد لله ☀️',
+ {t:'scene',text:'ولما <b class="hl">نصحى من النوم</b> الصبح نقول: ☀️<span class="hadith">«الحَمْدُ لِلَّهِ الَّذِي أحْيَانَا بَعْدَ ما أمَاتَنَا وإلَيْهِ النُّشُورُ»</span><span class="hsrc">رواه البخاري</span>',
+  say:'ولما نصحى من النوم الصبح نقول: الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.',
   art:()=>A.sky('#ffe1b0','#fff7e6')+A.sun(650,120,45)+`<rect y="380" width="800" height="70" fill="#e8d3b0"/><rect x="120" y="300" width="300" height="80" rx="12" fill="#90caf9"/><rect x="110" y="260" width="20" height="120" fill="#8b5a2b"/><rect x="120" y="280" width="80" height="30" rx="12" fill="#fff"/>`+A.kid(300,400,'girl',1.1,true)+A.bubble(470,110,'ٱلْحَمْدُ لِلَّهِ',210)},
  {t:'scene',text:'ولما <b class="hl">نعطس</b> نقول: الحمد لله، واللي جنبنا يقول: يرحمك الله، ونرد نقول: يهديكم الله ويصلح بالكم',
   art:()=>A.sky('#e6f6ff','#ffffff')+A.ground()+A.kid(250,420,'boy',1.1)+A.kid(560,420,'girl',1.05,false,.3)+A.say2(250,90,'هاتشو! الحمد لله',260,0,30)+A.say2(560,170,'يرحمك الله',200,.8,30)},

@@ -336,7 +336,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.10.1';
+const VERSION='0.10.2';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1211,7 +1211,7 @@ const BASM='001001';
 const SUWAR={id:'l6',title:'قصار السور',em:'🌙',open:true,badge:'نجمة السور',steps:[
  {t:'scene',text:'السلام عليكم 👋 النهارده هنسمع <b class="hl">سور صغيرة</b> من القرآن ونحفظها 📖',
   art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+A.mushaf(400,210,1.1)+A.ground('#e9d8b0','#dcc596')+A.kid(130,430,'boy',.85,true)+A.kid(670,430,'girl',.85,true,.3)},
- {t:'scene',text:'<b class="hl">سورة الإخلاص</b> بتقول إن ربنا <b class="hl">واحد بس</b> ☝️ ومفيش حد زيه. يلا نسمعها 👂',
+ {t:'scene',text:'<b class="hl">سورة الإخلاص</b> بتقول إن ربنا <b class="hl">واحد بس</b> ☝️ يلا نسمعها 👂',
   verse:{ayat:[BASM,'112001','112002','112003','112004'],basm:true,nums:true,ref:'سورة الإخلاص',
    parts:['قُلْ هُوَ ٱللَّهُ أَحَدٌ','ٱللَّهُ ٱلصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ']},
   art:()=>A.sky('#d8f3ef','#ffffff')+A.sparkles()+A.halo(400,210,140)+A.allahWord(400,255,130)+A.ground()},

@@ -352,7 +352,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.16.2';
+const VERSION='0.16.3';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1374,7 +1374,7 @@ ADAB.push({id:'health',title:'نحافظ على صحتنا',em:'💪',open:true,
   art:()=>wBg()+A.wScene('hands')+`<rect x="414" y="294" width="34" height="14" rx="6" fill="#f48fb1"/>`+[[372,262,9],[392,250,7],[414,262,8],[400,276,6],[382,280,7]].map(([x,y,r],i)=>`<circle class="twinkle" style="animation-delay:${i*.2}s" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#b3e5fc" stroke-width="2"/>`).join('')},
  {t:'scene',text:'ونغسل <b class="hl">سناننا</b> الصبح وقبل النوم 🪥 ونبينا ﷺ كان بيحب السواك<span class="hadith">«لَوْلَا أنْ أشُقَّ علَى أُمَّتي لَأَمَرْتُهُمْ بالسِّوَاكِ مع كُلِّ صَلَاةٍ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
   say:'ونغسل سناننا الصبح وقبل النوم، ونبينا صلى الله عليه وسلم كان بيحب السواك، وقال: لولا أن أشق على أمتي لأمرتهم بالسواك مع كل صلاة.',
-  art:()=>wBg()+`<rect x="400" y="40" width="150" height="130" rx="60" fill="#e3f2fd" stroke="#b0bec5" stroke-width="6"/><path d="M430 70 l30 -20 M440 100 l50 -34" stroke="#fff" stroke-width="6" opacity=".8"/>`+A.wScene('mouth',{flow:false})+`<rect x="426" y="284" width="20" height="24" rx="4" fill="#81d4fa"/><rect x="431" y="264" width="4" height="24" fill="#ef476f"/><rect x="438" y="268" width="4" height="20" fill="#5cbf6a"/>`+`<g transform="translate(372 222) rotate(-8)"><rect x="-34" y="-4" width="40" height="8" rx="4" fill="#4fa3e3"/><rect x="4" y="-10" width="14" height="8" rx="2" fill="#fff" stroke="#cfd8dc" stroke-width="1.5"/></g>`+[[392,210,6],[400,224,5],[386,232,4]].map(([x,y,r],i)=>`<circle class="twinkle" style="animation-delay:${i*.25}s" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#b3e5fc" stroke-width="2"/>`).join('')},
+  art:()=>wBg()+`<rect x="400" y="40" width="150" height="130" rx="60" fill="#e3f2fd" stroke="#b0bec5" stroke-width="6"/><path d="M430 70 l30 -20 M440 100 l50 -34" stroke="#fff" stroke-width="6" opacity=".8"/>`+A.wScene('mouth',{flow:false})+`<rect x="426" y="284" width="20" height="24" rx="4" fill="#81d4fa"/><rect x="431" y="264" width="4" height="24" fill="#ef476f"/><rect x="438" y="268" width="4" height="20" fill="#5cbf6a"/>`+`<g transform="translate(346 214) rotate(6)"><rect x="6" y="-4" width="52" height="8" rx="4" fill="#4fa3e3"/><rect x="-6" y="-6" width="16" height="12" rx="3" fill="#4fa3e3"/><rect x="-6" y="-12" width="14" height="7" rx="2" fill="#fff" stroke="#cfd8dc" stroke-width="1.5"/></g>`+[[338,200,5],[330,212,4],[342,226,4]].map(([x,y,r],i)=>`<circle class="twinkle" style="animation-delay:${i*.25}s" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#b3e5fc" stroke-width="2"/>`).join('')},
  {t:'scene',text:'ونشرب <b class="hl">مية كتير</b> 💧 وناكل خضار وفاكهة 🥕🍎',
   art:()=>A.sky('#e8f8e3','#ffffff')+A.ground()+A.kid(300,420,'boy',1.1)+A.bottle(370,330,1.1)+A.apple(500,330,1.3)+A.carrot(580,320,1.2)},
  {t:'scene',text:'ولما نعطس، نحط <b class="hl">منديل</b> على بُقّنا 🤧 ونقول: <b class="hl">الحمد لله</b>',
@@ -1423,14 +1423,12 @@ ADAB.push({id:'sport',title:'نلعب رياضة',em:'⚽',open:true,badge:'نج
   art:()=>A.sky('#ffe8f0','#fffafc')+A.ground()+A.jumpRope(400,420)},
  {t:'scene',text:'ونركب <b class="hl">العجلة</b> 🚲 ونلبس الخوذة عشان نحافظ على راسنا',
   art:()=>A.sky('#cdeeff','#f4fbff')+A.sun(680,80,40)+A.ground()+`<rect y="380" width="800" height="30" fill="#b0bec5"/><path d="M0 395 H800" stroke="#fff" stroke-width="4" stroke-dasharray="30 24"/>`+`<g><g transform="scale(1.9)">${A.bike()}${W2.boy2({legs:'sit',n:[44,-84],f:[40,-82],hold:'<path d="M-22 -128 Q2 -150 28 -126 Z" fill="#ef476f"/>'})}</g><animateMotion path="M280 392 H540" dur="4s" repeatCount="indefinite"/></g>`},
- {t:'scene',text:'ونعمل <b class="hl">تمارين</b> الصبح: نمد دراعاتنا ونلمس صوابعنا 🙆',
-  art:()=>A.sky('#fff4d6','#fffdf4')+A.sun(650,90,40)+A.ground()+`<g class="bob">${A.kid(300,420,'boy',1.1,true)}</g>`+`<g class="bob" style="animation-delay:.4s">${A.kid(500,420,'girl',1.1,true,.3)}</g>`},
  {t:'scene',text:'ولما نخلص لعب، نشرب <b class="hl">مية</b> ونرتاح شوية 💧',
   art:()=>A.sky('#cdeeff','#f4fbff')+A.ground()+A.kid(330,420,'girl',1.1)+A.bottle(410,320,1.2)+A.say2(330,110,'آه… مية حلوة 💧',260,0,28)},
  {t:'tap',text:'يلا <b class="hl">نتمرّن</b> 💪 نلمس كل رياضة',itemCls:'pillar wstep',
-  items:[['⚽','نلعب كورة'],['🚲','نركب العجلة'],['🤸','ننط الحبل'],['🙆','نعمل تمارين']].map(([e,n],i)=>({n,say:n,cap:`<b class="hl">${n}</b> 💪`,x:[10,56,10,56][i],y:i<2?6:52,svg:stepCard(e,n)})),
+  items:[['⚽','نلعب كورة'],['🚲','نركب العجلة'],['🤸','ننط الحبل'],['🏃','نجري']].map(([e,n],i)=>({n,say:n,cap:`<b class="hl">${n}</b> 💪`,x:[10,56,10,56][i],y:i<2?6:52,svg:stepCard(e,n)})),
   done:'صح! جسمنا بقى قوي 💪',bg:()=>A.sky('#cdeeff','#f4fbff')+A.ground()},
- {t:'choose',text:'إيه اللي يخلّي جسمنا قوي؟ 💪',opts:[{h:'نلعب رياضة',ok:true},{h:'نقعد قدام الموبايل طول اليوم'}],good:'صح! نلعب رياضة',bad:'لأ… يلا نفكر تاني',bg:()=>A.sky('#cdeeff','#f4fbff')+A.ground()},
+ {t:'choose',text:'إيه اللي يخلّي جسمنا قوي؟ 💪',opts:[{h:'نلعب رياضة',ok:true},{h:'نقعد على الموبايل'}],good:'صح! نلعب رياضة',bad:'لأ… يلا نفكر تاني',bg:()=>A.sky('#cdeeff','#f4fbff')+A.ground()},
  {t:'choose',text:'خلّصنا جري وعطشانين… نشرب إيه؟ 💧',opts:[{h:'<svg viewBox="-40 -42 80 84">'+A.bottle(0,0,1)+'</svg>مية',ok:true},{h:'<svg viewBox="-40 -42 80 84">'+A.soda(0,0,1)+'</svg>حاجة غازية'}],good:'صح! مية',bad:'لأ… المية أحسن، يلا نفكر تاني',bg:()=>A.sky('#cdeeff','#f4fbff')+A.ground()},
  {t:'reward',text:'صح! 🌟 بنلعب رياضة وجسمنا قوي.'}
 ]});

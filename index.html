@@ -349,7 +349,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.15.0';
+const VERSION='0.15.1';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1545,8 +1545,26 @@ function show(id,push=true){
   $('#'+id).classList.add('active');
   if(id!=='lesson')stopAll();
   setTimeout(()=>focusFirst(),60);
+  syncGuard(id);
 }
 function back(){const p=history_.pop();if(p)show(p,false);else show('home',false)}
+/* زرار الرجوع في الموبايل: يرجّع لقايمة الدروس بدل ما يقفل التطبيق */
+let navGuard=false,skipPop=false,fromPop=false;
+function syncGuard(id){
+  const inner=id!=='home'&&id!=='splash';
+  if(inner&&!navGuard){try{history.pushState({g:1},'');navGuard=true}catch(e){}}
+  else if(!inner&&navGuard&&!fromPop){navGuard=false;skipPop=true;try{history.back()}catch(e){skipPop=false}}
+}
+addEventListener('popstate',()=>{
+  if(skipPop){skipPop=false;return}
+  navGuard=false;fromPop=true;
+  const cur=document.querySelector('.screen.active');
+  if(cur&&cur.id==='lesson'){show('home');renderHome()}
+  else if(cur&&cur.id!=='home'&&cur.id!=='splash')back();
+  fromPop=false;
+  const now=document.querySelector('.screen.active');
+  if(now&&now.id!=='home'&&now.id!=='splash'&&!navGuard){try{history.pushState({g:1},'');navGuard=true}catch(e){}}
+});
 function focusFirst(){
   if(!settings.tv)return;
   const s=document.querySelector('.screen.active');

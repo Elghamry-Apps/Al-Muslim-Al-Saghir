@@ -208,6 +208,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 .tap-item.faucetItem.got::after{content:"✅"}
 .lightoff{animation:lightoff 1s 1.6s forwards}@keyframes lightoff{to{opacity:0}}
 .flipdown{animation:flipdown .3s 1.4s forwards}@keyframes flipdown{to{transform:translateY(-22px)}}
+.tap-item.knockItem{width:9%}
 .tap-item.iman{width:15%;height:40%;aspect-ratio:auto;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
 .tap-item.iman svg{width:80%;height:70%}
 .tap-item.iman span{font-size:clamp(11px,2.3vw,20px);font-weight:800;color:#1b4d4a;font-family:"Baloo Bhaijaan 2",sans-serif;white-space:nowrap}
@@ -344,7 +345,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.12.1';
+const VERSION='0.13.0';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1187,6 +1188,32 @@ ADAB.push({id:'bully',title:'منتنمرش على حد',em:'🚫',open:true,bad
  {t:'choose',text:'فيه حد واقف لوحده… نعمل إيه؟',opts:[{h:'تعالى العب معانا',ok:true},{h:'نسيبه'}],good:'صح! نقوله تعالى العب معانا',bad:'لأ… يلا نفكر تاني',bg:()=>outBg()},
  {t:'reward',text:'صح! 🌟 منتنمرش على حد، وبنقول كلام حلو.'}
 ]});
+/* ---- الاستئذان ---- */
+const knock=(x,y,d=0)=>`<g class="popin" style="animation-delay:${d}s"><text x="${x}" y="${y}" font-size="34" font-weight="800" fill="#b55a32" stroke="#fff" stroke-width="6" paint-order="stroke" font-family="Baloo Bhaijaan 2,sans-serif" text-anchor="middle">طُق طُق</text></g>`;
+ADAB.push({id:'istidhan',title:'الاستئذان',em:'🚪',open:true,badge:'نجمة الاستئذان',steps:[
+ {t:'scene',text:'السلام عليكم 👋 النهارده هنتعلم <b class="hl">الاستئذان</b>: إننا نستأذن قبل ما ندخل على حد 🚪',
+  art:()=>homeBg()+A.door(400,440)+A.kid(200,440,'boy',1.05,true)+A.kid(610,440,'girl',1.05,true,.3)},
+ {t:'scene',text:'قبل ما ندخل أوضة حد، <b class="hl">نخبّط على الباب</b> ونقول: السلام عليكم، ممكن أدخل؟ ✊',
+  art:()=>homeBg()+A.door(480,440)+A.kid(260,440,'girl',1.05,true)+knock(345,230,.3)+knock(345,280,.9)+A.say2(300,100,'السلام عليكم، ممكن أدخل؟',340,1.4,26)},
+ {t:'scene',text:'ولو قالوا: <b class="hl">اتفضل</b>، ندخل 😊',
+  art:()=>homeBg()+A.door(480,440)+A.kid(260,440,'boy',1.05)+A.say2(500,110,'اتفضل 😊',190,.3)},
+ {t:'scene',text:'ولو <b class="hl">محدش رد</b> بعد تلات مرات، أو قالوا: مش دلوقتي… <b class="hl">نرجع ومنزعلش</b> 💚<span class="hadith">«إذَا اسْتَأْذَنَ أحَدُكُمْ ثَلَاثًا فَلَمْ يُؤْذَنْ له فَلْيَرْجِعْ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
+  say:'ولو محدش رد بعد تلات مرات، أو قالوا: مش دلوقتي، نرجع ومنزعلش. والنبي صلى الله عليه وسلم قال: إذا استأذن أحدكم ثلاثا فلم يؤذن له فليرجع.',
+  art:()=>homeBg()+A.door(520,440)+A.kid(260,440,'girl',1.05)+A.say2(260,110,'ماشي، بعدين 💚',240,.3,30)},
+ {t:'scene',text:'و<b class="hl">أوضة بابا وماما</b> مندخلهاش غير لما نستأذن، خصوصاً وقت <b class="hl">نومهم</b> 🌙',
+  art:()=>A.sky('#3a4570','#56628f')+A.moon(660,80,36)+`<rect y="380" width="800" height="70" fill="#c9b48e"/>`+A.door(420,440)+`<text x="440" y="130" font-size="40" class="twinkle">💤</text>`+A.kid(210,440,'boy',1.05)+`<text x="300" y="250" font-size="40">🤫</text>`},
+ {t:'scene',text:'وكمان قبل ما <b class="hl">ناخد حاجة</b> مش بتاعتنا نستأذن: ممكن آخد القلم؟ ✏️',
+  art:()=>A.sky('#e6f6ff','#ffffff')+A.ground()+A.kid(280,420,'girl',1.1)+A.kid(520,420,'boy',1.1,false,.3,'#f5b62e')+`<g transform="translate(400 330) rotate(-20)"><rect x="-40" y="-5" width="70" height="10" rx="2" fill="#f5b62e"/><path d="M30 -5 L44 0 L30 5Z" fill="#f2c9a0"/></g>`+A.say2(270,110,'ممكن آخد القلم؟',260,0,28)+A.say2(540,190,'اتفضلي 😊',190,1,28)},
+ {t:'scene',text:'وربنا علّمنا الاستئذان في <b class="hl">القرآن</b>. يلا نسمع 👂',
+  verse:{ayat:['024027'],parts:['يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَدْخُلُوا۟ بُيُوتًا غَيْرَ بُيُوتِكُمْ حَتَّىٰ تَسْتَأْنِسُوا۟ وَتُسَلِّمُوا۟ عَلَىٰٓ أَهْلِهَا ۚ ذَٰلِكُمْ خَيْرٌۭ لَّكُمْ لَعَلَّكُمْ تَذَكَّرُونَ'],ref:'النور: ٢٧'},
+  art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+A.mushaf(400,210,1.1)+A.ground('#e9d8b0','#dcc596')},
+ {t:'tap',text:'يلا نخبّط على الباب <b class="hl">تلات مرات</b> ✊ نلمس الباب',ordered:true,itemCls:'knockItem',
+  items:[0,1,2].map(i=>({n:'خبطة',say:'طُق',cap:'طُق ✊',x:45.5,y:[42,60,78][i],svg:`<svg viewBox="-30 -30 60 60"><text y="14" text-anchor="middle" font-size="40">✊</text></svg>`})),
+  done:'صح! السلام عليكم، ممكن أدخل؟ 🚪',bg:()=>homeBg()+A.door(400,440)},
+ {t:'choose',text:'عايزين ندخل أوضة بابا وماما والباب مقفول… نعمل إيه؟',opts:[{h:'نخبّط ونستأذن',ok:true},{h:'ندخل على طول'}],good:'صح! نخبّط ونستأذن',bad:'لأ… يلا نفكر تاني',bg:()=>homeBg()+A.door(400,440)},
+ {t:'choose',text:'خبطنا وقالوا: مش دلوقتي… نعمل إيه؟',opts:[{h:'نرجع ومنزعلش',ok:true},{h:'نفضل نخبّط'}],good:'صح! نرجع ومنزعلش',bad:'لأ… يلا نفكر تاني',bg:()=>homeBg()},
+ {t:'reward',text:'صح! 🌟 بنخبّط ونستأذن قبل ما ندخل.'}
+]});
 LESSONS.push(...ADAB);
 
 /* order: مين ربنا ← الله يراني ← النبي ← القرآن ← بسم الله ← الآداب ← أركان الإسلام ← الوضوء ← الصلاة */
@@ -1409,7 +1436,7 @@ const SUWAR={id:'l6',title:'قصار السور',em:'🌙',open:true,badge:'نج
  {t:'reward',text:'صح! 🌟 سمعنا خمس سور من القرآن.'}
 ]};
 {for(const L2 of [IMAN,SUWAR]){const i=LESSONS.findIndex(l=>l.id===L2.id);LESSONS[i]=L2;}}
-{const ORDER=['l1','watch','prophet','quran','bism','hamd','thanks','salam','animals','clean','elders','love','help','coop','israf','bully','l2','l3','l4','l5','l6'];LESSONS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));}
+{const ORDER=['l1','watch','prophet','quran','bism','hamd','thanks','salam','animals','clean','elders','love','help','coop','israf','bully','istidhan','l2','l3','l4','l5','l6'];LESSONS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));}
 /* ================= Navigation ================= */
 const history_=[];
 function show(id,push=true){

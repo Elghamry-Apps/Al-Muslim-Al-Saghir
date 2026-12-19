@@ -351,7 +351,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.16.0';
+const VERSION='0.16.1';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1334,6 +1334,11 @@ Object.assign(A,{
  jumpRope(x,y){return `<g class="bob">${A.kid(x,y,'boy',1.05,false,0,'#f5b62e')}<path d="M${x-46} ${y-60} Q${x-70} ${y+40} ${x} ${y+16} Q${x+70} ${y+40} ${x+46} ${y-60}" stroke="#ef476f" stroke-width="6" fill="none" stroke-linecap="round"/></g>`},
  pool(){return `<rect y="300" width="800" height="150" fill="#4fc3f7"/><path d="M0 310 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>`}
 });
+Object.assign(A,{
+ kitchen(){return `<rect width="800" height="450" fill="#fdf1dc"/><rect y="380" width="800" height="70" fill="#d9bf94"/>${[...Array(9)].map((_,i)=>`<rect x="${i*90}" y="380" width="88" height="70" fill="none" stroke="#c9ad80" stroke-width="2"/>`).join('')}${[0,1,2,3,4,5,6].map(i=>`<rect x="${i*118+10}" y="18" width="108" height="92" rx="8" fill="#a8d5c2" stroke="#86bba6" stroke-width="3"/><rect x="${i*118+58}" y="88" width="14" height="5" rx="2" fill="#5e8c7a"/>`).join('')}<rect x="560" y="140" width="170" height="120" rx="10" fill="#cdeeff" stroke="#fff" stroke-width="10"/><path d="M645 140 V260 M560 200 H730" stroke="#fff" stroke-width="6"/><path d="M552 132 Q585 200 560 270 L552 270Z M738 132 Q705 200 730 270 L738 270Z" fill="#f48fb1"/>`},
+ sweetsPile(x,y){return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="10" rx="110" ry="22" fill="#fff" stroke="#e0e0e0" stroke-width="4"/>${[[-70,-6],[-30,-12],[10,-8],[50,-6],[-50,-34],[-10,-38],[30,-32],[-28,-60],[12,-58]].map(([a,b],i)=>A.candy(a,b,.75)).join('')}${A.soda(90,-30,1)}${A.soda(-100,-30,1)}</g>`},
+ smallPlate(x,y){return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="10" rx="60" ry="14" fill="#fff" stroke="#e0e0e0" stroke-width="4"/>${A.candy(0,-6,.8)}</g>`}
+});
 const kitchenBg=()=>A.sky('#fff4e0','#fffaf2')+`<rect y="380" width="800" height="70" fill="#e8d3b0"/>`;
 const stepCard=(e,n)=>`<svg viewBox="-40 -46 80 80"><text y="14" text-anchor="middle" font-size="48">${e}</text></svg><span>${n}</span>`;
 ADAB.push({id:'food',title:'منكلش حاجات تضرّنا',em:'🍎',open:true,badge:'نجمة الأكل الصحي',steps:[
@@ -1341,10 +1346,10 @@ ADAB.push({id:'food',title:'منكلش حاجات تضرّنا',em:'🍎',open:t
   art:()=>kitchenBg()+A.table(400,330)+A.apple(330,290,1.2)+A.banana(400,295,1.1)+A.carrot(470,285,1.1)+A.milk(530,290,1)+A.kid(170,440,'boy',1,true)+A.kid(640,440,'girl',1,true,.3)},
  {t:'scene',text:'ربنا خلق لنا <b class="hl">أكل حلو ومفيد</b>: فاكهة، وخضار، ولبن، ومية 🍎🥕🥛💧 بيخلّوا جسمنا قوي',
   art:()=>A.sky('#e8f8e3','#ffffff')+A.ground()+[A.apple(205,250,1.3),A.banana(305,250,1.2),A.carrot(400,240,1.2),A.milk(495,240,1.15),A.bottle(590,240,1.15)].map((g,i)=>`<g class="popin" style="animation-delay:${.2+i*.3}s">${g}</g>`).join('')},
- {t:'scene',text:'والحلويات والشيبسي والمياه الغازية <b class="hl">كتيرها بيضر</b> سناننا وجسمنا 🍬… ناكل منها <b class="hl">شوية صغيرين بس</b>',
-  art:()=>kitchenBg()+A.candy(260,260,1.6)+A.chips(400,250,1.5)+A.soda(540,250,1.5)+`<text x="400" y="150" text-anchor="middle" font-size="40" font-weight="800" fill="#e53935" font-family="Baloo Bhaijaan 2,sans-serif">شوية صغيرين بس</text>`},
- {t:'scene',text:'ومناكلش حاجة <b class="hl">وقعت على الأرض</b> واتوسّخت، ولا حاجة <b class="hl">بايظة</b> ريحتها وحشة 🚫',
-  art:()=>kitchenBg()+A.apple(330,400,1.3)+`<circle cx="300" cy="410" r="6" fill="#6d4c2b"/><circle cx="350" cy="395" r="5" fill="#6d4c2b"/>`+A.noSign(330,395,70)+A.kid(560,440,'girl',1.05)},
+ {t:'scene',text:'والحلويات والمياه الغازية <b class="hl">كتيرها بيضر</b> سناننا وجسمنا 🍬… ناكل منها <b class="hl">شوية صغيرين بس</b>',
+  art:()=>A.kitchen()+`<rect x="120" y="330" width="560" height="14" rx="6" fill="#8b5a2b"/><rect x="140" y="344" width="12" height="60" fill="#6d4c2b"/><rect x="648" y="344" width="12" height="60" fill="#6d4c2b"/>`+A.sweetsPile(270,312)+A.noSign(270,280,120)+A.smallPlate(520,318)+`<text x="520" y="250" text-anchor="middle" font-size="56" class="popin">✅</text>`},
+ {t:'scene',text:'ومناكلش فاكهة أو خضار <b class="hl">مش مغسولة</b>… نغسلها الأول بالمية 💧🍎',
+  art:()=>wBg()+A.wScene('hands')+A.apple(392,276,.75)+`<circle cx="370" cy="262" r="6" fill="#fff" opacity=".85"/><circle cx="414" cy="258" r="5" fill="#fff" opacity=".85"/>`},
  {t:'scene',text:'ومهم قوي: <b class="hl">منشربش ولا ناكل</b> أي حاجة مش عارفينها، ولا <b class="hl">دوا</b> غير من بابا وماما ⚠️',
   art:()=>kitchenBg()+A.medicine(320,300,1.6)+`<g transform="translate(470 300) scale(1.6)"><rect x="-16" y="-40" width="16" height="12" rx="3" fill="#7e57c2"/><path d="M-20 -30 H20 V34 H-20Z" fill="#b39ddb"/><text y="12" text-anchor="middle" font-size="22">⚠️</text></g>`+A.noSign(400,290,150)},
  {t:'scene',text:'وربنا قال في القرآن: كلوا من الأكل <b class="hl">الحلال الطيّب</b>. يلا نسمع 👂',
@@ -1365,10 +1370,10 @@ ADAB.push({id:'health',title:'نحافظ على صحتنا',em:'💪',open:true,
   say:'الصحة نعمة كبيرة من ربنا، فلازم نحافظ عليها. والنبي صلى الله عليه وسلم قال: نعمتان مغبون فيهما كثير من الناس: الصحة والفراغ.',
   art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+A.halo(400,210,130)+A.heart(400,235,2)+A.ground()},
  {t:'scene',text:'نغسل <b class="hl">إيدينا بالمية والصابون</b> قبل الأكل وبعده، وبعد الحمّام 🧼',
-  art:()=>kitchenBg()+`<rect x="330" y="330" width="340" height="110" rx="8" fill="#cfd8dc"/><rect x="320" y="318" width="360" height="16" rx="6" fill="#eceff1"/>`+A.faucet(520,320,true)+`<g class="bob"><rect x="400" y="292" width="50" height="26" rx="10" fill="#f48fb1"/><circle cx="415" cy="284" r="8" fill="#fff" opacity=".8"/><circle cx="436" cy="278" r="6" fill="#fff" opacity=".8"/></g>`+A.kid(220,440,'girl',1.05,true)},
+  art:()=>wBg()+A.wScene('hands')+`<rect x="414" y="294" width="34" height="14" rx="6" fill="#f48fb1"/>`+[[372,262,9],[392,250,7],[414,262,8],[400,276,6],[382,280,7]].map(([x,y,r],i)=>`<circle class="twinkle" style="animation-delay:${i*.2}s" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#b3e5fc" stroke-width="2"/>`).join('')},
  {t:'scene',text:'ونغسل <b class="hl">سناننا</b> الصبح وقبل النوم 🪥 ونبينا ﷺ كان بيحب السواك<span class="hadith">«لَوْلَا أنْ أشُقَّ علَى أُمَّتي لَأَمَرْتُهُمْ بالسِّوَاكِ مع كُلِّ صَلَاةٍ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
   say:'ونغسل سناننا الصبح وقبل النوم، ونبينا صلى الله عليه وسلم كان بيحب السواك، وقال: لولا أن أشق على أمتي لأمرتهم بالسواك مع كل صلاة.',
-  art:()=>A.sky('#e6f6ff','#ffffff')+A.ground('#cfe8f6','#b9dcef')+A.bigTooth(400,220,1)+A.toothbrush(520,160,1.4)+`<circle cx="360" cy="140" r="10" fill="#fff" stroke="#b3e5fc" stroke-width="3" class="twinkle"/><circle cx="440" cy="120" r="7" fill="#fff" stroke="#b3e5fc" stroke-width="3" class="twinkle"/>`},
+  art:()=>wBg()+`<rect x="400" y="40" width="150" height="130" rx="60" fill="#e3f2fd" stroke="#b0bec5" stroke-width="6"/><path d="M430 70 l30 -20 M440 100 l50 -34" stroke="#fff" stroke-width="6" opacity=".8"/>A.wScene('mouth',{flow:false})+`<rect x="426" y="284" width="20" height="24" rx="4" fill="#81d4fa"/><rect x="431" y="264" width="4" height="24" fill="#ef476f"/><rect x="438" y="268" width="4" height="20" fill="#5cbf6a"/>`+`<g transform="translate(372 222) rotate(-8)"><rect x="-34" y="-4" width="40" height="8" rx="4" fill="#4fa3e3"/><rect x="4" y="-10" width="14" height="8" rx="2" fill="#fff" stroke="#cfd8dc" stroke-width="1.5"/></g>`+[[392,210,6],[400,224,5],[386,232,4]].map(([x,y,r],i)=>`<circle class="twinkle" style="animation-delay:${i*.25}s" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#b3e5fc" stroke-width="2"/>`).join('')},
  {t:'scene',text:'ونشرب <b class="hl">مية كتير</b> 💧 وناكل خضار وفاكهة 🥕🍎',
   art:()=>A.sky('#e8f8e3','#ffffff')+A.ground()+A.kid(300,420,'boy',1.1)+A.bottle(370,330,1.1)+A.apple(500,330,1.3)+A.carrot(580,320,1.2)},
  {t:'scene',text:'ولما نعطس، نحط <b class="hl">منديل</b> على بُقّنا 🤧 ونقول: <b class="hl">الحمد لله</b>',

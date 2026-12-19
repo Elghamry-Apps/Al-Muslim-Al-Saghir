@@ -207,7 +207,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 .tap-item.faucetItem.got .leak{display:none}
 .tap-item.faucetItem.got::after{content:"✅"}
 .lightoff{animation:lightoff 1s 1.6s forwards}@keyframes lightoff{to{opacity:0}}
-.flipdown{animation:flipdown .3s 1.4s forwards}@keyframes flipdown{to{transform:translateY(-22px)}}
+.flipdown{animation:flipdown .3s 1.4s forwards}@keyframes flipdown{to{transform:translateY(40px);fill:#78909c}}
 .tap-item.knockItem{width:9%}
 .tap-item.iman{width:15%;height:40%;aspect-ratio:auto;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
 .tap-item.iman svg{width:80%;height:70%}
@@ -345,7 +345,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.13.0';
+const VERSION='0.13.1';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1148,7 +1148,7 @@ ADAB.push({id:'israf',title:'منبذّرش في الأكل والشرب وال�
  {t:'scene',text:'وبنشرب <b class="hl">على قد ما محتاجين</b>، ولما نخلص <b class="hl">نقفل الحنفية</b> كويس 💧',
   art:()=>homeBg()+`<rect x="330" y="330" width="340" height="110" rx="8" fill="#cfd8dc"/><rect x="320" y="318" width="360" height="16" rx="6" fill="#eceff1"/>`+A.faucet(560,320,false)+A.waterGlass(420,318)+A.kid(220,440,'boy',1.05)},
  {t:'scene',text:'وكمان <b class="hl">نوفّر الكهربا</b> 💡 لما نخرج من الأوضة نطفي النور، ونقفل التلفزيون لو مش بنتفرج',
-  art:()=>A.sky('#3a4570','#56628f')+`<rect y="380" width="800" height="70" fill="#c9b48e"/><path d="M400 0 V70" stroke="#555" stroke-width="4"/><path d="M370 70 H430 L450 110 H350Z" fill="#8d6e63"/><circle cx="400" cy="118" r="16" fill="#9e9e9e"/><g class="lightoff"><path d="M350 110 L230 380 H570 L450 110Z" fill="#ffe066" opacity=".5"/><circle cx="400" cy="118" r="18" fill="#fff59d"/></g><rect x="560" y="210" width="44" height="64" rx="8" fill="#eceff1" stroke="#b0bec5" stroke-width="3"/><rect x="574" y="222" width="16" height="40" rx="4" fill="#cfd8dc"/><rect x="574" y="244" width="16" height="18" rx="4" fill="#90a4ae" class="flipdown"/><rect x="150" y="250" width="150" height="100" rx="8" fill="#263238"/><rect x="160" y="260" width="130" height="80" rx="4" fill="#37474f"/><rect x="210" y="350" width="30" height="30" fill="#455a64"/>`+A.kid(480,440,'boy',1.05,true)},
+  art:()=>A.sky('#3a4570','#56628f')+`<rect y="380" width="800" height="70" fill="#c9b48e"/><path d="M400 0 V70" stroke="#555" stroke-width="4"/><path d="M370 70 H430 L450 110 H350Z" fill="#8d6e63"/><circle cx="400" cy="118" r="16" fill="#9e9e9e"/><g class="lightoff"><path d="M350 110 L230 380 H570 L450 110Z" fill="#ffe066" opacity=".5"/><circle cx="400" cy="118" r="18" fill="#fff59d"/></g><g class="lightoff"><circle cx="560" cy="262" r="70" fill="#fff59d" opacity=".25" class="pulse-glow"/></g><rect x="515" y="200" width="90" height="124" rx="14" fill="#fafafa" stroke="#90a4ae" stroke-width="5"/><rect x="540" y="222" width="40" height="80" rx="8" fill="#cfd8dc"/><rect x="540" y="222" width="40" height="40" rx="8" fill="#ffd54f" class="flipdown"/><g class="popin" style="animation-delay:1.4s"><text x="560" y="185" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">طَق!</text></g><rect x="150" y="250" width="150" height="100" rx="8" fill="#263238"/><rect x="160" y="260" width="130" height="80" rx="4" fill="#37474f"/><rect x="210" y="350" width="30" height="30" fill="#455a64"/>`+A.kid(480,440,'boy',1.05,true)},
  {t:'choose',text:'خرجنا من الأوضة… النور نعمل فيه إيه؟ 💡',opts:[{h:'نطفيه',ok:true},{h:'نسيبه منوّر'}],
   good:'صح! نطفيه ونوفّر الكهربا',bad:'لأ… يلا نفكر تاني',bg:()=>homeBg()},
  {t:'scene',text:'والأكل الكتير <b class="hl">نتشارك فيه</b>، فيكفّي ناس أكتر 💚<span class="hadith">«طَعَامُ الاثْنَيْنِ كَافِي الثَّلَاثَةِ، وطَعَامُ الثَّلَاثَةِ كَافِي الأرْبَعَةِ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
@@ -1170,7 +1170,7 @@ const kindPpl=[{n:'تعالى نلعب',k:['boy','#f5b62e']},{n:'إنت شاطر
 ADAB.push({id:'bully',title:'منتنمرش على حد',em:'🚫',open:true,badge:'نجمة الطيبة',steps:[
  {t:'scene',text:'السلام عليكم 👋 النهارده هنتعلم إننا <b class="hl">منتنمرش</b> على حد 🚫',
   art:()=>outBg()+A.kid(250,420,'boy',1.05,true)+A.kid(400,420,'girl',1.05,true,.2,null,'#c99366')+A.kid(550,420,'boy',1.05,true,.4,'#f5b62e','#8d5a3b')+A.heart(400,120,1)},
- {t:'scene',text:'<b class="hl">التنمر</b> يعني نضايق حد: نضحك عليه، أو نقول عليه كلمة وحشة، أو نزقّه 🚫',
+ {t:'scene',text:'<b class="hl">التنمر</b> يعني نضايق حد: نضحك عليه، أو نقول عليه كلمة وحشة، أو نندهله باسم ميحبّوش 🚫',
   art:()=>outBg()+A.say2(400,150,'هههه 👉',220,0,40)+A.noSign(400,150,90)+A.kid(250,420,'boy',1.05)+A.kid(560,420,'girl',1.05,false,.3)},
  {t:'scene',text:'ربنا خلقنا <b class="hl">مختلفين</b>: فيه الطويل والقصير، والأبيض والأسمر… وكلنا <b class="hl">حلوين</b> 💚',
   art:()=>A.sky('#ffe8f0','#fffafc')+A.sparkles()+A.ground()+A.kid(190,420,'boy',1.2)+A.kid(320,420,'girl',.95,false,.2,null,'#c99366')+A.kid(450,420,'boy',.9,false,.4,'#5cbf6a','#8d5a3b')+A.kid(590,420,'girl',1.15,false,.6,'#25a59c','#e8b88a')},

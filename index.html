@@ -204,6 +204,8 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 .tap-item.brick.got{background:#d9774a;border:3px solid #b55a32;transform:none;box-shadow:none}
 .tap-item.brick.got::after{display:none}
 .tap-item.brick.next{animation:pulse 1s infinite}
+.tap-item.faucetItem.got .leak{display:none}
+.tap-item.faucetItem.got::after{content:"✅"}
 .tap-item.iman{width:15%;height:40%;aspect-ratio:auto;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
 .tap-item.iman svg{width:80%;height:70%}
 .tap-item.iman span{font-size:clamp(11px,2.3vw,20px);font-weight:800;color:#1b4d4a;font-family:"Baloo Bhaijaan 2",sans-serif;white-space:nowrap}
@@ -340,7 +342,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.11.0';
+const VERSION='0.12.0';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1126,6 +1128,59 @@ ADAB.push({id:'coop',title:'التعاون',em:'🧱',open:true,badge:'نجمة 
  {t:'choose',text:'إحنا زي الحيطة… كل طوبة بتعمل إيه؟ 🧱',opts:[{h:'بتسند التانية',ok:true},{h:'بتقع'}],good:'صح! بتسند التانية',bad:'يلا نفكر تاني',bg:()=>A.sky('#fff4d6','#fffdf4')},
  {t:'reward',text:'صح! 🌟 بنتعاون مع بعض في الخير.'}
 ]});
+/* ================= آداب: عدم التبذير، عدم التنمر ================= */
+Object.assign(A,{
+ bigPlate(x,y,full){return `<g transform="translate(${x} ${y})"><ellipse rx="90" ry="24" fill="#fff" stroke="#cfd8dc" stroke-width="4"/>${full?`<path d="M-70 -6 Q-60 -110 0 -120 Q60 -110 70 -6Z" fill="#f5c26b"/><circle cx="-30" cy="-60" r="16" fill="#e53935"/><circle cx="20" cy="-80" r="14" fill="#5cbf6a"/><circle cx="30" cy="-30" r="15" fill="#ff9800"/><circle cx="-10" cy="-96" r="12" fill="#8d6e63"/>`:`<path d="M-40 -6 Q-30 -46 0 -48 Q30 -46 40 -6Z" fill="#f5c26b"/><circle cx="-10" cy="-24" r="9" fill="#e53935"/><circle cx="14" cy="-28" r="8" fill="#5cbf6a"/>`}</g>`},
+ cleanPlate(x,y){return `<g transform="translate(${x} ${y})"><ellipse rx="90" ry="24" fill="#fff" stroke="#cfd8dc" stroke-width="4"/><ellipse rx="60" ry="14" fill="none" stroke="#e3eaee" stroke-width="3"/></g>`},
+ noSign(x,y,r=60){return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="none" stroke="#e53935" stroke-width="10"/><path d="M${-r*.7} ${-r*.7} L${r*.7} ${r*.7}" stroke="#e53935" stroke-width="10"/></g>`},
+ tapIcon(){return `<rect x="-4" y="-40" width="8" height="24" fill="#9aa5b1"/><rect x="-14" y="-46" width="28" height="8" rx="4" fill="#e53935"/><path d="M-4 -20 H-30 Q-38 -20 -38 -12 V-6 H-28 V-12 H4Z" fill="#b8c2cc"/>${[0,.4,.8].map(d=>`<path class="drip leak" style="animation-delay:${d}s" d="M-33 0 c4 6 6 9 0 13 c-6 -4 -4 -7 0 -13Z" fill="#4fb3f0"/>`).join('')}`}
+});
+ADAB.push({id:'israf',title:'منبذّرش في الأكل والشرب',em:'🍽️',open:true,badge:'نجمة عدم التبذير',steps:[
+ {t:'scene',text:'السلام عليكم 👋 النهارده هنتعلم إننا <b class="hl">منبذّرش</b> في الأكل والشرب 🍽️💧',
+  art:()=>homeBg()+A.table(400,330)+A.bigPlate(400,320,false)+A.waterGlass(520,325)+A.kid(170,440,'boy',1,true)+A.kid(630,440,'girl',1,true,.3)},
+ {t:'scene',text:'بنحط في طبقنا <b class="hl">على قد ما هناكل</b>، ولو لسه جعانين نزوّد تاني 🍽️',
+  art:()=>homeBg()+A.bigPlate(250,330,true)+A.noSign(250,270,105)+A.bigPlate(560,330,false)+`<text x="560" y="190" text-anchor="middle" font-size="60" class="popin">✅</text>`},
+ {t:'scene',text:'وبنخلّص الأكل اللي في طبقنا، و<b class="hl">منرميش الأكل</b> في الزبالة 🚫🗑️',
+  art:()=>homeBg()+A.table(400,330)+A.cleanPlate(400,322)+A.kid(200,440,'girl',1.05,true)+A.say2(220,120,'الحمد لله 💚',220)},
+ {t:'scene',text:'وبنشرب <b class="hl">على قد ما محتاجين</b>، ولما نخلص <b class="hl">نقفل الحنفية</b> كويس 💧',
+  art:()=>homeBg()+`<rect x="330" y="330" width="340" height="110" rx="8" fill="#cfd8dc"/><rect x="320" y="318" width="360" height="16" rx="6" fill="#eceff1"/>`+A.faucet(560,320,false)+A.waterGlass(420,318)+A.kid(220,440,'boy',1.05)},
+ {t:'scene',text:'والأكل الكتير <b class="hl">نتشارك فيه</b>، فيكفّي ناس أكتر 💚<span class="hadith">«طَعَامُ الاثْنَيْنِ كَافِي الثَّلَاثَةِ، وطَعَامُ الثَّلَاثَةِ كَافِي الأرْبَعَةِ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
+  say:'والأكل الكتير نتشارك فيه، فيكفي ناس أكتر. والنبي صلى الله عليه وسلم قال: طعام الاثنين كافي الثلاثة، وطعام الثلاثة كافي الأربعة.',
+  art:()=>homeBg()+A.table(400,330)+A.bigPlate(400,320,true)+A.kid(150,440,'boy',.9)+A.kid(290,440,'girl',.9,false,.2)+A.kid(510,440,'boy',.9,false,.4,'#f5b62e')+A.kid(650,440,'girl',.9,false,.6,'#25a59c')},
+ {t:'scene',text:'وربنا قال في القرآن: <b class="hl">كلوا واشربوا ومتسرفوش</b>. يلا نسمع 👂',
+  verse:{ayat:['007031'],parts:['يَٰبَنِىٓ ءَادَمَ خُذُوا۟ زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍۢ وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ'],ref:'الأعراف: ٣١'},
+  art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+A.mushaf(400,210,1.1)+A.ground('#e9d8b0','#dcc596')},
+ {t:'tap',text:'الحنفيات بتنقّط 💧 يلا نلمس كل حنفية ونقفلها',itemCls:'faucetItem',
+  items:[0,1,2,3].map(i=>({n:'حنفية',say:'قفلناها',cap:'قفلنا <b class="hl">الحنفية</b> 💧',x:[10,32,54,76][i],y:[40,16,40,16][i],svg:`<svg viewBox="-44 -50 54 68">${A.tapIcon()}</svg>`})),
+  done:'صح! حافظنا على المية 💧',bg:()=>homeBg()},
+ {t:'choose',text:'نحط في طبقنا قد إيه؟ 🍽️',opts:[{h:'<svg viewBox="-100 -60 200 90">'+A.bigPlate(0,20,false)+'</svg>على قدّنا',ok:true},{h:'<svg viewBox="-100 -130 200 160">'+A.bigPlate(0,20,true)+'</svg>كتير قوي'}],
+  good:'صح! على قد ما هناكل',bad:'لأ… يلا نفكر تاني',bg:()=>homeBg()},
+ {t:'choose',text:'خلّصنا شرب… الحنفية نعمل فيها إيه؟ 💧',opts:[{h:'نقفلها كويس',ok:true},{h:'نسيبها مفتوحة'}],
+  good:'صح! نقفلها كويس',bad:'لأ… يلا نفكر تاني',bg:()=>homeBg()},
+ {t:'reward',text:'صح! 🌟 بناكل ونشرب على قدّنا، ومنبذّرش.'}
+]});
+const kindPpl=[{n:'تعالى نلعب',k:['boy','#f5b62e']},{n:'إنت شاطر',k:['girl','#25a59c']},{n:'أنا جنبك',k:['boy','#7e57c2']},{n:'إنتِ صاحبتي',k:['girl','#f27aa5']}];
+ADAB.push({id:'bully',title:'منتنمرش على حد',em:'🚫',open:true,badge:'نجمة الطيبة',steps:[
+ {t:'scene',text:'السلام عليكم 👋 النهارده هنتعلم إننا <b class="hl">منتنمرش</b> على حد 🚫',
+  art:()=>outBg()+A.kid(250,420,'boy',1.05,true)+A.kid(400,420,'girl',1.05,true,.2,null,'#c99366')+A.kid(550,420,'boy',1.05,true,.4,'#f5b62e','#8d5a3b')+A.heart(400,120,1)},
+ {t:'scene',text:'<b class="hl">التنمر</b> يعني نضايق حد: نضحك عليه، أو نقول عليه كلمة وحشة، أو نزقّه 🚫',
+  art:()=>outBg()+A.say2(400,150,'هههه 👉',220,0,40)+A.noSign(400,150,90)+A.kid(250,420,'boy',1.05)+A.kid(560,420,'girl',1.05,false,.3)},
+ {t:'scene',text:'ربنا خلقنا <b class="hl">مختلفين</b>: فيه الطويل والقصير، والأبيض والأسمر… وكلنا <b class="hl">حلوين</b> 💚',
+  art:()=>A.sky('#ffe8f0','#fffafc')+A.sparkles()+A.ground()+A.kid(190,420,'boy',1.2)+A.kid(320,420,'girl',.95,false,.2,null,'#c99366')+A.kid(450,420,'boy',.9,false,.4,'#5cbf6a','#8d5a3b')+A.kid(590,420,'girl',1.15,false,.6,'#25a59c','#e8b88a')},
+ {t:'scene',text:'ولو شفنا حد بيضايق صاحبنا، <b class="hl">نقف جنبه</b>، ونقول لبابا أو ماما أو المدرّسة 👩‍🏫',
+  art:()=>A.sky('#e6f6ff','#ffffff')+A.ground()+A.kid(230,420,'girl',1.05)+A.kid(360,420,'boy',1.05,false,.2,'#f5b62e')+A.adult(580,440,'girl',1.4,'#ef6c47')+A.say2(240,110,'أنا جنبك 💚',210)},
+ {t:'scene',text:'ولو فيه حد واقف لوحده، نقوله: <b class="hl">تعالى العب معانا</b> 🤝',
+  art:()=>outBg()+A.kid(180,420,'boy',1,true)+A.kid(300,420,'girl',1,true,.2)+A.ball(400,385,.8)+A.kid(600,420,'boy',1,false,.4,'#7e57c2','#c99366')+A.say2(250,110,'تعالى العب معانا',270,0,30)},
+ {t:'scene',text:'والمسلم بيحافظ على الناس من <b class="hl">لسانه وإيده</b> 💚<span class="hadith">«المُسْلِمُ مَن سَلِمَ المُسْلِمُونَ مِن لِسانِهِ ويَدِهِ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
+  say:'والمسلم بيحافظ على الناس من لسانه وإيده. والنبي صلى الله عليه وسلم قال: المسلم من سلم المسلمون من لسانه ويده.',
+  art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+A.halo(400,210,130)+A.heart(400,235,2)+A.ground()},
+ {t:'tap',text:'يلا نقول <b class="hl">كلام حلو</b> لصحابنا 💚 نلمس كل واحد',itemCls:'pillar wstep',
+  items:kindPpl.map((p,i)=>({n:p.n,say:p.n,cap:`<b class="hl">${p.n}</b> 💚`,x:[10,56,10,56][i],y:i<2?6:52,svg:`<svg viewBox="-60 -180 120 190">${A.kid(0,0,p.k[0],1,false,0,p.k[1])}</svg><span>${p.n}</span>`})),
+  done:'صح! كلامنا حلو 💚',bg:()=>outBg()},
+ {t:'choose',text:'صاحبنا وقع وهدومه اتوسخت… نعمل إيه؟',opts:[{h:'نساعده',ok:true},{h:'نضحك عليه'}],good:'صح! نساعده',bad:'لأ… يلا نفكر تاني',bg:()=>outBg()},
+ {t:'choose',text:'فيه حد واقف لوحده… نعمل إيه؟',opts:[{h:'تعالى العب معانا',ok:true},{h:'نسيبه'}],good:'صح! نقوله تعالى العب معانا',bad:'لأ… يلا نفكر تاني',bg:()=>outBg()},
+ {t:'reward',text:'صح! 🌟 منتنمرش على حد، وبنقول كلام حلو.'}
+]});
 LESSONS.push(...ADAB);
 
 /* order: مين ربنا ← الله يراني ← النبي ← القرآن ← بسم الله ← الآداب ← أركان الإسلام ← الوضوء ← الصلاة */
@@ -1348,7 +1403,7 @@ const SUWAR={id:'l6',title:'قصار السور',em:'🌙',open:true,badge:'نج
  {t:'reward',text:'صح! 🌟 سمعنا خمس سور من القرآن.'}
 ]};
 {for(const L2 of [IMAN,SUWAR]){const i=LESSONS.findIndex(l=>l.id===L2.id);LESSONS[i]=L2;}}
-{const ORDER=['l1','watch','prophet','quran','bism','hamd','thanks','salam','animals','clean','elders','love','help','coop','l2','l3','l4','l5','l6'];LESSONS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));}
+{const ORDER=['l1','watch','prophet','quran','bism','hamd','thanks','salam','animals','clean','elders','love','help','coop','israf','bully','l2','l3','l4','l5','l6'];LESSONS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));}
 /* ================= Navigation ================= */
 const history_=[];
 function show(id,push=true){

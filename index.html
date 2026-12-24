@@ -357,7 +357,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.17.3';
+const VERSION='0.17.4';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -857,9 +857,9 @@ LESSONS.splice(2,0,{id:'bism',title:'بسم الله',em:'🤲',open:true,badge:
   {t:'scene',text:'وقبل ما <b class="hl">نشرب</b> نقول: بسم الله 🥛',
    art:()=>roomBg()+A.side(W2.girl2({n:[26,-104],f:[8,-60]})+A.cup(28,-100,.5),470,385,1.7,true)+A.bubble(300,95)},
   {t:'scene',text:'ولما <b class="hl">ندخل البيت</b> نقول: بسم الله 🚪',
-   art:()=>roomBg()+A.side(W2.doorAjar()+W2.boy2({legs:'walk',n:[50,-82],f:[-4,-50]}),330,385,1.7)+A.bubble(170,95)},
+   art:()=>roomBg()+A.side(W2.doorAjar()+W2.boy2({legs:'walk',n:[50,-82],f:[-4,-50]}),330,385,1.7)+A.bubble(280,95)},
   {t:'scene',text:'ولما نمسك أي حاجة، أو نبدأ أي حاجة نعملها… نقول: <b class="hl">بسم الله</b> ✏️',
-   art:()=>roomBg()+A.side(W2.girl2({n:[48,-64],f:[4,-58]})+W2.sideTable()+'<rect x="58" y="-70" width="40" height="6" rx="2" fill="#fff" stroke="#cfd8dc"/><g transform="translate(52 -67)"><rect x="-14" y="-2" width="26" height="4" rx="1" fill="#f5b62e"/><path d="M12 -2 L17 0 L12 2Z" fill="#f2c9a0"/></g>',500,385,1.7,true)+A.bubble(660,95)},
+   art:()=>roomBg()+A.side(W2.girl2({n:[48,-64],f:[4,-58]})+W2.sideTable()+'<rect x="58" y="-70" width="40" height="6" rx="2" fill="#fff" stroke="#cfd8dc"/><g transform="translate(52 -67)"><rect x="-14" y="-2" width="26" height="4" rx="1" fill="#f5b62e"/><path d="M12 -2 L17 0 L12 2Z" fill="#f2c9a0"/></g>',500,385,1.7,true)+A.bubble(510,95)},
   {t:'scene',text:'يلا نفتكر: بسم الله قبل <span class="w" style="animation-delay:.3s">الأكل،</span> <span class="w" style="animation-delay:1.3s">والشرب،</span> <span class="w" style="animation-delay:2.3s">ولما ندخل البيت،</span> <span class="w" style="animation-delay:3.3s">وقبل أي حاجة نعملها</span> 🤲',
    art:()=>A.sky('#d8f3ef','#ffffff')+BITEMS.map((b,i)=>{const x=595-i*130;return `<g class="seqhl" style="animation-delay:${.3+i}s"><circle cx="${x}" cy="210" r="60" fill="#fff" stroke="#25a59c" stroke-width="6"/><foreignObject x="${x-48}" y="${170}" width="96" height="80">${BI[b.k].replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="80"')}</foreignObject><text x="${x}" y="310" text-anchor="middle" font-size="21" font-weight="800" fill="#1b6f6a" font-family="Baloo Bhaijaan 2,sans-serif">${i===3?'أي حاجة':i===2?'البيت':b.n}</text></g>`}).join('')},
   {t:'tap',text:'يلا نلمس كل حاجة… ونقول قبلها <b class="hl">بسم الله</b> 👆',itemCls:'pillar wstep',

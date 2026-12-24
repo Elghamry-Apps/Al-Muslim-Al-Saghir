@@ -352,7 +352,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.16.3';
+const VERSION='0.17.0';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -404,7 +404,9 @@ const sfx={
 /* ================= Narration (parent voice > device TTS) ================= */
 let arVoice=null, curAudio=null, narrToken=0, curSp=null;
 const missingAudio=new Set();
-const AUDIO_ALIAS={'l1-13-bad':'l1-11-bad','l2-11-bad':'l1-11-bad','bism-9-bad':'l1-11-bad','bism-11-bad':'l1-11-bad'};
+/* ملفات الصوت الجاهزة بتتسمّى بختم للجملة نفسها، فلو الجملة اتغيّرت أو الخطوات اتنقلت، الملف القديم مبيتشغّلش غلط */
+function normT(t){return (t||'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200d]/gu,'').replace(/\s+/g,' ').trim()}
+function audioKey(t){let h=0x811c9dc5;const s=normT(t);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return 'v_'+h.toString(16).padStart(8,'0')}
 function pickVoice(){
   if(!('speechSynthesis' in window))return;
   const vs=speechSynthesis.getVoices();
@@ -435,10 +437,11 @@ async function say(key,text){
   if(token!==narrToken)return false;
   if(blob){const url=URL.createObjectURL(blob);const ok=await playUrl(url,token);URL.revokeObjectURL(url);return ok&&token===narrToken}
   // ready-made voice files (audio/<key>.mp3) come before the device voice
-  if(location.protocol.startsWith('http')&&!missingAudio.has(key)){
-    const ok=await playUrl('audio/'+(AUDIO_ALIAS[key]||key)+'.mp3',token);
+  const ak=audioKey(text);
+  if(location.protocol.startsWith('http')&&normT(text)&&!missingAudio.has(ak)){
+    const ok=await playUrl('audio/'+ak+'.mp3',token);
     if(ok||token!==narrToken)return ok&&token===narrToken;
-    missingAudio.add(key);
+    missingAudio.add(ak);
   }
   if(!settings.tts||!arVoice)return token===narrToken;
   let clean=text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim();

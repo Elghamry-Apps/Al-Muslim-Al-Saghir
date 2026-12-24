@@ -51,6 +51,10 @@ button{font-family:inherit;cursor:pointer;border:0}
 .topbar h2{margin:0;font-size:calc(clamp(20px,5.5vw,28px)*var(--fs));color:var(--teal);white-space:nowrap}
 .chip{white-space:nowrap;flex:none;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:calc(20px*var(--fs));
   box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.pause-ov{display:none;position:absolute;inset:0;z-index:30;border:0;background:rgba(20,40,40,.55);color:#fff;font-size:clamp(28px,6vw,48px);font-weight:800;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:26px;font-family:inherit}
+.pause-ov small{font-size:.5em;font-weight:600}
+body.lesson-paused .pause-ov{display:flex}
+body.lesson-paused #stage *{animation-play-state:paused!important}
 .icon-btn{background:#fff;border-radius:50%;width:52px;height:52px;font-size:26px;box-shadow:0 4px 0 rgba(0,0,0,.1);flex:none}
 .levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:8px 16px 30px}
 .level{position:relative;background:var(--card);border-radius:var(--r);padding:16px 10px 14px;text-align:center;
@@ -302,6 +306,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
   <div class="lesson-top">
     <button class="icon-btn" data-f id="homeBtn" aria-label="الرئيسية">🏠</button>
     <div class="dots" id="dots"></div>
+    <button class="icon-btn" data-f id="pauseBtn" aria-label="إيقاف مؤقت">⏸️</button>
     <button class="icon-btn" data-f id="replayBtn" aria-label="اسمع تاني">🔊</button>
   </div>
   <div class="stage-wrap">
@@ -352,7 +357,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.17.0';
+const VERSION='0.17.1';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -402,7 +407,8 @@ const sfx={
 };
 
 /* ================= Narration (parent voice > device TTS) ================= */
-let arVoice=null, curAudio=null, narrToken=0, curSp=null;
+let arVoice=null, curAudio=null, narrToken=0, curSp=null, paused=false;
+const resumeQ=[];
 const missingAudio=new Set();
 /* ملفات الصوت الجاهزة بتتسمّى بختم للجملة نفسها، فلو الجملة اتغيّرت أو الخطوات اتنقلت، الملف القديم مبيتشغّلش غلط */
 function normT(t){return (t||'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200d]/gu,'').replace(/\s+/g,' ').trim()}
@@ -426,7 +432,8 @@ function playUrl(url,token){
     if(token!==narrToken)return res(false);
     const a=new Audio(url);curAudio=a;
     a.onended=()=>res(true);a.onerror=()=>res(false);
-    a.play().catch(()=>res(false));
+    const go=()=>a.play().catch(()=>res(false));
+    if(paused)resumeQ.push(go);else go();
   });
 }
 async function say(key,text){
@@ -1661,6 +1668,7 @@ const SUWAR={id:'l6',title:'قصار السور',em:'🌙',open:true,badge:'نج
 /* ================= Navigation ================= */
 const history_=[];
 function show(id,push=true){
+  if(id!=='lesson'&&typeof paused!=='undefined'&&paused)setPaused(false,false);
   const cur=document.querySelector('.screen.active');
   if(cur&&cur.id===id)return;
   if(cur){cur.classList.remove('active');if(push)history_.push(cur.id)}
@@ -1761,6 +1769,7 @@ function tapSay(it){return it.say||('ربنا خلق '+it.n)}
 function stripTags(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent}
 async function renderStep(){
   stopAll();
+  if(paused)setPaused(false,false);
   const s=L.steps[idx];stepDone=(s.t==='scene');
   renderDots();
   $('#prevBtn').disabled=idx===0;
@@ -1855,6 +1864,21 @@ $('#nextBtn').onclick=()=>{if(!stepDone)return;sfx.pop();
   if(idx<L.steps.length-1){idx++;renderStep()}else{show('home');renderHome()}};
 $('#prevBtn').onclick=()=>{if(idx>0){idx--;sfx.pop();renderStep()}};
 $('#homeBtn').onclick=()=>{show('home');renderHome()};
+/* إيقاف مؤقت: يوقف الصوت والحركة، ويتعمل لوحده لو خرجنا من التطبيق */
+function setPaused(p,apply=true){
+  paused=p;document.body.classList.toggle('lesson-paused',p);
+  const ov=$('#stage .pause-ov');if(p&&!ov){const b=document.createElement('button');b.className='pause-ov';b.setAttribute('data-f','');b.innerHTML='⏸️ متوقف<small>المس هنا عشان نكمّل</small>';b.onclick=()=>setPaused(false);$('#stage').appendChild(b)}else if(!p&&ov)ov.remove();
+  $('#pauseBtn').textContent=p?'▶️':'⏸️';$('#pauseBtn').setAttribute('aria-label',p?'كمّل':'إيقاف مؤقت');
+  if(!apply){resumeQ.length=0;return}
+  const svgs=$('#stage').querySelectorAll('svg');
+  if(p){if(curAudio&&!curAudio.paused)curAudio.pause();try{speechSynthesis.pause()}catch(e){}svgs.forEach(v=>v.pauseAnimations&&v.pauseAnimations())}
+  else{svgs.forEach(v=>v.unpauseAnimations&&v.unpauseAnimations());if(curAudio&&curAudio.paused&&!curAudio.ended&&curAudio.currentTime>0)curAudio.play().catch(()=>{});
+    try{speechSynthesis.resume()}catch(e){}resumeQ.splice(0).forEach(f=>f())}
+}
+$('#pauseBtn').onclick=()=>setPaused(!paused);
+function pauseOnLeave(){if(document.querySelector('#lesson.active')){if(!paused)setPaused(true)}else stopAll()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOnLeave()});
+addEventListener('pagehide',pauseOnLeave);addEventListener('blur',()=>{if(document.hidden)pauseOnLeave()});
 $('#replayBtn').onclick=()=>{if(L.steps[idx].t==='scene')renderStep();else say(L.id+'-'+idx,stripTags(L.steps[idx].text))};
 document.addEventListener('click',e=>{if(e.target.closest('[data-back]'))back()});
 

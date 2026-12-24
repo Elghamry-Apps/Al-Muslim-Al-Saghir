@@ -357,7 +357,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.17.6';
+const VERSION='0.17.7';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -967,7 +967,7 @@ ADAB.push({id:'thanks',title:'شكر الناس',em:'💐',open:true,badge:'نج
  {t:'tap',text:'يلا نلمس كل واحد… ونقوله: <b class="hl">شكراً</b> 💐',itemCls:'pillar wstep',
   items:thanksPpl.map((p,i)=>({n:p.n,say:'شكراً يا '+p.n,cap:`شكراً يا <b class="hl">${p.n}</b> 💐`,x:[10,56,10,56][i],y:i<2?6:52,svg:`<svg viewBox="-60 -230 120 240">${p.a()}</svg><span>${p.n}</span>`})),
   done:'صح! بنشكر كل اللي بيساعدنا 🎉',bg:()=>A.sky('#ffe8f0','#fffafc')},
- {t:'choose',text:'لو حد ادّانا قلم… نقول إيه؟ ✏️',opts:[{h:'شكراً',ok:true},{h:'هات تاني'},{h:'ولا حاجة'}],good:'صح! شكراً',bad:'يلا نحاول تاني',bg:()=>A.sky('#e6f6ff','#ffffff')},
+ {t:'choose',text:'لو حد ساعدنا… نقول له إيه؟ 🤝',opts:[{h:'شكراً',ok:true},{h:'هات تاني'},{h:'ولا حاجة'}],good:'صح! شكراً',bad:'يلا نحاول تاني',bg:()=>A.sky('#e6f6ff','#ffffff')},
  {t:'choose',text:'ماما عملت لنا أكل حلو… نقول لها إيه؟',opts:[{h:'جزاكِ الله خير',ok:true},{h:'مش عايز'},{h:'باي باي'}],good:'صح! جزاكِ الله خير يا ماما',bad:'لأ… يلا نفكر تاني',bg:()=>A.sky('#fff4e0','#fffaf2')},
  {t:'reward',text:'صح! 🌟 بنقول شكراً، وجزاك الله خير.'}
 ]});

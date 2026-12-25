@@ -279,6 +279,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
  #lesson .icon-btn{width:40px;height:40px;font-size:19px}
 }
 </style>
+<script src="pfx.js" defer></script>
 </head>
 <body>
 
@@ -357,7 +358,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.17.7';
+const VERSION='0.18.0';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -1668,6 +1669,7 @@ const SUWAR={id:'l6',title:'قصار السور',em:'🌙',open:true,badge:'نج
 /* ================= Navigation ================= */
 const history_=[];
 function show(id,push=true){
+  if(id!=='lesson'&&window.PFX)PFX.clear();
   if(id!=='lesson'&&typeof paused!=='undefined'&&paused)setPaused(false,false);
   const cur=document.querySelector('.screen.active');
   if(cur&&cur.id===id)return;
@@ -1776,6 +1778,7 @@ async function renderStep(){
   $('#nextBtn').disabled=!stepDone;
   $('#nextBtn').textContent=idx===L.steps.length-1?'الرئيسية 🏠':'التالي ←';
   const stage=$('#stage'),cap=$('#caption');
+  if(window.PFX)PFX.clear();
   cap.innerHTML=spkHtml(s.sp)+s.text+(s.verse?verseHtml(s.verse):'');
   curSp=s.sp;
   const key=L.id+'-'+idx;
@@ -1793,7 +1796,7 @@ async function renderStep(){
       if(b.classList.contains('got'))return;
       if(s.ordered&&+b.dataset.i!==got){sfx.wrong();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
         const nx=s.items[got];cap.innerHTML=`لأ… الأول <b class="hl">${nx.n}</b> 👆`;say(L.id+'-ord','لأ، الأول '+nx.n);return}
-      b.classList.add('got');sfx.star();got++;
+      b.classList.add('got');sfx.star();got++;pfxAt(b,'burst',{palette:PFX_GOLD});
       const it=s.items[+b.dataset.i];
       say(tapKey(L,idx,+b.dataset.i),tapSay(it));
       cap.innerHTML=(it.cap||`ربنا خلق <b class="hl">${it.n}</b> ✨`)+` (${AR(got)} من ${AR(s.items.length)})`;
@@ -1814,7 +1817,7 @@ async function renderStep(){
     stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
       if(stepDone)return;
       const o=s.opts[+b.dataset.i];
-      if(o.ok){b.classList.add('right');sfx.right();finishStep(s.good,key+'-good')}
+      if(o.ok){b.classList.add('right');sfx.right();pfxAt(b,'star',{life:1.3});finishStep(s.good,key+'-good')}
       else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');sfx.wrong();tries++;if(tries===1)mistakes++;
         cap.innerHTML=spkHtml(s.sp)+s.bad+' 💪';say(key+'-bad',s.bad)}
     }));
@@ -1827,7 +1830,7 @@ async function renderStep(){
     stage.innerHTML=`<div class="reward">${badgeSvg(L.badge)}
       <div class="st">${[1,2,3].map(i=>`<span style="animation-delay:${.3+i*.35}s">${i<=stars?'⭐':'☆'}</span>`).join('')}</div>
       <h3>${L.badge}</h3></div>`;
-    confetti();[0,1,2].forEach(i=>setTimeout(()=>i<stars&&sfx.star(),650+i*350));
+    bigCelebrate();[0,1,2].forEach(i=>setTimeout(()=>i<stars&&sfx.star(),650+i*350));
     stepDone=true;$('#nextBtn').disabled=false;
     say(key,stripTags(s.text));
     if(settings.tv)setTimeout(()=>$('#nextBtn').focus(),100);
@@ -1854,7 +1857,15 @@ function confetti(n=70){
     d.style.animationDuration=(2.2+Math.random()*2)+'s';d.style.animationDelay=(Math.random()*.8)+'s';
     document.body.appendChild(d);setTimeout(()=>d.remove(),5200)}
 }
-function miniConfetti(){confetti(24)}
+function miniConfetti(){if(window.PFX&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=$('#stage').getBoundingClientRect();PFX.play('confetti',r.left+r.width/2,r.bottom-6)}else confetti(24)}
+const PFX_GOLD=['#2a1200','#5a2600','#8f3c00','#c85a00','#f07800','#ff9e1a','#ffc84a','#fff0b0'];
+function pfxAt(el,name,o){if(!window.PFX)return;const r=el.getBoundingClientRect();PFX.play(name,r.left+r.width/2,r.top+r.height/2,o)}
+function bigCelebrate(){
+  if(!window.PFX||matchMedia('(prefers-reduced-motion: reduce)').matches){confetti();return}
+  const w=innerWidth,h=innerHeight;
+  [[.25,.55,0],[.75,.5,500],[.5,.42,1000]].forEach(([x,y,d])=>setTimeout(()=>{if(document.querySelector('#stage .reward'))PFX.play('firework',w*x,h*y)},d));
+  setTimeout(()=>{if(document.querySelector('#stage .reward'))PFX.play('confetti',w/2,h*.85)},300);
+}
 function sahBurst(){
   const st=$('#stage');const d=document.createElement('div');d.className='sah';d.textContent='صح! ✔';st.appendChild(d);
   sfx.right();setTimeout(()=>tone(1320,.25,'sine',.16),140);setTimeout(()=>d.remove(),1700);
@@ -1866,7 +1877,7 @@ $('#prevBtn').onclick=()=>{if(idx>0){idx--;sfx.pop();renderStep()}};
 $('#homeBtn').onclick=()=>{show('home');renderHome()};
 /* إيقاف مؤقت: يوقف الصوت والحركة، ويتعمل لوحده لو خرجنا من التطبيق */
 function setPaused(p,apply=true){
-  paused=p;document.body.classList.toggle('lesson-paused',p);
+  paused=p;window.__pfxPaused=p;document.body.classList.toggle('lesson-paused',p);
   const ov=$('#stage .pause-ov');if(p&&!ov){const b=document.createElement('button');b.className='pause-ov';b.setAttribute('data-f','');b.innerHTML='⏸️ متوقف<small>المس هنا عشان نكمّل</small>';b.onclick=()=>setPaused(false);$('#stage').appendChild(b)}else if(!p&&ov)ov.remove();
   $('#pauseBtn').textContent=p?'▶️':'⏸️';$('#pauseBtn').setAttribute('aria-label',p?'كمّل':'إيقاف مؤقت');
   if(!apply){resumeQ.length=0;return}

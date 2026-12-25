@@ -53,20 +53,29 @@ for c in C:
 w=bpy.data.objects.new('allah',cu);sc.collection.objects.link(w)
 w.scale=(.86,.86,.86);w.rotation_euler=(math.pi/2,0,0);w.location=(0,-.16,.02)
 add(w,GOLD)
-# animation: gentle sway + bob, loop N frames
+# animation: almost still (tiny tilt) + a shine light sweeping across
 sc.frame_start=1;sc.frame_end=N
 for f in range(1,N+1):
   t=(f-1)/N*math.tau
-  root.rotation_euler=(0.08*math.sin(t*2),0,math.radians(32)*math.sin(t))
-  root.location=(0,0,.04*math.sin(t*2))
-  root.keyframe_insert('rotation_euler',frame=f);root.keyframe_insert('location',frame=f)
+  root.rotation_euler=(0,0,math.radians(3)*math.sin(t))
+  root.keyframe_insert('rotation_euler',frame=f)
 # camera & light
 cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam'));sc.collection.objects.link(cam)
 cam.location=(0,-6,0.25);cam.rotation_euler=(math.radians(88),0,0);cam.data.lens=72;sc.camera=cam
 def light(t,loc,e,size=3):
   l=bpy.data.objects.new(t,bpy.data.lights.new(t,'AREA'));l.data.energy=e;l.data.size=size;l.location=loc
   l.rotation_euler=(Vector((0,0,0))-Vector(loc)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(l)
-light('key',(-3,-4,3),520);light('fill',(4,-3,0),160);light('rim',(0,3,3),400)
+light('key',(-3,-4,3),520);
+sh=bpy.data.objects.new('shine',bpy.data.lights.new('shine','AREA'));sh.data.energy=0;sh.data.size=.25;sc.collection.objects.link(sh)
+sh.rotation_euler=(math.radians(90),0,0)
+for f in range(1,N+1):
+  u=(f-1)/(N*0.5)   # sweep during first half, then rest
+  if u<=1:
+    sh.location=(-2.2+4.4*u,-2.2,1.6-3.2*u);sh.data.energy=70*math.sin(math.pi*u)
+  else:
+    sh.location=(2.2,-2.2,-1.6);sh.data.energy=0
+  sh.keyframe_insert('location',frame=f);sh.data.keyframe_insert('energy',frame=f)
+light('fill',(4,-3,0),160);light('rim',(0,3,3),400)
 world=bpy.data.worlds.new('w');sc.world=world;world.use_nodes=True
 world.node_tree.nodes['Background'].inputs['Color'].default_value=(1,.96,.88,1);world.node_tree.nodes['Background'].inputs['Strength'].default_value=.35
 r=sc.render;r.engine='CYCLES';sc.cycles.samples=24;sc.cycles.use_denoising=True;sc.cycles.device='CPU'

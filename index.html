@@ -126,6 +126,7 @@ body.lesson-paused #stage *{animation-play-state:paused!important}
 .reward{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(circle,#fff8d9 0,#ffd977 70%,#f5b62e 100%);gap:2%}
 .badge{width:30%;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+.badge.b3d{width:auto;height:52%;max-width:60%;object-fit:contain;margin:-2% 0 -3%}
 @keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
 .reward .st{font-size:clamp(40px,8vw,90px);letter-spacing:6px}
 .reward .st span{display:inline-block;animation:pop .6s both}
@@ -358,7 +359,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.18.1';
+const VERSION='0.18.2';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -1833,7 +1834,7 @@ async function renderStep(){
   else if(s.t==='reward'){
     const stars=mistakes===0?3:mistakes<=2?2:1;
     if((progress[L.id]||0)<stars){progress[L.id]=stars;store.set('progress',progress)}
-    stage.innerHTML=`<div class="reward">${badgeSvg(L.badge)}
+    stage.innerHTML=`<div class="reward"><img class="badge b3d" src="badge3d.webp" alt="" onerror="this.outerHTML=badgeSvg('')">
       <div class="st">${[1,2,3].map(i=>`<span style="animation-delay:${.3+i*.35}s">${i<=stars?'⭐':'☆'}</span>`).join('')}</div>
       <h3>${L.badge}</h3></div>`;
     bigCelebrate();[0,1,2].forEach(i=>setTimeout(()=>i<stars&&sfx.star(),650+i*350));

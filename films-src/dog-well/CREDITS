@@ -1,0 +1,5 @@
+Film: الراجل والكلب العطشان — made in code for «وعي المسلم الصغير».
+Style engine: Lemo-Opuscar "Crayon Picture Book" (gl.js, crayon.js, rig.js) — MIT, github.com/lemomo-ai/lemo-opuscar
+Fonts: Baloo Bhaijaan 2 (SIL OFL 1.1, Ek Type) · Amiri (SIL OFL 1.1, Khaled Hosny)
+Sound: procedural foley (core/audio/sfx.py + mix.py), no music, no voice.
+Hadith: «في كل كبد رطبة أجر» — رواه البخاري ومسلم.

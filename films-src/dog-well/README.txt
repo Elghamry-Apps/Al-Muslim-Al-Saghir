@@ -1,0 +1,1 @@
+Source of the film. Needs the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar): put this folder in films/ inside it, copy gl.js, crayon.js, rig.js from styles/crayon-book/demo, add fonts/ (Baloo Bhaijaan 2, Amiri Bold), then run build.sh.

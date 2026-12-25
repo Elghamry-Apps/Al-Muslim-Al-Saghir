@@ -125,6 +125,9 @@ body.lesson-paused #stage *{animation-play-state:paused!important}
 /* ===== Reward ===== */
 .reward{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(circle,#fff8d9 0,#ffd977 70%,#f5b62e 100%);gap:2%}
+.story-vid{position:absolute;inset:0;width:100%;height:100%;background:#f4efe3;object-fit:contain}
+.vid-off[hidden],.story-vid[hidden]{display:none!important}
+.vid-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:clamp(20px,3.4vw,36px);font-weight:800;color:#5a3a00;background:#fff4d6}
 .badge{width:30%;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
 .badge.b3d{width:auto;height:52%;max-width:60%;object-fit:contain;margin:-2% 0 -3%;animation:fadeIn .6s ease both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -360,7 +363,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.18.3';
+const VERSION='0.18.4';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -1017,6 +1020,7 @@ ADAB.push({id:'animals',title:'الرحمة بالحيوان',em:'🐾',open:tru
  {t:'scene',text:'فربنا <b class="hl">شكر له وغفر له</b> 💚 يعني الرحمة بالحيوان ليها ثواب كبير.<span class="hadith">«فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
   say:'فربنا شكر له وغفر له. يعني الرحمة بالحيوان ليها ثواب كبير. والنبي صلى الله عليه وسلم قال: في كل كبد رطبة أجر.',
   art:()=>A.sky('#fff4d6','#fffdf4')+A.sparkles()+A.heart(400,150,1.8)+A.ground('#e9d8b0','#dcc596')+A.dog(400,410,1.2)},
+ {t:'video',text:'يلا نتفرج على الحكاية بالرسم 📺',src:'films/dog-well.mp4',poster:'films/dog-well.jpg'},
  {t:'tap',text:'يلا نلمس كل حيوان… وندّيه <b class="hl">مية</b> 💧',itemCls:'pillar wstep',
   items:[{n:'القطة',s:`<svg viewBox="-60 -90 130 100">${A.cat(0,0,1)}</svg>`},{n:'الكلب',s:`<svg viewBox="-80 -80 140 90">${A.dog(0,0,1)}</svg>`},{n:'العصفورة',s:'<svg viewBox="-40 -40 76 64"><path d="M12 2 L30-6 L28 10Z" fill="#1f5fa8"/><ellipse cx="0" cy="4" rx="17" ry="10" fill="#2f7fd0"/><circle cx="-16" cy="-2" r="9" fill="#2f7fd0"/><path d="M-24-3 L-34 1 L-24 4Z" fill="#f5b62e"/><path d="M-6 0 Q4-36 18-6Z" fill="#6fb4f2"/></svg>'},{n:'القطة الصغيرة',s:`<svg viewBox="-60 -90 130 100">${A.cat(0,0,1,'#9e9e9e')}</svg>`}].map((b,i)=>({n:b.n,say:'اشرب يا '+b.n.replace('ال',''),cap:`سقينا <b class="hl">${b.n}</b> 💧`,x:[10,56,10,56][i],y:i<2?6:52,svg:b.s+`<span>${b.n}</span>`})),
   done:'صح! ربنا بيحب الرحمة 🎉',bg:()=>outBg()},
@@ -1778,7 +1782,7 @@ function stripTags(h){const d=document.createElement('div');d.innerHTML=h;return
 async function renderStep(){
   stopAll();
   if(paused)setPaused(false,false);
-  const s=L.steps[idx];stepDone=(s.t==='scene');
+  const s=L.steps[idx];stepDone=(s.t==='scene'||s.t==='video');
   renderDots();
   $('#prevBtn').disabled=idx===0;
   $('#nextBtn').disabled=!stepDone;
@@ -1789,7 +1793,14 @@ async function renderStep(){
   cap.innerHTML=spkHtml(s.sp)+s.text+(s.verse?verseHtml(s.verse):'');
   curSp=s.sp;
   const key=L.id+'-'+idx;
-  if(s.t==='scene'){
+  if(s.t==='video'){
+    stage.innerHTML=`<video class="story-vid" src="${s.src}" poster="${s.poster}" controls playsinline preload="none"></video><div class="vid-off" hidden>📶 الحكاية دي محتاجة نت… المس «التالي» ونكمّل</div>`;
+    const v=stage.querySelector('video');v.onerror=()=>{v.hidden=true;stage.querySelector('.vid-off').hidden=false};
+    if(!navigator.onLine){v.onerror()}
+    say(key,stripTags(s.text));
+    if(settings.tv)setTimeout(()=>v.focus(),80);
+  }
+  else if(s.t==='scene'){
     stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.art()}</svg>`;
     requestAnimationFrame(startSceneFx);
     const ok=await say(key,s.say||stripTags(s.text));
@@ -1893,7 +1904,7 @@ $('#prevBtn').onclick=()=>{if(idx>0){idx--;sfx.pop();renderStep()}};
 $('#homeBtn').onclick=()=>{show('home');renderHome()};
 /* إيقاف مؤقت: يوقف الصوت والحركة، ويتعمل لوحده لو خرجنا من التطبيق */
 function setPaused(p,apply=true){
-  paused=p;window.__pfxPaused=p;document.body.classList.toggle('lesson-paused',p);
+  paused=p;window.__pfxPaused=p;if(p)document.querySelectorAll('#stage video').forEach(v=>v.pause());document.body.classList.toggle('lesson-paused',p);
   const ov=$('#stage .pause-ov');if(p&&!ov){const b=document.createElement('button');b.className='pause-ov';b.setAttribute('data-f','');b.innerHTML='⏸️ متوقف<small>المس هنا عشان نكمّل</small>';b.onclick=()=>setPaused(false);$('#stage').appendChild(b)}else if(!p&&ov)ov.remove();
   $('#pauseBtn').textContent=p?'▶️':'⏸️';$('#pauseBtn').setAttribute('aria-label',p?'كمّل':'إيقاف مؤقت');
   if(!apply){resumeQ.length=0;return}

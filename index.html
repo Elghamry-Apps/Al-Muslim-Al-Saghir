@@ -358,7 +358,11 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.18.0';
+const VERSION='0.18.1';
+var SCENE_FX=[],sceneFxTimers=[];
+const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
+const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
+
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s);
 
@@ -752,8 +756,8 @@ const WP={
 };
 A.wScene=function(pose,{tap='sink',flow=true}={}){
   const p=WP[pose];let water='';
-  if(tap==='sink'&&flow){const hit=(pose==='hands'||pose==='arms')?-70:-54;water=W2.stream(51,-87,hit)+(hit<-60?W2.drops([[46,-60],[56,-58]]):'');}
-  if(tap==='foot'&&flow)water=W2.stream(63,-39,-20)+W2.drops([[56,-12],[70,-10]]);
+  if(tap==='sink'&&flow){const hit=(pose==='hands'||pose==='arms')?-70:-54;water=W2.stream(51,-87,hit)+(hit<-60?W2.drops([[46,-60],[56,-58]]):'');SCENE_FX.push({n:'splash',x:290+51*2.15,y:438+hit*2.15,every:1.3,o:{stone:false,palette:PFX_WATER}})}
+  if(tap==='foot'&&flow){water=W2.stream(63,-39,-20)+W2.drops([[56,-12],[70,-10]]);SCENE_FX.push({n:'splash',x:290+63*2.15,y:438-20*2.15,every:1.3,o:{stone:false,palette:PFX_WATER}})}
   let extra='';
   if(pose==='mouth')extra=W2.drops([[34,-98],[28,-94]]);
   if(pose==='face')extra=W2.drops([[30,-108],[20,-104],[36,-112]]);
@@ -999,11 +1003,11 @@ ADAB.push({id:'salam',title:'إفشاء السلام',em:'👋',open:true,badge:
 /* ---- الرحمة بالحيوان ---- */
 ADAB.push({id:'animals',title:'الرحمة بالحيوان',em:'🐾',open:true,badge:'نجمة الرحمة',steps:[
  {t:'scene',text:'السلام عليكم 👋 ربنا خلق <b class="hl">الحيوانات</b>، وبيحب اللي يرحمها 💚',
-  art:()=>outBg()+A.cat(220,400,1.2)+A.dog(560,400,1.2)+A.bird(0,120,1.2)+A.bird(80,160,.9,-3)},
+  art:()=>(SCENE_FX.push(...BFLY),outBg())+A.cat(220,400,1.2)+A.dog(560,400,1.2)+A.bird(0,120,1.2)+A.bird(80,160,.9,-3)},
  {t:'scene',text:'لما القطة تكون <b class="hl">عطشانة</b> أو <b class="hl">جعانة</b>… نحط لها مية وأكل 🥣',
   art:()=>A.sky('#fff4e0','#fffaf2')+`<rect y="380" width="800" height="70" fill="#e8d3b0"/>`+A.side(W2.girl2({n:[44,-40],f:[36,-44]}),300,400,1.8)+A.bowl(400,400)+A.cat(560,400,1.2,'#9e9e9e')},
  {t:'scene',text:'وما <b class="hl">نضربهاش</b>، وما نشدّش ديلها، وما نخوّفهاش ✋',
-  art:()=>outBg()+A.cat(400,400,1.6)+A.heart(400,170,1.2)+A.kid(170,420,'boy',1)+A.kid(640,420,'girl',1,false,.3)},
+  art:()=>(SCENE_FX.push(...BFLY),outBg())+A.cat(400,400,1.6)+A.heart(400,170,1.2)+A.kid(170,420,'boy',1)+A.kid(640,420,'girl',1,false,.3)},
  {t:'scene',text:'زمان، راجل كان ماشي في الحر وكان <b class="hl">عطشان</b> قوي، لقى بير فنزل شرب 💧',
   art:()=>A.sky('#ffd9a0','#fff1d6')+A.sun(680,90,45,'')+A.ground('#f2d49b','#e8c27f')+A.well(420,390)},
  {t:'scene',text:'ولما طلع لقى <b class="hl">كلب عطشان</b> قوي… فنزل البير تاني، وملا جزمته مية، وسقى الكلب 🐕',
@@ -1589,7 +1593,7 @@ Object.assign(A,{
  rusul(){const N=['سيدنا نوح','سيدنا إبراهيم','سيدنا موسى','سيدنا عيسى'];
    return N.map((n,i)=>{const x=i%2?290:510,y=i<2?30:105;return `<g class="appear" style="animation-delay:${.4+i*.5}s"><rect x="${x-95}" y="${y}" width="190" height="62" rx="20" fill="#fff" stroke="#7e57c2" stroke-width="5"/><text x="${x}" y="${y+41}" text-anchor="middle" font-size="25" font-weight="800" fill="#4a3a7a" font-family="Baloo Bhaijaan 2,sans-serif">${n}</text></g>`}).join('')
    +`<g class="popin" style="animation-delay:2.6s"><rect x="230" y="196" width="340" height="104" rx="28" fill="#fff8e6" stroke="#d4a63a" stroke-width="7"/><text x="400" y="264" text-anchor="middle" font-size="46" font-weight="800" fill="#1b6f6a" font-family="Baloo Bhaijaan 2,sans-serif">نبينا محمد ﷺ</text></g><text x="400" y="340" text-anchor="middle" font-size="26" font-weight="800" fill="#f08c00" font-family="Baloo Bhaijaan 2,sans-serif" class="appear" style="animation-delay:3s">آخر الرسل 💚</text>`},
- garden(){return A.sky('#bfe8ff','#f0fbff')+A.sparkles()+A.cloud(80,60,.8)+A.cloud(560,40,.7,-6)+`<path d="M0 330 Q200 300 400 325 T800 315 V450 H0Z" fill="#7ccf6b"/><path d="M0 380 Q150 350 320 372 Q500 396 640 366 Q720 352 800 360 V400 Q700 392 620 404 Q480 428 320 404 Q160 384 0 412Z" fill="#6cc4ff"/><path d="M60 388 q20 -6 40 0 M380 400 q22 -6 44 0 M640 378 q20 -6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><path d="M0 412 Q160 384 320 404 Q480 428 620 404 Q700 392 800 400 V450 H0Z" fill="#5cb85c"/>`
+garden(){SCENE_FX.push(...BFLY);return A.sky('#bfe8ff','#f0fbff')+A.sparkles()+A.cloud(80,60,.8)+A.cloud(560,40,.7,-6)+`<path d="M0 330 Q200 300 400 325 T800 315 V450 H0Z" fill="#7ccf6b"/><path d="M0 380 Q150 350 320 372 Q500 396 640 366 Q720 352 800 360 V400 Q700 392 620 404 Q480 428 320 404 Q160 384 0 412Z" fill="#6cc4ff"/><path d="M60 388 q20 -6 40 0 M380 400 q22 -6 44 0 M640 378 q20 -6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><path d="M0 412 Q160 384 320 404 Q480 428 620 404 Q700 392 800 400 V450 H0Z" fill="#5cb85c"/>`
    +A.tree(110,280,1.1)+A.tree(300,270,1.25)+A.tree(520,275,1.15)+A.tree(700,282,1.05)+A.flower(200,350,'#f27aa5',.8)+A.flower(420,345,'#ffc62e',.8)+A.flower(620,350,'#ef476f',.8)},
  qadar(){return `<rect width="400" height="450" fill="#cfefff"/><rect x="400" width="400" height="450" fill="#b9c6d6"/>${A.sun(170,110,50,'')}${A.flower(110,360,'#f27aa5',1)}${A.flower(250,365,'#ffc62e',1)}<g fill="#fff" stroke="#9aa5b1" stroke-width="3"><ellipse cx="610" cy="100" rx="110" ry="42"/><ellipse cx="570" cy="72" rx="56" ry="38"/><ellipse cx="660" cy="80" rx="48" ry="32"/></g>${[520,560,600,640,680,540,620,700].map((x,i)=>`<path class="drip" style="animation-delay:${i*.18}s" d="M${x} ${150+(i%3)*30} l-6 16" stroke="#4fb3f0" stroke-width="5" stroke-linecap="round"/>`).join('')}<rect y="390" width="800" height="60" fill="#8fd17f"/>`
    +A.kid(400,435,'boy',1,true)+A.bubble(400,90,'الحمد لله',230,.6,40)},
@@ -1669,7 +1673,7 @@ const SUWAR={id:'l6',title:'قصار السور',em:'🌙',open:true,badge:'نج
 /* ================= Navigation ================= */
 const history_=[];
 function show(id,push=true){
-  if(id!=='lesson'&&window.PFX)PFX.clear();
+  if(id!=='lesson'&&window.PFX){PFX.clear();sceneFxTimers.forEach(clearInterval);sceneFxTimers=[]}
   if(id!=='lesson'&&typeof paused!=='undefined'&&paused)setPaused(false,false);
   const cur=document.querySelector('.screen.active');
   if(cur&&cur.id===id)return;
@@ -1779,11 +1783,13 @@ async function renderStep(){
   $('#nextBtn').textContent=idx===L.steps.length-1?'الرئيسية 🏠':'التالي ←';
   const stage=$('#stage'),cap=$('#caption');
   if(window.PFX)PFX.clear();
+  SCENE_FX=[];sceneFxTimers.forEach(clearInterval);sceneFxTimers=[];
   cap.innerHTML=spkHtml(s.sp)+s.text+(s.verse?verseHtml(s.verse):'');
   curSp=s.sp;
   const key=L.id+'-'+idx;
   if(s.t==='scene'){
     stage.innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${s.art()}</svg>`;
+    requestAnimationFrame(startSceneFx);
     const ok=await say(key,s.say||stripTags(s.text));
     if(ok&&s.verse)await recite(s.verse.ayat);
     if(settings.tv&&document.activeElement!==$('#prevBtn'))$('#nextBtn').focus();
@@ -1858,6 +1864,14 @@ function confetti(n=70){
     document.body.appendChild(d);setTimeout(()=>d.remove(),5200)}
 }
 function miniConfetti(){if(window.PFX&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=$('#stage').getBoundingClientRect();PFX.play('confetti',r.left+r.width/2,r.bottom-6)}else confetti(24)}
+function startSceneFx(){
+  sceneFxTimers.forEach(clearInterval);sceneFxTimers=[];
+  if(!window.PFX||!SCENE_FX.length)return;
+  const svg=$('#stage svg');if(!svg||!svg.getScreenCTM)return;
+  const at=(x,y)=>{const m=svg.getScreenCTM();return{x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f}};
+  const list=SCENE_FX.slice(0,4);SCENE_FX=[];
+  list.forEach(f=>{const go=()=>{if(window.__pfxPaused)return;const p=at(f.x,f.y);PFX.play(f.n,p.x,p.y,f.o)};go();if(f.every)sceneFxTimers.push(setInterval(go,f.every*1000))});
+}
 const PFX_GOLD=['#2a1200','#5a2600','#8f3c00','#c85a00','#f07800','#ff9e1a','#ffc84a','#fff0b0'];
 function pfxAt(el,name,o){if(!window.PFX)return;const r=el.getBoundingClientRect();PFX.play(name,r.left+r.width/2,r.top+r.height/2,o)}
 function bigCelebrate(){

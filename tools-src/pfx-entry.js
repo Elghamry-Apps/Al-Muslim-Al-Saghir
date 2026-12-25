@@ -3,7 +3,9 @@ import * as confetti from "/home/claude/ext/pixelfx/src/fx/ui/confetti.js";
 import * as firework from "/home/claude/ext/pixelfx/src/fx/explosions/firework-burst.js";
 import * as burst from "/home/claude/ext/pixelfx/src/fx/pickups/collect-burst.js";
 import * as star from "/home/claude/ext/pixelfx/src/fx/pickups/power-star.js";
-const MODS = { confetti, firework, burst, star };
+import * as splash from "/home/claude/ext/pixelfx/src/fx/water/splash.js";
+import * as butterfly from "/home/claude/ext/pixelfx/src/fx/critters/butterfly.js";
+const MODS = { confetti, firework, burst, star, splash, butterfly };
 let K = 3; // screen px per effect pixel (set from screen width)
 let cv, ctx, frame, img, live = [], last = 0, raf = 0, W = 0, H = 0;
 function size() {

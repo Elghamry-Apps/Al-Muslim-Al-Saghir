@@ -98,7 +98,7 @@ const put=(k,v)=>tx('readwrite',s=>s.put(v,k)), get=k=>tx('readonly',s=>s.get(k)
 const keys=()=>tx('readonly',s=>s.getAllKeys());
 let have=new Set();
 // ——— state ———
-let L=null,i=0,stream=null,mr=null,chunks=[],actx,an,raf,audio=new Audio(),wake=null;
+let peak=0,L=null,i=0,stream=null,mr=null,chunks=[],actx,an,raf,audio=new Audio(),wake=null;
 const pos=()=>{try{return JSON.parse(localStorage.getItem('wa3y-rec-pos')||'{}')}catch(e){return{}}};
 const savePos=()=>{try{const p=pos();p[L.id]=i;p.last=L.id;localStorage.setItem('wa3y-rec-pos',JSON.stringify(p))}catch(e){}};
 function renderHome(){
@@ -134,7 +134,7 @@ async function ensureMic(){
  catch(e){$('#st').innerHTML='<span class="warn">لازم تسمح للصفحة تستخدم المايك (من علامة القفل جنب العنوان)</span>';return false}
  actx=new (window.AudioContext||window.webkitAudioContext)();an=actx.createAnalyser();an.fftSize=1024;actx.createMediaStreamSource(stream).connect(an);return true;
 }
-function meter(){const a=new Uint8Array(an.fftSize);const f=()=>{an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));$('#lvl').style.width=Math.min(100,m/90*100)+'%';raf=requestAnimationFrame(f)};f()}
+function meter(){const a=new Uint8Array(an.fftSize);const f=()=>{an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));peak=Math.max(peak,m);$('#lvl').style.width=Math.min(100,m/90*100)+'%';raf=requestAnimationFrame(f)};f()}
 const mime=()=>['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
 async function toggleRec(){
  if(mr){mr.stop();return}
@@ -143,11 +143,12 @@ async function toggleRec(){
  mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
  mr.onstop=async()=>{cancelAnimationFrame(raf);$('#lvl').style.width='0';$('#recB').classList.remove('on');$('#recB').textContent='🎙️';
   const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});mr=null;
+  if(peak<6){$('#st').innerHTML='<span class="warn">⚠️ مفيش صوت اتسجّل! اتأكد إن المايك مش مقفول وجرّب تاني</span>';return}
   if(blob.size<2000){$('#st').innerHTML='<span class="warn">التسجيل قصير قوي، جرّب تاني</span>';return}
   await put(k,{blob,type:blob.type,t:L.lines[i].t,at:Date.now()});have.add(k);renderLine();
   $('#st').innerHTML='<span class="ok">✔ اتسجّلت — بتسمعها دلوقتي…</span>';play();
  };
- mr.start();$('#recB').classList.add('on');$('#recB').textContent='⏹️';$('#st').innerHTML='<span class="warn">● بيسجّل… المس ⏹️ لما تخلّص</span>';meter();
+ peak=0;mr.start();$('#recB').classList.add('on');$('#recB').textContent='⏹️';$('#st').innerHTML='<span class="warn">● بيسجّل… المس ⏹️ لما تخلّص</span>';meter();
  $('#playB').disabled=$('#delB').disabled=true;
 }
 async function play(){const r=await get(L.lines[i].k);if(!r)return;audio.src=URL.createObjectURL(r.blob);audio.play().catch(()=>{})}

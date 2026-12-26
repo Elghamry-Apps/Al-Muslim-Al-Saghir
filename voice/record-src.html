@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>تسجيل صوت الدروس — وعي المسلم الصغير</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff6e4;--bg2:#ffe6c2;--teal:#1b6f6a;--teal2:#25a59c;--gold:#f5b62e;--red:#d9483b;--ink:#3b2a14}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Baloo Bhaijaan 2",system-ui,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 0%,#fffaf0 0,var(--bg1) 40%,var(--bg2) 100%);min-height:100vh}
+header{background:var(--teal);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0;flex:1}
+header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:12px;padding:6px 12px;font:inherit;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 0 rgba(0,0,0,.08);margin-bottom:14px}
+.tips{font-size:16px;line-height:1.7}.tips li{margin-bottom:2px}
+.total{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.bar{flex:1;height:12px;border-radius:8px;background:#eee;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal2)}
+.lessons{display:grid;gap:10px}
+.les{display:flex;align-items:center;gap:10px;background:#fff;border:0;border-radius:16px;padding:12px 14px;font:inherit;font-size:18px;font-weight:700;color:var(--ink);text-align:right;box-shadow:0 3px 0 rgba(0,0,0,.07)}
+.les .n{background:var(--teal);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;flex:none}
+.les .t{flex:1}.les .c{font-size:15px;color:#7a6a55;white-space:nowrap}.les.done .c{color:var(--teal);font-weight:800}
+.big{font-size:clamp(24px,6.5vw,38px);font-weight:800;line-height:1.6;text-align:center;min-height:6em;display:flex;align-items:center;justify-content:center;padding:10px 4px}
+.meta{display:flex;justify-content:space-between;color:#7a6a55;font-size:16px;font-weight:700}
+.hint{background:#fff4d6;border-radius:12px;padding:6px 12px;font-size:16px;margin-top:6px;text-align:center}
+.ctl{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:10px}
+.rec{width:96px;height:96px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:40px;box-shadow:0 5px 0 #a8322a}
+.rec.on{animation:pulse 1s infinite;background:#b52b20}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.sm{border:0;border-radius:16px;background:#fff;font:inherit;font-size:18px;font-weight:800;padding:12px 16px;box-shadow:0 4px 0 rgba(0,0,0,.1);color:var(--ink)}
+.sm:disabled{opacity:.4}
+.nav{display:flex;gap:10px;margin-top:14px}.nav .sm{flex:1}
+.go{background:#5cc06a;color:#fff;box-shadow:0 4px 0 #3c9a4a}
+.lvl{height:10px;border-radius:6px;background:#eee;overflow:hidden;margin-top:10px}.lvl i{display:block;height:100%;width:0;background:var(--gold);transition:width .05s}
+.state{text-align:center;font-weight:800;font-size:17px;margin-top:6px;min-height:1.6em}
+.ok{color:var(--teal)}.warn{color:var(--red)}
+.exp{display:flex;gap:10px;flex-wrap:wrap}.exp .sm{flex:1}
+.dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
+.dots b{width:12px;height:12px;border-radius:50%;background:#ddd;cursor:pointer}.dots b.y{background:var(--teal2)}.dots b.cur{outline:3px solid var(--gold)}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<header><h1>🎙️ تسجيل صوت الدروس</h1><button id="homeBtn" hidden>الدروس</button></header>
+<main>
+ <section id="home">
+  <div class="card tips">
+   <b>قبل ما تبدأ:</b>
+   <ul>
+    <li>أوضة هادية: من غير مروحة ولا تكييف ولا تلفزيون.</li>
+    <li>الموبايل على بعد شبر من بُقك، وثابت.</li>
+    <li>اتكلم بهدوء ودفا كأنك بتحكي لعيالك، ومش بسرعة.</li>
+    <li>الجمل اللي أولها «صح!» قولها بحماس وفرحة.</li>
+    <li>استنى نص ثانية بعد ما تلمس 🎙️ وبعدين ابدأ الكلام، ووقّف بعد ما تخلّص بنص ثانية.</li>
+    <li>التسجيلات بتتحفظ على الموبايل ده أول بأول، فتقدر تقفل وتكمّل بعدين من نفس المكان.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <div class="total"><span id="totTxt"></span><div class="bar"><i id="totBar"></i></div></div>
+   <div class="exp" style="margin-top:12px">
+    <button class="sm go" id="sendAll">📦 ابعت كل التسجيلات</button>
+   </div>
+   <div class="state" id="expState"></div>
+  </div>
+  <div class="lessons" id="lessons"></div>
+ </section>
+
+ <section id="recv" hidden>
+  <div class="card">
+   <div class="meta"><span id="lesT"></span><span id="pos"></span></div>
+   <div class="big" id="line"></div>
+   <div class="hint" id="hint" hidden></div>
+   <div class="lvl"><i id="lvl"></i></div>
+   <div class="state" id="st"></div>
+   <div class="ctl">
+    <button class="sm" id="playB" disabled>▶️ اسمع</button>
+    <button class="rec" id="recB" aria-label="سجّل">🎙️</button>
+    <button class="sm" id="delB" disabled>🗑️ امسح</button>
+   </div>
+   <div class="nav">
+    <button class="sm" id="prevB">→ اللي قبلها</button>
+    <button class="sm go" id="nextB">اللي بعدها ←</button>
+   </div>
+   <div class="dots" id="dots"></div>
+  </div>
+  <div class="card exp">
+   <button class="sm" id="sendLes">📦 ابعت تسجيلات الدرس ده</button>
+  </div>
+ </section>
+</main>
+<script>
+const DATA=/*DATA*/[];
+const $=s=>document.querySelector(s);
+// ——— storage (IndexedDB) ———
+let db;
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('wa3y-rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('rec');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(m,f)=>new Promise((res,rej)=>{const t=db.transaction('rec',m);const st=t.objectStore('rec');const r=f(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)});
+const put=(k,v)=>tx('readwrite',s=>s.put(v,k)), get=k=>tx('readonly',s=>s.get(k)), del=k=>tx('readwrite',s=>s.delete(k));
+const keys=()=>tx('readonly',s=>s.getAllKeys());
+let have=new Set();
+// ——— state ———
+let L=null,i=0,stream=null,mr=null,chunks=[],actx,an,raf,audio=new Audio(),wake=null;
+const pos=()=>{try{return JSON.parse(localStorage.getItem('wa3y-rec-pos')||'{}')}catch(e){return{}}};
+const savePos=()=>{try{const p=pos();p[L.id]=i;p.last=L.id;localStorage.setItem('wa3y-rec-pos',JSON.stringify(p))}catch(e){}};
+function renderHome(){
+ const all=DATA.reduce((a,l)=>a+l.lines.length,0), done=DATA.reduce((a,l)=>a+l.lines.filter(x=>have.has(x.k)).length,0);
+ $('#totTxt').textContent=`سجّلت ${done} من ${all}`;$('#totBar').style.width=(done/all*100)+'%';
+ const last=pos().last;
+ $('#lessons').innerHTML=DATA.map((l,n)=>{const d=l.lines.filter(x=>have.has(x.k)).length,full=d===l.lines.length;
+  return `<button class="les${full?' done':''}" data-id="${l.id}"><span class="n">${n+1}</span><span class="t">${l.title}${l.id===last&&!full?' ⬅️':''}</span><span class="c">${full?'✔ ':''}${d}/${l.lines.length}</span></button>`}).join('');
+ document.querySelectorAll('.les').forEach(b=>b.onclick=()=>openLesson(b.dataset.id));
+}
+function show(v){$('#home').hidden=v!=='home';$('#recv').hidden=v!=='rec';$('#homeBtn').hidden=v==='home';scrollTo(0,0)}
+function openLesson(id){
+ L=DATA.find(l=>l.id===id);const p=pos()[id];
+ i=Number.isInteger(p)?Math.min(p,L.lines.length-1):Math.max(0,L.lines.findIndex(x=>!have.has(x.k)));
+ if(i<0)i=0;show('rec');renderLine();askWake();
+}
+function renderLine(){
+ const x=L.lines[i];$('#lesT').textContent=L.title;$('#pos').textContent=`جملة ${i+1} من ${L.lines.length}`;
+ $('#line').textContent=x.t.replace(/ﷺ/g,'ﷺ');
+ const tips=[];if(/^صح/.test(x.t))tips.push('قولها بحماس وفرحة 🎉');if(/ﷺ/.test(x.t))tips.push('«ﷺ» تتقري: صلى الله عليه وسلم');if(/رواه|قال رسول|قال النبي/.test(x.t)||/[ًٌٍَُِّْ]/.test(x.t))tips.push('ده نص حديث أو آية: اقراه بالفصحى وبهدوء');
+ $('#hint').hidden=!tips.length;$('#hint').textContent=tips.join(' · ');
+ const h=have.has(x.k);$('#playB').disabled=!h;$('#delB').disabled=!h;
+ $('#st').innerHTML=h?'<span class="ok">✔ متسجّلة — تقدر تسمعها أو تسجّلها تاني</span>':'';
+ $('#prevB').disabled=i===0;$('#nextB').textContent=i===L.lines.length-1?'خلّصت الدرس ✔':'اللي بعدها ←';
+ $('#dots').innerHTML=L.lines.map((y,n)=>`<b class="${have.has(y.k)?'y':''}${n===i?' cur':''}" data-n="${n}"></b>`).join('');
+ document.querySelectorAll('#dots b').forEach(b=>b.onclick=()=>{if(mr)return;i=+b.dataset.n;savePos();renderLine()});
+ savePos();
+}
+// ——— recording ———
+async function ensureMic(){
+ if(stream)return true;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+ catch(e){$('#st').innerHTML='<span class="warn">لازم تسمح للصفحة تستخدم المايك (من علامة القفل جنب العنوان)</span>';return false}
+ actx=new (window.AudioContext||window.webkitAudioContext)();an=actx.createAnalyser();an.fftSize=1024;actx.createMediaStreamSource(stream).connect(an);return true;
+}
+function meter(){const a=new Uint8Array(an.fftSize);const f=()=>{an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));$('#lvl').style.width=Math.min(100,m/90*100)+'%';raf=requestAnimationFrame(f)};f()}
+const mime=()=>['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+async function toggleRec(){
+ if(mr){mr.stop();return}
+ audio.pause();if(!await ensureMic())return;if(actx.state==='suspended')await actx.resume();
+ chunks=[];const k=L.lines[i].k;mr=new MediaRecorder(stream,mime()?{mimeType:mime(),audioBitsPerSecond:96000}:{});
+ mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ mr.onstop=async()=>{cancelAnimationFrame(raf);$('#lvl').style.width='0';$('#recB').classList.remove('on');$('#recB').textContent='🎙️';
+  const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});mr=null;
+  if(blob.size<2000){$('#st').innerHTML='<span class="warn">التسجيل قصير قوي، جرّب تاني</span>';return}
+  await put(k,{blob,type:blob.type,t:L.lines[i].t,at:Date.now()});have.add(k);renderLine();
+  $('#st').innerHTML='<span class="ok">✔ اتسجّلت — بتسمعها دلوقتي…</span>';play();
+ };
+ mr.start();$('#recB').classList.add('on');$('#recB').textContent='⏹️';$('#st').innerHTML='<span class="warn">● بيسجّل… المس ⏹️ لما تخلّص</span>';meter();
+ $('#playB').disabled=$('#delB').disabled=true;
+}
+async function play(){const r=await get(L.lines[i].k);if(!r)return;audio.src=URL.createObjectURL(r.blob);audio.play().catch(()=>{})}
+async function askWake(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#recv').hidden)askWake();if(document.hidden&&mr)mr.stop()});
+$('#recB').onclick=toggleRec;$('#playB').onclick=play;
+$('#delB').onclick=async()=>{if(!confirm('تمسح تسجيل الجملة دي؟'))return;await del(L.lines[i].k);have.delete(L.lines[i].k);renderLine()};
+$('#prevB').onclick=()=>{if(mr)return;if(i>0){i--;renderLine()}};
+$('#nextB').onclick=()=>{if(mr)return;audio.pause();if(i<L.lines.length-1){i++;renderLine()}else{show('home');renderHome()}};
+$('#homeBtn').onclick=()=>{if(mr)mr.stop();audio.pause();show('home');renderHome()};
+// ——— export: zip (stored) ———
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let n=0;n<b.length;n++)c=CRC[(c^b[n])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder();const parts=[],cent=[];let off=0;
+ for(const f of files){const name=enc.encode(f.name),d=f.data,c=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(8,0,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,name.length,true);
+  parts.push(h,name,d);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,name.length,true);ch.setUint32(42,off,true);
+  cent.push(ch,name);off+=30+name.length+d.length}
+ const cs=cent.reduce((a,x)=>a+(x.byteLength??x.length),0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cent,e],{type:'application/zip'})}
+const ext=t=>/mp4|aac|m4a/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm';
+async function send(lessons,label){
+ const st=$('#expState').hidden===undefined?null:null;const files=[],man=[];
+ for(const l of lessons)for(const x of l.lines){if(!have.has(x.k))continue;const r=await get(x.k);if(!r)continue;const name=`${x.k}.${ext(r.type)}`;files.push({name,data:new Uint8Array(await r.blob.arrayBuffer())});man.push({k:x.k,lesson:l.id,t:x.t,file:name})}
+ if(!files.length){alert('لسه مفيش تسجيلات هنا');return}
+ files.push({name:'manifest.json',data:new TextEncoder().encode(JSON.stringify(man,null,1))});
+ const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;
+ const fname=`wa3y-voice-${label}-${stamp}.zip`;const blob=zip(files);const file=new File([blob],fname,{type:'application/zip'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:fname});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();
+ alert('اتنزل الملف «'+fname+'». ابعته في الشات من علامة + ← Files');
+}
+$('#sendAll').onclick=()=>send(DATA,'all');
+$('#sendLes').onclick=()=>{if(mr)return;send([L],L.id)};
+(async()=>{db=await idb();have=new Set(await keys());renderHome();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}})();
+</script>
+</body></html>

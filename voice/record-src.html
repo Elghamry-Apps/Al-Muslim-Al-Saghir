@@ -89,6 +89,7 @@ main{max-width:720px;margin:0 auto;padding:14px}
 </main>
 <script>
 const DATA=/*DATA*/[];
+const ALIAS=/*ALIAS*/{}; // old key → new key, after a text fix
 const $=s=>document.querySelector(s);
 // ——— storage (IndexedDB) ———
 let db;
@@ -184,6 +185,8 @@ async function send(lessons,label){
 }
 $('#sendAll').onclick=()=>send(DATA,'all');
 $('#sendLes').onclick=()=>{if(mr)return;send([L],L.id)};
-(async()=>{db=await idb();have=new Set(await keys());renderHome();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}})();
+(async()=>{db=await idb();have=new Set(await keys());
+ for(const [o,n] of Object.entries(ALIAS)){if(have.has(o)){if(!have.has(n)){const r=await get(o);if(r){await put(n,r);have.add(n)}}await del(o);have.delete(o)}}
+renderHome();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}})();
 </script>
 </body></html>

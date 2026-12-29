@@ -68,6 +68,23 @@ body.lesson-paused #stage *{animation-play-state:paused!important}
 .level .soon{font-size:14px;color:#8a7f6b}
 .level .stars{font-size:20px;letter-spacing:2px;min-height:24px}
 .level.open{background:linear-gradient(160deg,#fff 0%,#fff4d6 100%);outline:3px solid var(--gold)}
+.kid-chip{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 14px 4px 6px;box-shadow:0 4px 0 rgba(0,0,0,.1);font-weight:800;font-size:calc(20px*var(--fs));color:var(--teal);min-width:0;max-width:52vw}
+.kid-chip svg{width:44px;height:46px;flex:none}.kid-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:8px 16px 20px;max-width:900px;margin:0 auto;width:100%}
+.kid{position:relative;background:linear-gradient(160deg,#fff 0%,#fff4d6 100%);border-radius:var(--r);padding:12px 8px 14px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:calc(22px*var(--fs));color:var(--ink)}
+.kid svg{width:110px;height:115px}.kid small{font-size:17px;color:#8a6a10}
+.kid .ed{position:absolute;top:6px;left:6px;background:#fff;border-radius:50%;width:38px;height:38px;font-size:18px;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.kid.add{background:#fff;border:3px dashed #e3c98a;box-shadow:none;justify-content:center;color:var(--teal)}.kid.add b{font-size:54px;line-height:1}
+.kid-form{max-width:520px;margin:0 auto 30px;background:#fff;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:14px;align-items:center;width:calc(100% - 32px)}
+.kid-form h3{margin:0;color:var(--teal);font-size:24px}
+.kid-form input{font:inherit;font-size:24px;text-align:center;border:3px solid #eadcbc;border-radius:16px;padding:10px;width:100%}
+.kf-g{display:flex;gap:18px}.kf-av{background:#fff7e6;border-radius:20px;padding:6px;border:4px solid transparent}.kf-av.on{border-color:var(--gold);background:#fff1c8}.kf-av svg{width:100px;height:105px;display:block}
+.kf-btns{display:flex;gap:12px;align-items:center}.sbtn.ghost{background:#eee;color:#555}
+.kf-del{background:none;color:#b0402f;font-size:16px;text-decoration:underline}
+.kid-form[hidden],.kf-del[hidden],.sbtn[hidden],.kid-chip[hidden]{display:none!important}
+.feats{flex:none;display:flex;gap:12px;padding:0 16px 10px;overflow-x:auto}
+.feat{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:10px 16px;font-weight:800;font-size:calc(19px*var(--fs));color:var(--teal);box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.feat .e{font-size:28px}.feat small{display:block;font-size:13px;color:#8a7f6b;font-weight:600}
 .hello{padding:0 18px;font-size:calc(19px*var(--fs));color:#6b5d48}
 
 /* ===== Lesson ===== */
@@ -300,11 +317,25 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 <section id="home" class="screen">
   <div class="topbar">
     <button class="icon-btn" data-f id="setBtn" aria-label="الإعدادات">⚙️</button>
-    <h2>وعي المسلم الصغير</h2>
+    <button class="kid-chip" data-f id="kidBtn" aria-label="غيّر الطفل"></button>
     <span class="chip" id="starCount">⭐ ٠</span>
   </div>
+  <div class="feats" id="feats"></div>
   <p class="hello">يلا نختار الدرس 👇</p>
   <div class="levels" id="levels"></div>
+</section>
+
+<!-- Kids (profiles) -->
+<section id="kids" class="screen">
+  <div class="topbar"><span style="width:52px"></span><h2>مين هيتعلم دلوقتي؟</h2><span style="width:52px"></span></div>
+  <div class="kids" id="kidList"></div>
+  <div class="kid-form" id="kidForm" hidden>
+    <h3 id="kfTitle">طفل جديد</h3>
+    <input id="kfName" maxlength="16" placeholder="اسم الطفل" autocomplete="off">
+    <div class="kf-g"><button data-f class="kf-av" data-g="boy"></button><button data-f class="kf-av" data-g="girl"></button></div>
+    <div class="kf-btns"><button class="big-btn" data-f id="kfSave">حفظ ✔</button><button class="sbtn ghost" data-f id="kfCancel">إلغاء</button></div>
+    <button class="kf-del" data-f id="kfDel" hidden>🗑️ امسح الطفل ده ونجومه</button>
+  </div>
 </section>
 
 <!-- Lesson -->
@@ -338,7 +369,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
     <div class="row"><div>سجّل الدروس بصوتك<small>صوتك يحل محل الصوت الآلي</small></div><button class="sbtn" data-f id="openRec">افتح</button></div>
     <div class="row"><div>مشاهدة على التلفزيون 📺<small>طريقة عرض التطبيق على الشاشة الكبيرة</small></div><button class="sbtn" data-f id="openTv">الطريقة</button></div>
     <div class="row"><div>المصادر</div><button class="sbtn" data-f id="openSrc">عرض</button></div>
-    <div class="row"><div>مسح التقدم والنجوم<small>لإعادة استخدام التطبيق من الأول: لطفل تاني، أو عشان تعيدوا الدروس من جديد. تسجيلات صوتك مش بتتمسح.</small></div><button class="sbtn red" data-f id="resetBtn">مسح</button></div>
+    <div class="row"><div>مسح التقدم والنجوم<small>بيمسح نجوم الطفل اللي مختار دلوقتي بس، عشان يعيد الدروس من الأول. الأطفال التانيين وتسجيلات صوتك مش بتتمسح.</small></div><button class="sbtn red" data-f id="resetBtn">مسح</button></div>
     <p class="ver">وعي المسلم الصغير — الإصدار <span id="ver"></span></p>
   </div>
 </section>
@@ -363,7 +394,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.18.8';
+const VERSION='0.19.0';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -378,7 +409,13 @@ const store={
 };
 const isTVua=/SmartTV|SMART-TV|Tizen|Web0S|webOS|NetCast|BRAVIA|AFT[A-Z]|GoogleTV|Android TV|HbbTV|CrKey|Viera|Roku/i.test(navigator.userAgent);
 const settings=Object.assign({tts:true,sfx:true,tv:isTVua},store.get('settings',{}));
-const progress=store.get('progress',{});
+let kids=store.get('kids',[]),kidId=store.get('kid',null);
+let progress={},kstate={bonus:0,q:{}};
+function curKid(){return kids.find(k=>k.id===kidId)||null}
+function loadKid(){progress=kidId?store.get('progress_'+kidId,{}):{};kstate=Object.assign({bonus:0,q:{}},kidId?store.get('kst_'+kidId,{}):{})}
+function saveProgress(){if(kidId)store.set('progress_'+kidId,progress)}
+function saveK(){if(kidId)store.set('kst_'+kidId,kstate)}
+loadKid();
 function saveSettings(){store.set('settings',settings)}
 
 /* IndexedDB for parent voice recordings */
@@ -1744,8 +1781,11 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ================= Home ================= */
-function totalStars(){return Object.values(progress).reduce((a,b)=>a+(b||0),0)}
+function totalStars(){return Object.values(progress).reduce((a,b)=>a+(b||0),0)+(kstate.bonus||0)}
+function avatar(g){return `<svg viewBox="-46 -168 92 96">${A.kid(0,0,g==='girl'?'girl':'boy',1)}</svg>`}
 function renderHome(){
+  const k=curKid();$('#kidBtn').innerHTML=k?avatar(k.g)+`<span>${esc(k.name)}</span>`:'';$('#kidBtn').hidden=!k;
+  renderFeats();
   $('#starCount').textContent='⭐ '+AR(totalStars());
   $('#levels').innerHTML=LESSONS.map((l,i)=>{
     const st=progress[l.id]||0;
@@ -1758,6 +1798,66 @@ $('#levels').addEventListener('click',e=>{
   const l=LESSONS[+c.dataset.i];
   if(!l.open){sfx.wrong();c.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:300});return}
   sfx.pop();startLesson(l);
+});
+
+/* ================= Kids (profiles) ================= */
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let kfEdit=null,kfG='boy';
+function kidStars(k){const p=store.get('progress_'+k.id,{}),b=store.get('kst_'+k.id,{}).bonus||0;return Object.values(p).reduce((a,x)=>a+(x||0),0)+b}
+function renderKids(){
+  $('#kidList').innerHTML=kids.map(k=>`<div class="kid" tabindex="0" role="button" data-id="${k.id}">${avatar(k.g)}<span>${esc(k.name)}</span><small>⭐ ${AR(kidStars(k))}</small><button class="ed" data-f data-ed="${k.id}" aria-label="تعديل">✏️</button></div>`).join('')
+   +(kids.length?`<div class="kid add" tabindex="0" role="button" data-add="1"><b>＋</b><span>طفل جديد</span></div>`:'');
+  $('#kidForm').hidden=true;
+  if(!kids.length)openKidForm(null);
+}
+function openKidForm(id){
+  kfEdit=id;const k=kids.find(x=>x.id===id);kfG=k?k.g:'boy';
+  $('#kfTitle').textContent=k?'تعديل':'طفل جديد';$('#kfName').value=k?k.name:'';$('#kfDel').hidden=!k||kids.length<2;
+  document.querySelectorAll('.kf-av').forEach(b=>{b.innerHTML=avatar(b.dataset.g);b.classList.toggle('on',b.dataset.g===kfG)});
+  $('#kfCancel').hidden=!kids.length;$('#kidForm').hidden=false;setTimeout(()=>{$('#kfName').focus();$('#kidForm').scrollIntoView({behavior:'smooth',block:'center'})},60);
+}
+function pickKid(id){kidId=id;store.set('kid',id);loadKid();sfx.pop();show('home',false);renderHome()}
+$('#kidList').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-ed]');if(ed){e.stopPropagation();openKidForm(ed.dataset.ed);return}
+  if(e.target.closest('[data-add]')){openKidForm(null);return}
+  const c=e.target.closest('.kid[data-id]');if(c)pickKid(c.dataset.id);
+});
+document.querySelectorAll('.kf-av').forEach(b=>b.onclick=()=>{kfG=b.dataset.g;document.querySelectorAll('.kf-av').forEach(x=>x.classList.toggle('on',x===b))});
+$('#kfSave').onclick=()=>{
+  const name=$('#kfName').value.trim();if(!name){$('#kfName').focus();$('#kfName').animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:300});return}
+  if(kfEdit){const k=kids.find(x=>x.id===kfEdit);k.name=name;k.g=kfG;store.set('kids',kids);renderKids();return}
+  const id='k'+Date.now().toString(36);const first=!kids.length;kids.push({id,name,g:kfG});store.set('kids',kids);
+  if(first){const old=store.get('progress',null);if(old){store.set('progress_'+id,old);try{localStorage.removeItem('ms_progress')}catch(e){}}}
+  pickKid(id);
+};
+$('#kfCancel').onclick=()=>{$('#kidForm').hidden=true};
+$('#kfDel').onclick=()=>{
+  const k=kids.find(x=>x.id===kfEdit);if(!k||!confirm('تمسح «'+k.name+'» وكل نجومه؟'))return;
+  kids=kids.filter(x=>x.id!==k.id);store.set('kids',kids);try{localStorage.removeItem('ms_progress_'+k.id);localStorage.removeItem('ms_kst_'+k.id)}catch(e){}
+  if(kidId===k.id){kidId=kids[0]?kids[0].id:null;store.set('kid',kidId);loadKid()}renderKids();
+};
+$('#kidBtn').onclick=()=>{sfx.pop();renderKids();show('kids')};
+
+/* ================= Review game (يلا نراجع) ================= */
+function qId(s){return audioKey(stripTags(s.text))}
+function qStat(s,ok){const id=qId(s),q=kstate.q[id]||{r:0,w:0};ok?q.r++:q.w++;kstate.q[id]=q;saveK()}
+function reviewPool(){const out=[];LESSONS.forEach(l=>{if(!l.open||!(progress[l.id]>0))return;l.steps.forEach(s=>{if(s.t==='choose')out.push(s)})});return out}
+function startReview(){
+  const pool=reviewPool();if(!pool.length)return;
+  const w=s=>{const q=kstate.q[qId(s)]||{r:0,w:0};return Math.max(.4,1+3*q.w-.5*q.r)};
+  const pick=[],cand=pool.slice();
+  while(pick.length<5&&cand.length){let t=cand.reduce((a,s)=>a+w(s),0)*Math.random(),i=0;for(;i<cand.length;i++){t-=w(cand[i]);if(t<=0)break}pick.push(cand.splice(Math.min(i,cand.length-1),1)[0])}
+  const steps=[{t:'scene',text:'يلا نراجع اللي اتعلمناه 🔁 نجاوب على '+AR(pick.length)+' أسئلة',art:()=>A.sky('#d9f2ff','#f6fcff')+A.sun(650,110,45,'')+A.ground()},
+    ...pick.map(s=>Object.assign({},s,{onQ:1})),
+    {t:'reward',text:'صح! 🌟 راجعنا وفاكرين كويس'}];
+  L={id:'review',review:true,title:'يلا نراجع',badge:'نجمة المراجعة',steps};idx=0;mistakes=0;show('lesson');renderStep();
+}
+function renderFeats(){
+  const n=reviewPool().length;
+  $('#feats').innerHTML=(n?`<button class="feat" data-f data-feat="review"><span class="e">🔁</span><span>يلا نراجع<small>${AR(Math.min(5,n))} أسئلة من دروسك</small></span></button>`:'');
+}
+$('#feats').addEventListener('click',e=>{const b=e.target.closest('[data-feat]');if(!b)return;sfx.pop();
+  if(b.dataset.feat==='review')startReview();
 });
 
 /* ================= Lesson player ================= */
@@ -1836,7 +1936,7 @@ async function renderStep(){
     stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
       if(stepDone)return;
       const o=s.opts[+b.dataset.i];
-      if(o.ok){b.classList.add('right');sfx.right();pfxAt(b,'star',{life:1.3});finishStep(s.good,key+'-good')}
+      if(o.ok){b.classList.add('right');sfx.right();pfxAt(b,'star',{life:1.3});qStat(s,tries===0);finishStep(s.good,key+'-good')}
       else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');sfx.wrong();tries++;if(tries===1)mistakes++;
         cap.innerHTML=spkHtml(s.sp)+s.bad+' 💪';say(key+'-bad',s.bad)}
     }));
@@ -1845,7 +1945,7 @@ async function renderStep(){
   }
   else if(s.t==='reward'){
     const stars=mistakes===0?3:mistakes<=2?2:1;
-    if((progress[L.id]||0)<stars){progress[L.id]=stars;store.set('progress',progress)}
+    if(L.review){kstate.bonus+=stars;saveK()}else if((progress[L.id]||0)<stars){progress[L.id]=stars;saveProgress()}
     stage.innerHTML=`<div class="reward"><img class="badge b3d" src="badge3d.webp" alt="" onerror="this.outerHTML=badgeSvg('')">
       <div class="st">${[1,2,3].map(i=>`<span style="animation-delay:${.3+i*.35}s">${i<=stars?'⭐':'☆'}</span>`).join('')}</div>
       <h3>${L.badge}</h3></div>`;
@@ -1890,8 +1990,8 @@ function pfxAt(el,name,o){if(!window.PFX)return;const r=el.getBoundingClientRect
 function bigCelebrate(){
   if(!window.PFX||matchMedia('(prefers-reduced-motion: reduce)').matches){confetti();return}
   const w=innerWidth,h=innerHeight;
-  [[.25,.55,0],[.75,.5,500],[.5,.42,1000]].forEach(([x,y,d])=>setTimeout(()=>{if(document.querySelector('#stage .reward'))PFX.play('firework',w*x,h*y)},d));
-  setTimeout(()=>{if(document.querySelector('#stage .reward'))PFX.play('confetti',w/2,h*.85)},300);
+  [[.25,.55,0],[.75,.5,500],[.5,.42,1000]].forEach(([x,y,d])=>setTimeout(()=>{if(document.querySelector('#stage .reward')&&$('#lesson').classList.contains('active'))PFX.play('firework',w*x,h*y)},d));
+  setTimeout(()=>{if(document.querySelector('#stage .reward')&&$('#lesson').classList.contains('active'))PFX.play('confetti',w/2,h*.85)},300);
 }
 function sahBurst(){
   const st=$('#stage');const d=document.createElement('div');d.className='sah';d.textContent='صح! ✔';st.appendChild(d);
@@ -1932,7 +2032,7 @@ function applyTV(){document.body.classList.toggle('tv',!!settings.tv)}
 $('#setBtn').onclick=()=>{renderSettings();show('settings')};
 $('#resetBtn').onclick=()=>{
   if(!confirm('مسح كل النجوم والتقدم؟'))return;
-  for(const k in progress)delete progress[k];store.set('progress',progress);renderHome();
+  for(const k in progress)delete progress[k];saveProgress();kstate={bonus:0,q:{}};saveK();renderHome();
 };
 $('#openSrc').onclick=()=>{
   $('#infoTitle').textContent='المصادر';
@@ -2061,7 +2161,7 @@ applyTV();renderHome();
 $('#startBtn').onclick=()=>{
   sfx.pop();
   try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){} // unlock on iOS
-  show('home',false);
+  if(kids.length===1&&curKid()){show('home',false);renderHome()}else{renderKids();show('kids',false)}
 };
 if(settings.tv)setTimeout(()=>$('#startBtn').focus(),300);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}

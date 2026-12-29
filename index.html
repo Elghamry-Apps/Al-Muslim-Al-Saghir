@@ -83,6 +83,15 @@ body.lesson-paused #stage *{animation-play-state:paused!important}
 .kf-del{background:none;color:#b0402f;font-size:16px;text-decoration:underline}
 .kid-form[hidden],.kf-del[hidden],.sbtn[hidden],.kid-chip[hidden]{display:none!important}
 .offnote{font-size:15px;color:#a15c00;display:block}.offnote[hidden]{display:none}
+.td-week{display:flex;gap:6px;justify-content:center;padding:6px 16px 10px}
+.td-day{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:#8a7f6b;font-weight:700}
+.td-day b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#bbb;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.td-day.has b{background:var(--teal2);color:#fff}.td-day.now b{outline:3px solid var(--gold)}
+.td-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:4px 16px 30px;max-width:900px;margin:0 auto;width:100%}
+.td-it{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;font-weight:800;font-size:calc(19px*var(--fs));color:var(--ink);text-align:right;box-shadow:0 4px 0 rgba(0,0,0,.07)}
+.td-it .e{font-size:32px;flex:none}.td-it .t{flex:1}.td-it .c{width:36px;height:36px;border-radius:10px;border:3px solid #d9cfb8;display:grid;place-items:center;font-size:22px;flex:none}
+.td-it.on{background:#eafaf0}.td-it.on .c{background:#5cbf6a;border-color:#5cbf6a;color:#fff}
+.td-empty{grid-column:1/-1;text-align:center;color:#8a7f6b;font-weight:700;padding:20px}
 .hz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:6px 16px 14px;max-width:900px;margin:0 auto;width:100%}
 .hz-s{background:linear-gradient(160deg,#fff 0%,#eaf7f4 100%);border-radius:18px;padding:14px 8px;font-weight:800;font-size:calc(21px*var(--fs));color:var(--teal);box-shadow:0 5px 0 rgba(0,0,0,.08);outline:3px solid transparent}
 .hz-s small{display:block;font-size:14px;color:#8a7f6b;font-weight:600}.hz-s.on{outline-color:var(--gold)}.hz-s.got small{color:#2e8b57}
@@ -373,6 +382,17 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
   </div>
 </section>
 
+<!-- Today: real-life checklist for parents -->
+<section id="today" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-f data-back aria-label="رجوع">→</button>
+    <h2>عملتها النهارده؟ ✅</h2><span style="width:52px"></span>
+  </div>
+  <p class="hello" id="tdHello"></p>
+  <div class="td-week" id="tdWeek"></div>
+  <div class="td-list" id="tdList"></div>
+</section>
+
 <!-- Lesson -->
 <section id="lesson" class="screen">
   <div class="lesson-top">
@@ -429,7 +449,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.19.1';
+const VERSION='0.19.2';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -1888,13 +1908,39 @@ function startReview(){
   L={id:'review',review:true,title:'يلا نراجع',badge:'نجمة المراجعة',steps};idx=0;mistakes=0;show('lesson');renderStep();
 }
 function renderFeats(){
-  const n=reviewPool().length;
-  $('#feats').innerHTML=`<button class="feat" data-f data-feat="hifz"><span class="e">📖</span><span>نحفظ سورة<small>مع الشيخ الحصري</small></span></button>`+(n?`<button class="feat" data-f data-feat="review"><span class="e">🔁</span><span>يلا نراجع<small>${AR(Math.min(5,n))} أسئلة من دروسك</small></span></button>`:'');
+  const n=reviewPool().length,td=todayDone().length;
+  $('#feats').innerHTML=`<button class="feat" data-f data-feat="today"><span class="e">✅</span><span>عملتها النهارده؟<small>${td?AR(td)+' حاجات حلوة النهارده':'للأهل: علّموا على الحاجات الحلوة'}</small></span></button>`+`<button class="feat" data-f data-feat="hifz"><span class="e">📖</span><span>نحفظ سورة<small>مع الشيخ الحصري</small></span></button>`+(n?`<button class="feat" data-f data-feat="review"><span class="e">🔁</span><span>يلا نراجع<small>${AR(Math.min(5,n))} أسئلة من دروسك</small></span></button>`:'');
 }
 $('#feats').addEventListener('click',e=>{const b=e.target.closest('[data-feat]');if(!b)return;sfx.pop();
   if(b.dataset.feat==='review')startReview();
   if(b.dataset.feat==='hifz'){hzStop();renderHifz();show('hifz')}
+  if(b.dataset.feat==='today'){renderToday();show('today')}
 });
+
+/* ================= عملتها النهارده؟ ================= */
+const HABITS=[
+ ['bism','🍽️','قال «بسم الله» قبل الأكل','قالت «بسم الله» قبل الأكل'],['hamd','🤲','قال «الحمد لله» بعد الأكل','قالت «الحمد لله» بعد الأكل'],['thanks','💐','قال «شكراً» للي ساعده','قالت «شكراً» للي ساعدها'],
+ ['salam','👋','سلّم لما دخل البيت','سلّمت لما دخلت البيت'],['clean','🗑️','رمى الزبالة في مكانها','رمت الزبالة في مكانها'],['health','🪥','غسل سنانه','غسلت سنانها'],
+ ['care','🧸','رتّب لعبه وحاجته','رتّبت لعبها وحاجتها'],['mama','🧺','ساعد ماما في البيت','ساعدت ماما في البيت'],['elders','👴','احترم الكبير وسمع الكلام','احترمت الكبير وسمعت الكلام'],
+ ['istidhan','🚪','استأذن قبل ما يدخل','استأذنت قبل ما تدخل'],['israf','🍛','خلّص طبقه ومرماش أكل','خلّصت طبقها ومرمتش أكل'],['feel','💚','ما زعّلش حد','ما زعّلتش حد'],
+ ['animals','🐱','كان حنين على حيوان','كانت حنينة على حيوان'],['sleep','😴','نام بدري','نامت بدري'],['sport','⚽','لعب رياضة','لعبت رياضة'],['l4','🕌','صلّى','صلّت']];
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function todayDone(){return (kstate.days&&kstate.days[dkey()])||[]}
+function renderToday(){
+  const k=curKid(),nm=k?k.name:'الطفل';
+  $('#tdHello').innerHTML=`للأهل: علّموا على اللي ${k&&k.g==='girl'?'عملته':'عمله'} <b>${esc(nm)}</b> النهارده 👇 وكل حاجة بنجمة ⭐`;
+  const days=kstate.days||{},w=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const n=(days[dkey(d)]||[]).length;
+    w.push(`<span class="td-day${n?' has':''}${i===0?' now':''}"><b>${n?AR(n):'·'}</b>${['أحد','اتنين','تلات','أربع','خميس','جمعة','سبت'][d.getDay()]}</span>`)}
+  $('#tdWeek').innerHTML=w.join('');
+  const done=todayDone(),list=HABITS.filter(h=>progress[h[0]]>0);
+  $('#tdList').innerHTML=list.length?list.map(h=>`<button class="td-it${done.includes(h[0])?' on':''}" data-f data-h="${h[0]}"><span class="e">${h[1]}</span><span class="t">${k&&k.g==='girl'?h[3]:h[2]}</span><span class="c">${done.includes(h[0])?'✓':''}</span></button>`).join('')
+    :`<div class="td-empty">خلّصوا درس من الدروس الأول 📚 وهتظهر هنا الحاجات اللي اتعلمها عشان تعلّموا عليها</div>`;
+}
+$('#tdList').addEventListener('click',e=>{const b=e.target.closest('.td-it');if(!b)return;
+  const id=b.dataset.h,k=dkey();kstate.days=kstate.days||{};const arr=kstate.days[k]=kstate.days[k]||[];
+  const i=arr.indexOf(id);if(i<0){arr.push(id);kstate.bonus=(kstate.bonus||0)+1;sfx.star();pfxAt(b.querySelector('.c'),'burst',{palette:PFX_GOLD})}else{arr.splice(i,1);kstate.bonus=Math.max(0,(kstate.bonus||0)-1);sfx.pop()}
+  const keys=Object.keys(kstate.days).sort();while(keys.length>40)delete kstate.days[keys.shift()];
+  saveK();renderToday()});
 
 /* ================= Hifz ================= */
 let HZ=null,hzRep=3,hzRun=false,hzTok=-1;

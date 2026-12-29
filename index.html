@@ -479,7 +479,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.19.3';
+const VERSION='0.19.4';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -1162,6 +1162,7 @@ ADAB.push({id:'clean',title:'النظافة والبيئة',em:'🌳',open:true,
  {t:'scene',text:'وما <b class="hl">نرميش الزبالة</b> في الشارع… نرميها في <b class="hl">صندوق الزبالة</b> 🗑️<span class="hadith">«وتُمِيطُ الأذَى عَنِ الطَّرِيقِ صَدَقَةٌ»</span><span class="hsrc">رواه البخاري ومسلم</span>',
   say:'وما نرميش الزبالة في الشارع، نرميها في صندوق الزبالة. والنبي صلى الله عليه وسلم قال: وتميط الأذى عن الطريق صدقة.',
   art:()=>outBg()+A.side(W2.boy2({n:[40,-30],f:[30,-36]})+A.trash(42,-22,1),260,420,1.8)+A.bin(470,420,1.1)},
+ {t:'video',text:'يلا نتفرج على حكاية الراجل وغصن الشوك 📺',src:'films/thorn.mp4',poster:'films/thorn.jpg'},
  {t:'scene',text:'وبنزرع <b class="hl">الشجر</b>، وليه ثواب كبير 🌱 وما نسرفش في <b class="hl">المية</b> 💧',
   art:()=>outBg()+A.sapling(450,400)+A.side(`<path d="M44 -66 Q20 -40 6 -6 Q-10 4 -40 2 Q-70 0 -90 4" stroke="#2e9e4f" stroke-width="5" fill="none" stroke-linecap="round"/>`+W2.boy2({n:[44,-68],f:[38,-66],hold:'<rect x="42" y="-72" width="14" height="7" rx="3" fill="#f5b62e"/>'}),230,420,1.7)+[0,.25,.5,.75,1,1.25].map(d=>`<circle r="5" fill="#5bb8f5" opacity="0"><animate attributeName="opacity" values="0;.9;.9;0" dur="1.5s" begin="${d}s" repeatCount="indefinite"/><animateMotion path="M330 300 Q400 270 440 360" dur="1.5s" begin="${d}s" repeatCount="indefinite"/></circle>`).join('')},
  {t:'scene',text:'<span class="hadith">«ما مِن مُسْلِمٍ يَغْرِسُ غَرْسًا، أوْ يَزْرَعُ زَرْعًا، فَيَأْكُلُ منه طَيْرٌ أوْ إنْسَانٌ أوْ بَهِيمَةٌ، إلَّا كانَ له به صَدَقَةٌ»</span><span class="hsrc">رواه البخاري ومسلم</span>',

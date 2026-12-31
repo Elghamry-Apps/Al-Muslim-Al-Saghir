@@ -6,6 +6,16 @@
 <title>وعي المسلم الصغير</title>
 <meta name="theme-color" content="#1b6f6a">
 <meta name="description" content="التعليم في الصغر كالنقش على الحجر — تطبيق لتعليم الأطفال الصغار مبادئ الإسلام بالرسوم المتحركة">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="وعي المسلم الصغير">
+<meta property="og:title" content="وعي المسلم الصغير — تعليم الأطفال مبادئ الإسلام">
+<meta property="og:description" content="«التعليم في الصغر كالنقش على الحجر» — دروس بالرسوم المتحركة للأطفال من ٤ لـ٨ سنين. مجاني ومن غير إعلانات.">
+<meta property="og:url" content="https://elghamry-apps.github.io/Al-Muslim-Al-Saghir/">
+<meta property="og:image" content="https://elghamry-apps.github.io/Al-Muslim-Al-Saghir/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elghamry-apps.github.io/Al-Muslim-Al-Saghir/og.jpg">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon3-192.png">
 <link rel="apple-touch-icon" href="icon3-192.png">
@@ -120,6 +130,7 @@ body.lesson-paused #stage *{animation-play-state:paused!important}
 .hz-rep{background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.08)}.hz-rep.on{background:var(--teal);color:#fff}
 .hz-btns{display:flex;gap:12px;justify-content:center;align-items:center}
 .hz-note{text-align:center;color:#8a7f6b;margin:0;font-size:15px}
+.inst-bar{flex:none;margin:0 16px 10px;background:#fff1c8;color:#7a4b00;border-radius:16px;padding:10px 14px;font-weight:800;font-size:calc(17px*var(--fs));box-shadow:0 3px 0 rgba(0,0,0,.07)}.inst-bar[hidden],.row[hidden]{display:none!important}
 .feats{flex:none;display:flex;gap:12px;padding:0 16px 10px;overflow-x:auto}
 .feat{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:10px 16px;font-weight:800;font-size:calc(19px*var(--fs));color:var(--teal);box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .feat .e{font-size:28px}.feat small{display:block;font-size:13px;color:#8a7f6b;font-weight:600}
@@ -358,6 +369,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
     <button class="kid-chip" data-f id="kidBtn" aria-label="غيّر الطفل"></button>
     <span class="chip" id="starCount">⭐ ٠</span>
   </div>
+  <button class="inst-bar" data-f id="instBar" hidden>📲 ثبّت التطبيق على الموبايل عشان يفتح بسرعة ومن غير نت</button>
   <div class="feats" id="feats"></div>
   <p class="hello">يلا نختار الدرس 👇</p>
   <div class="levels" id="levels"></div>
@@ -451,9 +463,12 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
     <div class="row"><div>الصوت الآلي (يقرأ الكلام)<small id="voiceInfo"></small></div><button class="tog" data-f data-key="tts"></button></div>
     <div class="row"><div>المؤثرات الصوتية<small>صوت خفيف عند الإجابة (بدون موسيقى)</small></div><button class="tog" data-f data-key="sfx"></button></div>
     <div class="row"><div>وضع التلفزيون 📺<small>خط أكبر وتحكم بالريموت</small></div><button class="tog" data-f data-key="tv"></button></div>
+    <div class="row" id="instRow" hidden><div>ثبّت التطبيق على الموبايل 📲<small id="instInfo">يفتح من الشاشة الرئيسية زي أي تطبيق</small></div><button class="sbtn" data-f id="instBtn">ثبّت</button></div>
+    <div class="row"><div>نزّل الدروس للاستخدام من غير نت ⬇️<small id="dlInfo">الصوت والتلاوة (حوالي ٢٥ ميجا). الحكايات بالرسم محتاجة نت.</small></div><button class="sbtn" data-f id="dlBtn">نزّل</button></div>
     <div class="row"><div>سجّل الدروس بصوتك<small>صوتك يحل محل الصوت الآلي</small></div><button class="sbtn" data-f id="openRec">افتح</button></div>
     <div class="row"><div>مشاهدة على التلفزيون 📺<small>طريقة عرض التطبيق على الشاشة الكبيرة</small></div><button class="sbtn" data-f id="openTv">الطريقة</button></div>
     <div class="row"><div>المصادر</div><button class="sbtn" data-f id="openSrc">عرض</button></div>
+    <div class="row"><div>عن التطبيق</div><button class="sbtn" data-f id="openAbout">عرض</button></div>
     <div class="row"><div>مسح التقدم والنجوم<small>بيمسح نجوم الطفل اللي مختار دلوقتي بس، عشان يعيد الدروس من الأول. الأطفال التانيين وتسجيلات صوتك مش بتتمسح.</small></div><button class="sbtn red" data-f id="resetBtn">مسح</button></div>
     <p class="ver">وعي المسلم الصغير — الإصدار <span id="ver"></span></p>
   </div>
@@ -479,7 +494,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='0.19.6';
+const VERSION='1.0.0';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -1176,7 +1191,7 @@ ADAB.push({id:'clean',title:'النظافة والبيئة',em:'🌳',open:true,
     b.style.transition='transform .8s cubic-bezier(.4,-0.4,.6,1),opacity .8s';
     b.style.transform=`translate(${q.left+q.width/2-(r.left+r.width/2)}px,${q.top+q.height*.35-(r.top+r.height/2)}px) scale(.35)`;b.style.opacity='0';
     bin.classList.remove('gulp');void bin.offsetWidth;setTimeout(()=>bin.classList.add('gulp'),650)},
-  onDone:st=>setTimeout(()=>st.querySelector('.binbox').classList.add('closed'),900)},
+  onDone:st=>setTimeout(()=>{const x=st.querySelector('.binbox');if(x)x.classList.add('closed')},900)},
  {t:'choose',text:'لو معانا ورقة وعايزين نرميها… نرميها فين؟ 🗑️',opts:[{h:'<svg viewBox="-50 -100 100 104">'+A.bin(0,0,1)+'</svg>في الزبالة',ok:true},{h:'<svg viewBox="0 0 200 110"><rect width="200" height="110" fill="#9aa5b1"/><rect y="48" width="200" height="10" fill="#fff" opacity=".7"/><rect x="20" y="50" width="30" height="6" fill="#9aa5b1"/><rect x="90" y="50" width="30" height="6" fill="#9aa5b1"/><rect x="160" y="50" width="30" height="6" fill="#9aa5b1"/></svg>في الشارع'}],good:'صح! نرميها في الزبالة',bad:'لأ… يلا نفكر تاني',bg:()=>outBg()},
  {t:'choose',text:'بنغسل إيدينا إمتى؟ 🖐️',opts:[{h:'قبل الأكل',ok:true},{h:'ولا مرة'}],good:'صح! قبل الأكل وبعده',bad:'يلا نحاول تاني',bg:()=>A.sky('#e0f4ff','#ffffff')},
  {t:'reward',text:'صح! 🌟 بنحب النظافة، وبنحافظ على بيئتنا.'}
@@ -2233,6 +2248,52 @@ $('#setBtn').onclick=()=>{renderSettings();show('settings')};
 $('#resetBtn').onclick=()=>{
   if(!confirm('مسح كل النجوم والتقدم؟'))return;
   for(const k in progress)delete progress[k];saveProgress();kstate={bonus:0,q:{}};saveK();renderHome();
+};
+/* ===== install / offline / about ===== */
+let instEvt=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function instUI(){const can=!standalone&&(instEvt||isIOS);$('#instRow').hidden=!can;$('#instBar').hidden=!can||store.get('instHide',false);if(isIOS&&!instEvt)$('#instBtn').textContent='إزاي؟'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
+addEventListener('appinstalled',()=>{instEvt=null;$('#instRow').hidden=$('#instBar').hidden=true});
+async function doInstall(){
+  if(instEvt){instEvt.prompt();const r=await instEvt.userChoice;if(r.outcome==='accepted'){instEvt=null;instUI()}return}
+  $('#infoTitle').textContent='تثبيت التطبيق على الآيفون';
+  $('#infoBody').innerHTML=`<div class="row" style="display:block;line-height:2">١- افتح اللينك من متصفح <b>Safari</b>.<br>٢- المس زرار المشاركة <b>⬆️</b> اللي تحت.<br>٣- اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ➕<br>٤- المس <b>«إضافة»</b>، وهتلاقي أيقونة التطبيق على الشاشة.</div>`;show('info');
+}
+$('#instBtn').onclick=doInstall;$('#instBar').onclick=()=>{store.set('instHide',true);doInstall()};instUI();
+const MEDIA='msg-media-v1';
+function allMedia(){
+  const a=new Set();
+  LESSONS.forEach(l=>l.steps.forEach(s=>{if(s.verse&&s.verse.ayat)s.verse.ayat.forEach(x=>a.add(QARI+x+'.mp3'))}));
+  ['001001','112001','112002','112003','112004','113001','113002','113003','113004','113005','114001','114002','114003','114004','114005','114006'].forEach(x=>a.add(QARI+x+'.mp3'));
+  return [...a];
+}
+async function dlState(){try{const c=await caches.open(MEDIA),ks=await c.keys();return ks.length}catch(e){return 0}}
+let dlRun=false;
+$('#dlBtn').onclick=async()=>{
+  if(dlRun||!('caches' in window))return;
+  if(!navigator.onLine){$('#dlInfo').textContent='محتاج نت عشان ننزّل الدروس 📶';return}
+  dlRun=true;$('#dlBtn').disabled=true;
+  try{
+    const idx=await (await fetch('audio/index.json',{cache:'no-store'})).json();
+    const urls=[...idx.map(k=>'audio/'+k+'.mp3'),...allMedia()],c=await caches.open(MEDIA);let done=0,fail=0;
+    const one=async u=>{try{if(!(await c.match(u))){const r=await fetch(u,u.startsWith('http')?{mode:'no-cors'}:{});if(r.ok||r.type==='opaque')await c.put(u,r);else fail++}}catch(e){fail++}done++;$('#dlInfo').textContent=`بننزّل… ${AR(done)} من ${AR(urls.length)}`};
+    for(let i=0;i<urls.length;i+=6)await Promise.all(urls.slice(i,i+6).map(one));
+    $('#dlInfo').textContent=fail?`اتنزّل معظمها، وفاضل ${AR(fail)} — المس «نزّل» تاني`:'✔ اتنزّلت الدروس كلها، وتقدر تستخدمها من غير نت';
+    if(!fail){store.set('dlDone',VERSION);$('#dlBtn').textContent='✔'}
+  }catch(e){$('#dlInfo').textContent='حصلت مشكلة في التنزيل، جرّب تاني'}
+  dlRun=false;$('#dlBtn').disabled=false;
+};
+if(store.get('dlDone',null)){$('#dlInfo').textContent='✔ الدروس متنزّلة على الموبايل. المس «نزّل» لو فيه دروس جديدة';$('#dlBtn').textContent='حدّث'}
+$('#openAbout').onclick=()=>{
+  $('#infoTitle').textContent='عن التطبيق';
+  $('#infoBody').innerHTML=`<div class="row" style="display:block;line-height:2">
+   <b>وعي المسلم الصغير</b> — «التعليم في الصغر كالنقش على الحجر»<br>
+   تطبيق بيعلّم الأطفال من ٤ لـ٨ سنين مبادئ الإسلام والآداب بالرسوم المتحركة، بصوت مصري وبكلام بسيط.<br><br>
+   ✅ <b>مجاني</b> بالكامل، ومن غير إعلانات ومن غير اشتراكات.<br>
+   🔒 <b>مش بيجمع أي بيانات</b>: الأسماء والنجوم والتقدّم متسجّلة على الموبايل بس، ومحدش غيركم بيشوفها.<br>
+   📖 القرآن بصوت الشيخ محمود خليل الحصري، والأحاديث من الصحيحين ومعاها مصادرها.<br>
+   🎨 من غير موسيقى، ومن غير رسم وشوش للأشخاص، ومن غير رسم الأنبياء أو الملائكة.<br><br>
+   الإصدار ${VERSION}</div>`;show('info');
 };
 $('#openSrc').onclick=()=>{
   $('#infoTitle').textContent='المصادر';

@@ -16,3 +16,6 @@ for z in sys.argv[1:]:
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', F, '-ac', '1', '-ar', '44100', '-b:a', '64k', out], check=True)
             n += 1
 print('imported', n)
+# keep the offline-download list in step with the audio folder
+keys = sorted(f[:-4] for f in os.listdir(os.path.join(APP, 'audio')) if f.endswith('.mp3'))
+json.dump(keys, open(os.path.join(APP, 'audio', 'index.json'), 'w'))

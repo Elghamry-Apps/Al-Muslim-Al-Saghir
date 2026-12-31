@@ -1,5 +1,5 @@
 import { createFrame, clearFrame, createFx, composite } from "/home/claude/ext/pixelfx/src/core/index.js";
-import * as confetti from "/home/claude/ext/pixelfx/src/fx/ui/confetti.js";
+import * as confetti from "./confetti_np.js";
 import * as firework from "/home/claude/ext/pixelfx/src/fx/explosions/firework-burst.js";
 import * as burst from "/home/claude/ext/pixelfx/src/fx/pickups/collect-burst.js";
 import * as star from "/home/claude/ext/pixelfx/src/fx/pickups/power-star.js";

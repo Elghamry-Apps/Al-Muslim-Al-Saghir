@@ -15,7 +15,7 @@ async def m():
            if(s.t==='choose'){add(s.good);add(s.bad)}});
           out.push({id,title:stripTags(l.title||id),lines})});
          const ex=[];const addx=t=>{const n=normT(t);if(!n)return;const k=audioKey(t);if(seen.has(k))return;seen.add(k);ex.push({k,t:t.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()})};
-         addx('يلا نراجع اللي اتعلمناه 🔁 نجاوب على شوية أسئلة');addx('صح! 🌟 راجعنا وفاكرين كويس');
+         addx('يلا نراجع على اللي اتعلمناه 🔁 نجاوب على شوية أسئلة');addx('صح! 🌟 راجعنا وفاكرين كويس');
          ADHKAR.forEach(d=>addx(d.when+' '+d.dhikr));
          addx('يلا ننام 😴 نحط إيدنا اليمين تحت خدنا ونقول: اللهم باسمك أموت وأحيا');addx('تصبحوا على خير 🌙');
          out.push({id:'extras',title:'المراجعة والأذكار',lines:ex});return out}""")

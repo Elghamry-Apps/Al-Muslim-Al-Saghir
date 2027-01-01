@@ -46,6 +46,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 #splash{align-items:center;justify-content:center;text-align:center;gap:14px;
   background:linear-gradient(180deg,#1b6f6a 0%,#25a59c 60%,#7fd6c9 100%);color:#fff}
 #splash h1{font-size:calc(clamp(34px,10vw,52px)*var(--fs));margin:0;text-shadow:0 4px 0 rgba(0,0,0,.15)}
+.splash-ver{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:15px;font-weight:700;color:#0f4744;opacity:.75}
 #splash p{margin:0;font-size:calc(20px*var(--fs));opacity:.95}
 .logo-wrap{width:190px;height:190px;animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
@@ -362,6 +363,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
   <h1>وعي المسلم الصغير</h1>
   <p>«التعليم في الصغر كالنقش على الحجر»</p>
   <button class="big-btn pulse" data-f id="startBtn">ابدأ</button>
+  <span class="splash-ver" id="splashVer"></span>
 </section>
 
 <!-- Home -->
@@ -497,7 +499,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='1.0.4';
+const VERSION='1.0.5';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -2295,6 +2297,7 @@ async function shareApp(){
   location.href='https://wa.me/?text='+encodeURIComponent(SHARE_TXT+APP_URL);
 }
 $('#shareBtn').onclick=shareApp;
+$('#splashVer').textContent='الإصدار '+VERSION;
 // a tap anywhere on a settings row works like its button
 document.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r||e.target.closest('button,a,input'))return;const b=r.querySelector(':scope>button');if(b&&!b.disabled)b.click()});
 $('#openAbout').onclick=()=>{

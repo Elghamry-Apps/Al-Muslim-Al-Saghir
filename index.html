@@ -46,6 +46,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 #splash{align-items:center;justify-content:center;text-align:center;gap:14px;
   background:linear-gradient(180deg,#1b6f6a 0%,#25a59c 60%,#7fd6c9 100%);color:#fff}
 #splash h1{font-size:calc(clamp(34px,10vw,52px)*var(--fs));margin:0;text-shadow:0 4px 0 rgba(0,0,0,.15)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);max-width:90vw;background:#263238;color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;font-size:15px;line-height:1.6;text-align:center;z-index:95;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
 .ptr{position:fixed;top:-56px;left:50%;transform:translate(-50%,0);z-index:90;display:flex;align-items:center;gap:8px;background:#fff;color:var(--teal);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:transform .15s;opacity:0;pointer-events:none}
 .ptr.on{opacity:1;transition:none}.ptr b{font-size:22px;display:inline-block}.ptr.ready{background:#f5b62e;color:#3b2a14}
 .ptr.spin b{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
@@ -473,6 +474,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
     <div class="row" id="instRow" hidden><div>ثبّت التطبيق على الموبايل 📲<small id="instInfo">يفتح من الشاشة الرئيسية زي أي تطبيق</small></div><button class="sbtn" data-f id="instBtn">ثبّت</button></div>
     <div class="row"><div>نزّل الدروس للاستخدام من غير نت ⬇️<small id="dlInfo">الصوت والتلاوة (حوالي ٢٥ ميجا). الحكايات بالرسم محتاجة نت.</small></div><button class="sbtn" data-f id="dlBtn">نزّل</button></div>
     <div class="row"><div>سجّل الدروس بصوتك<small>صوتك يحل محل الصوت الآلي</small></div><button class="sbtn" data-f id="openRec">افتح</button></div>
+    <div class="row"><div>اعرض بالعرض 🔄<small id="landInfo">الشاشة تتقلب بالعرض وتملا التلفزيون في السمارت فيو</small></div><button class="sbtn" data-f id="landBtn">بالعرض</button></div>
     <div class="row"><div>مشاهدة على التلفزيون 📺<small>طريقة عرض التطبيق على الشاشة الكبيرة</small></div><button class="sbtn" data-f id="openTv">الطريقة</button></div>
     <div class="row"><div>المصادر</div><button class="sbtn" data-f id="openSrc">عرض</button></div>
     <div class="row"><div>شارك التطبيق 📤<small>ابعت اللينك على الواتساب أو أي تطبيق</small></div><button class="sbtn" data-f id="shareBtn">شارك</button></div>
@@ -502,7 +504,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='1.0.8';
+const VERSION='1.0.9';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -1964,13 +1966,14 @@ function startReview(){
 }
 function renderFeats(){
   const n=reviewPool().length,td=todayDone().length;
-  $('#feats').innerHTML=`<button class="feat" data-f data-feat="share"><span class="e">📤</span><span>شارك التطبيق<small>ابعته لأهل وأصحاب</small></span></button>`+`<button class="feat" data-f data-feat="adhkar"><span class="e">🤲</span><span>أذكار اليوم<small>ووضع النوم 🌙</small></span></button>`+`<button class="feat" data-f data-feat="today"><span class="e">✅</span><span>عملتها النهارده؟<small>${td?AR(td)+' حاجات حلوة النهارده':'للأهل: علّموا على الحاجات الحلوة'}</small></span></button>`+`<button class="feat" data-f data-feat="hifz"><span class="e">📖</span><span>نحفظ سورة<small>مع الشيخ الحصري</small></span></button>`+(n?`<button class="feat" data-f data-feat="review"><span class="e">🔁</span><span>يلا نراجع<small>${AR(Math.min(5,n))} أسئلة من دروسك</small></span></button>`:'');
+  $('#feats').innerHTML=`<button class="feat" data-f data-feat="land"><span class="e">🔄</span><span>${isLand()?'رجّع الشاشة بالطول':'اعرض بالعرض'}<small>${isLand()?'زي الموبايل العادي':'للتلفزيون 📺'}</small></span></button>`+`<button class="feat" data-f data-feat="share"><span class="e">📤</span><span>شارك التطبيق<small>ابعته لأهل وأصحاب</small></span></button>`+`<button class="feat" data-f data-feat="adhkar"><span class="e">🤲</span><span>أذكار اليوم<small>ووضع النوم 🌙</small></span></button>`+`<button class="feat" data-f data-feat="today"><span class="e">✅</span><span>عملتها النهارده؟<small>${td?AR(td)+' حاجات حلوة النهارده':'للأهل: علّموا على الحاجات الحلوة'}</small></span></button>`+`<button class="feat" data-f data-feat="hifz"><span class="e">📖</span><span>نحفظ سورة<small>مع الشيخ الحصري</small></span></button>`+(n?`<button class="feat" data-f data-feat="review"><span class="e">🔁</span><span>يلا نراجع<small>${AR(Math.min(5,n))} أسئلة من دروسك</small></span></button>`:'');
 }
 $('#feats').addEventListener('click',e=>{const b=e.target.closest('[data-feat]');if(!b)return;sfx.pop();
   if(b.dataset.feat==='review')startReview();
   if(b.dataset.feat==='hifz'){hzStop();renderHifz();show('hifz')}
   if(b.dataset.feat==='today'){renderToday();show('today')}
   if(b.dataset.feat==='share')shareApp();
+  if(b.dataset.feat==='land')toggleLand();
   if(b.dataset.feat==='adhkar'){DK=null;renderAdhkar();show('adhkar')}
 });
 
@@ -2338,7 +2341,7 @@ $('#openSrc').onclick=()=>{
 $('#openTv').onclick=()=>{
   $('#infoTitle').textContent='على التلفزيون 📺';
   $('#infoBody').innerHTML=`
-  <div class="row" style="display:block"><b>الطريقة ١ — عرض شاشة الجوال (الأسهل)</b><small>من الجوال: اسحب لأسفل ← «عرض الشاشة / Smart View / Cast» ← اختر التلفزيون 📺. اقلب الجوال بالعرض ليملأ الشاشة.</small></div>
+  <div class="row" style="display:block"><b>الطريقة ١ — عرض شاشة الجوال (الأسهل)</b><small>من الجوال: اسحب لأسفل ← «عرض الشاشة / Smart View / Cast» ← اختر التلفزيون 📺. المس «🔄 اعرض بالعرض» في الشاشة الرئيسية، والشاشة هتتقلب وتملا التلفزيون.</small></div>
   <div class="row" style="display:block"><b>الطريقة ٢ — متصفح التلفزيون 📺</b><small>افتح متصفح التلفزيون 📺 واكتب الرابط:<br><span dir="ltr" id="tvUrl" style="font-weight:800;color:#1b6f6a"></span><br>يتفعّل «وضع التلفزيون 📺» تلقائياً، والتنقل بأسهم الريموت وزر OK.</small></div>
   <div class="note tvsound"><b>🔊 الصوت على التلفزيون 📺: اعرف قبل ما تبدأ</b>
    <p><b>لو استخدمت الطريقة ١ (عرض شاشة الجوال):</b><br>كل الأصوات بتطلع من سماعة التلفزيون 📺: صوت الحكاية، وتسجيلاتك بصوتك لو سجّلت، وتلاوة القرآن. <b>ده أسهل وأضمن اختيار.</b></p>
@@ -2453,6 +2456,21 @@ $('#startBtn').onclick=()=>{
 };
 if(settings.tv)setTimeout(()=>$('#startBtn').focus(),300);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5000)}
+/* landscape on demand (Smart View mirrors the phone, so the phone itself must turn) */
+var landOn=false;
+function isLand(){return !!landOn}
+function landUI(){const b=$('#landBtn');if(b)b.textContent=landOn?'بالطول':'بالعرض';if(typeof renderHome==='function'&&$('#home')?.classList.contains('active'))renderHome()}
+async function toggleLand(){
+  const so=screen.orientation;
+  if(landOn){landOn=false;try{so&&so.unlock&&so.unlock()}catch(e){}try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}landUI();return}
+  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}
+  try{await so.lock('landscape');landOn=true;landUI();return}catch(e){}
+  try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}
+  toast('الموبايل ده مش بيسمح للتطبيق يقلب الشاشة 🙏 شغّل «التدوير التلقائي» من فوق واقلب الموبايل بالعرض');
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&landOn){landOn=false;try{screen.orientation.unlock()}catch(e){}landUI()}});
+$('#landBtn').onclick=toggleLand;
 /* pull down to refresh (the installed app has no browser refresh) */
 (()=>{
   const ind=document.createElement('div');ind.className='ptr';ind.innerHTML='<b>↻</b><span>اسحب لتحت عشان تحدّث</span>';document.body.appendChild(ind);

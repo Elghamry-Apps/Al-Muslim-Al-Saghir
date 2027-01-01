@@ -1,4 +1,4 @@
-const CACHE='muslim-saghir-v1.0.6';
+const CACHE='muslim-saghir-v1.0.7';
 const MEDIA='msg-media-v1';   // narration + Quran recitation: kept across app updates
 const CORE=['./','index.html','pfx.js','badge3d.webp','manifest.json','icon3-192.png','icon3-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

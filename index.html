@@ -57,6 +57,16 @@ button{font-family:inherit;cursor:pointer;border:0}
 .dr-tx{background:#fff;border:3px solid #eadfc8;border-radius:14px;padding:8px 14px;font-weight:800;font-size:16px;color:#5b4a2a}
 .dr-tx.on{border-color:var(--gold);background:#fff1c8}
 .kf-av svg{width:100px;height:150px}
+.kid-bar{display:flex;align-items:center;gap:12px;width:calc(100% - 28px);max-width:1072px;margin:0 auto 10px;background:linear-gradient(160deg,#fff 0%,#fff4d6 100%);border:2px solid #f0dca8;border-radius:20px;padding:6px 14px;box-shadow:0 4px 0 rgba(0,0,0,.07);text-align:right;cursor:pointer;flex:none}
+.kid-bar svg{width:46px;height:74px;flex:none}
+.kb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kb-t b{font-size:calc(22px*var(--fs));color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb-t small{font-size:calc(14px*var(--fs));font-weight:700;color:#7a6330;line-height:1.4}
+.kb-e{font-size:24px;background:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.kid-bar:active{transform:scale(.99)}
+.kids-hint{text-align:center;margin:0 16px 6px;font-weight:700;color:#6b5a30;font-size:calc(16px*var(--fs));line-height:1.7}
+.kids .kid .ed{position:static;width:auto;height:auto;border-radius:14px;padding:6px 12px;font-size:15px;font-weight:800;color:var(--teal);background:#fff;border:2px solid #e3d3a8;margin-top:6px}
+.dr-h{margin:4px 0 0;color:var(--teal)}
 .kid-share{display:flex;align-items:center;gap:10px;margin:18px auto 24px;width:min(92%,460px);background:#fff;border:2px dashed #25a59c;border-radius:20px;padding:12px 16px;font-weight:800;font-size:calc(17px*var(--fs));color:var(--teal);text-align:right;box-shadow:0 4px 0 rgba(0,0,0,.06);cursor:pointer}
 .kid-share .e{font-size:28px;flex:none}.kid-share small{display:block;font-size:13px;font-weight:600;color:#5b6b6a}.kid-share:active{transform:scale(.98)}
 .ptr{position:fixed;top:-56px;left:50%;transform:translate(-50%,0);z-index:90;display:flex;align-items:center;gap:8px;background:#fff;color:var(--teal);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:transform .15s;opacity:0;pointer-events:none}
@@ -251,7 +261,7 @@ body.lesson-paused #stage *{animation-play-state:paused!important}
 /* ===== TV mode ===== */
 body.tv{--fs:1.35}
 body.tv .icon-btn{width:70px;height:70px;font-size:34px}
-body.tv .levels{grid-template-columns:repeat(3,1fr);gap:26px;padding:10px 40px}
+@media (min-width:700px){body.tv .levels{grid-template-columns:repeat(3,1fr);gap:26px;padding:10px 40px}}
 body.tv .level .em{font-size:80px}
 body.tv .stage{max-width:min(1300px,calc((100vh - 260px)*16/9))}
 body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(1.05)}
@@ -386,9 +396,9 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 <section id="home" class="screen">
   <div class="topbar">
     <button class="icon-btn" data-f id="setBtn" aria-label="الإعدادات">⚙️</button>
-    <button class="kid-chip" data-f id="kidBtn" aria-label="غيّر الطفل"></button>
     <span class="chip" id="starCount">⭐ ٠</span>
   </div>
+  <button class="kid-bar" data-f id="kidBtn" aria-label="ملف الطفل: الاسم واللبس"></button>
   <button class="inst-bar" data-f id="instBar" hidden>📲 ثبّت التطبيق على الموبايل عشان يفتح بسرعة ومن غير نت</button>
   <div class="feats" id="feats"></div>
   <p class="hello">يلا نختار الدرس 👇</p>
@@ -398,12 +408,14 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 <!-- Kids (profiles) -->
 <section id="kids" class="screen">
   <div class="topbar"><span style="width:52px"></span><h2>مين هيتعلم دلوقتي؟</h2><span style="width:52px"></span></div>
+  <p class="kids-hint">المس الطفل عشان يبدأ، و<b>«✏️ الاسم واللبس»</b> عشان تغيّر اسمه ولبسه 👕</p>
   <div class="kids" id="kidList"></div>
   <div class="kid-form" id="kidForm" hidden>
     <h3 id="kfTitle">طفل جديد</h3>
     <input id="kfName" maxlength="16" placeholder="اسم الطفل" autocomplete="off">
     <div class="kf-g"><button data-f class="kf-av" data-g="boy"></button><button data-f class="kf-av" data-g="girl"></button></div>
-    <button class="sbtn" data-f id="kfDress">👕 اختار اللبس</button>
+    <button class="sbtn" data-f id="kfDress" hidden>👕 اختار اللبس</button>
+    <h3 class="dr-h">👕 اختار اللبس</h3>
     <div class="dresser" id="dresser" hidden>
       <div class="dr-prev" id="drPrev"></div>
       <div class="dr-opts" id="drOpts"></div>
@@ -522,7 +534,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='1.1.0';
+const VERSION='1.1.1';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -1976,7 +1988,7 @@ let avUid=0;
 /* bust for chips; full body for cards and the dresser */
 function avatar(g,look,full){return `<svg viewBox="${full?'-56 -170 112 182':'-46 -168 92 96'}">${dressKid(g,look,++avUid)}</svg>`}
 function renderHome(){
-  const k=curKid();$('#kidBtn').innerHTML=k?avatar(k.g,k.look)+`<span>${esc(k.name)}</span>`:'';$('#kidBtn').hidden=!k;
+  const k=curKid();$('#kidBtn').innerHTML=k?avatar(k.g,k.look,true)+`<span class="kb-t"><b>${esc(k.name)}</b><small>👕 المس هنا تغيّر الاسم واللبس${kids.length>1?' أو الطفل':''}</small></span><span class="kb-e">✏️</span>`:'';$('#kidBtn').hidden=!k;
   renderFeats();
   $('#starCount').textContent='⭐ '+AR(totalStars());
   $('#levels').innerHTML=LESSONS.map((l,i)=>{
@@ -1997,16 +2009,16 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let kfEdit=null,kfG='boy',kfLook={};
 function kidStars(k){const p=store.get('progress_'+k.id,{}),b=store.get('kst_'+k.id,{}).bonus||0;return Object.values(p).reduce((a,x)=>a+(x||0),0)+b}
 function renderKids(){
-  $('#kidList').innerHTML=kids.map(k=>`<div class="kid" tabindex="0" role="button" data-id="${k.id}">${avatar(k.g,k.look,true)}<span>${esc(k.name)}</span><small>⭐ ${AR(kidStars(k))}</small><button class="ed" data-f data-ed="${k.id}" aria-label="تعديل">✏️</button></div>`).join('')
+  $('#kidList').innerHTML=kids.map(k=>`<div class="kid" tabindex="0" role="button" data-id="${k.id}">${avatar(k.g,k.look,true)}<span>${esc(k.name)}</span><small>⭐ ${AR(kidStars(k))}</small><button class="ed" data-f data-ed="${k.id}">✏️ الاسم واللبس</button></div>`).join('')
    +(kids.length?`<div class="kid add" tabindex="0" role="button" data-add="1"><b>＋</b><span>طفل جديد</span></div>`:'');
   $('#kidForm').hidden=true;
   if(!kids.length)openKidForm(null);
 }
 function openKidForm(id){
-  kfEdit=id;const k=kids.find(x=>x.id===id);kfG=k?k.g:'boy';kfLook=Object.assign({},k&&k.look);$('#dresser').hidden=true;$('#kfDress').hidden=false;
+  kfEdit=id;const k=kids.find(x=>x.id===id);kfG=k?k.g:'boy';kfLook=Object.assign({},k&&k.look);$('#dresser').hidden=false;$('#kfDress').hidden=true;
   $('#kfTitle').textContent=k?'تعديل':'طفل جديد';$('#kfName').value=k?k.name:'';$('#kfDel').hidden=!k||kids.length<2;
   document.querySelectorAll('.kf-av').forEach(b=>{b.innerHTML=avatar(b.dataset.g,b.dataset.g===kfG?kfLook:null,true);b.classList.toggle('on',b.dataset.g===kfG)});
-  $('#kfCancel').hidden=!kids.length;$('#kidForm').hidden=false;setTimeout(()=>{$('#kfName').focus();$('#kidForm').scrollIntoView({behavior:'smooth',block:'center'})},60);
+  $('#kfCancel').hidden=!kids.length;$('#kidForm').hidden=false;renderDresser();setTimeout(()=>{$('#kfName').focus();$('#kidForm').scrollIntoView({behavior:'smooth',block:'center'})},60);
 }
 function pickKid(id){kidId=id;store.set('kid',id);loadKid();sfx.pop();show('home',false);renderHome()}
 $('#kidList').addEventListener('click',e=>{

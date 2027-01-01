@@ -47,6 +47,8 @@ button{font-family:inherit;cursor:pointer;border:0}
   background:linear-gradient(180deg,#1b6f6a 0%,#25a59c 60%,#7fd6c9 100%);color:#fff}
 #splash h1{font-size:calc(clamp(34px,10vw,52px)*var(--fs));margin:0;text-shadow:0 4px 0 rgba(0,0,0,.15)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);max-width:90vw;background:#263238;color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;font-size:15px;line-height:1.6;text-align:center;z-index:95;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+.kid-share{display:flex;align-items:center;gap:10px;margin:18px auto 24px;width:min(92%,460px);background:#fff;border:2px dashed #25a59c;border-radius:20px;padding:12px 16px;font-weight:800;font-size:calc(17px*var(--fs));color:var(--teal);text-align:right;box-shadow:0 4px 0 rgba(0,0,0,.06);cursor:pointer}
+.kid-share .e{font-size:28px;flex:none}.kid-share small{display:block;font-size:13px;font-weight:600;color:#5b6b6a}.kid-share:active{transform:scale(.98)}
 .ptr{position:fixed;top:-56px;left:50%;transform:translate(-50%,0);z-index:90;display:flex;align-items:center;gap:8px;background:#fff;color:var(--teal);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:transform .15s;opacity:0;pointer-events:none}
 .ptr.on{opacity:1;transition:none}.ptr b{font-size:22px;display:inline-block}.ptr.ready{background:#f5b62e;color:#3b2a14}
 .ptr.spin b{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
@@ -394,6 +396,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
     <div class="kf-btns"><button class="big-btn" data-f id="kfSave">حفظ ✔</button><button class="sbtn ghost" data-f id="kfCancel">إلغاء</button></div>
     <button class="kf-del" data-f id="kfDel" hidden>🗑️ امسح الطفل ده ونجومه</button>
   </div>
+  <button class="kid-share" data-f id="kidShare"><span class="e">📤</span><span>عايز تبعت التطبيق لحد؟<small>ابعته لأهل وأصحاب على الواتساب أو أي تطبيق</small></span></button>
 </section>
 
 <!-- Hifz (memorize a surah with Al-Husary) -->
@@ -504,7 +507,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='1.0.9';
+const VERSION='1.0.10';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -1935,6 +1938,7 @@ $('#kidList').addEventListener('click',e=>{
   const c=e.target.closest('.kid[data-id]');if(c)pickKid(c.dataset.id);
 });
 document.querySelectorAll('.kf-av').forEach(b=>b.onclick=()=>{kfG=b.dataset.g;document.querySelectorAll('.kf-av').forEach(x=>x.classList.toggle('on',x===b))});
+$('#kidShare').onclick=()=>{sfx.pop();shareApp()};
 $('#kfSave').onclick=()=>{
   const name=$('#kfName').value.trim();if(!name){$('#kfName').focus();$('#kfName').animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:300});return}
   if(kfEdit){const k=kids.find(x=>x.id===kfEdit);k.name=name;k.g=kfG;store.set('kids',kids);renderKids();return}

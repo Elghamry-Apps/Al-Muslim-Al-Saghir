@@ -1,4 +1,4 @@
-const CACHE='muslim-saghir-v1.0.5';
+const CACHE='muslim-saghir-v1.0.6';
 const MEDIA='msg-media-v1';   // narration + Quran recitation: kept across app updates
 const CORE=['./','index.html','pfx.js','badge3d.webp','manifest.json','icon3-192.png','icon3-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
@@ -17,7 +17,10 @@ self.addEventListener('fetch',e=>{
   }
   // Quran recitation: cache first, forever
   if(/everyayah\.com/.test(url.host)){
-    e.respondWith(caches.open(MEDIA).then(c=>c.match(req).then(hit=>hit||fetch(req).then(r=>{if(r.ok||r.type==='opaque')c.put(req,r.clone());return r}))));
+    e.respondWith(caches.open(MEDIA).then(c=>c.match(url.href).then(hit=>{
+      if(hit&&hit.type!=='opaque')return hit;
+      // fetch with CORS: an opaque copy would take ~7 MB of the phone's storage quota each
+      return fetch(url.href,{mode:'cors'}).then(r=>{if(r.ok)c.put(url.href,r.clone());return r}).catch(()=>hit||fetch(req));})));
     return;
   }
   // app pages: network first so updates arrive automatically

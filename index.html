@@ -499,7 +499,7 @@ body.tv :focus{outline:7px solid var(--gold);outline-offset:6px;transform:scale(
 
 <script>
 'use strict';
-const VERSION='1.0.5';
+const VERSION='1.0.6';
 var SCENE_FX=[],sceneFxTimers=[];
 const PFX_WATER=['#031a3a','#06386e','#0b5fa8','#1a8ae0','#3fb0f5','#86d4ff','#d4f1ff'];
 const BFLY=[{n:'butterfly',x:610,y:150,o:{palette:['#2a0a05','#5a1a08','#a8400c','#e8781a','#ffb03c','#ffe08a','#ffffff']}},{n:'butterfly',x:290,y:190,o:{seed:7,palette:['#2a0518','#5a0a36','#a01a64','#e0408f','#ff7ab8','#ffc4e0','#ffffff']}}];
@@ -570,7 +570,7 @@ function pickVoice(){
   const vs=speechSynthesis.getVoices();
   arVoice=vs.find(v=>/ar[-_]EG/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null;
   const vi=$('#voiceInfo');
-  if(vi)vi.textContent=arVoice?('الصوت المستخدم: '+arVoice.name):'لا يوجد صوت عربي على هذا الجهاز — سجّل بصوتك أو اقرأ للطفل';
+  if(vi)vi.textContent='الدروس متسجّلة بصوت حقيقي. ده احتياطي بس لو جملة صوتها مش موجود'+(arVoice?'':' (مفيش صوت عربي على الجهاز ده)');
 }
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function stopAll(){
@@ -2277,16 +2277,22 @@ async function dlState(){try{const c=await caches.open(MEDIA),ks=await c.keys();
 let dlRun=false;
 $('#dlBtn').onclick=async()=>{
   if(dlRun||!('caches' in window))return;
-  if(!navigator.onLine){$('#dlInfo').textContent='محتاج نت عشان ننزّل الدروس 📶';return}
   dlRun=true;$('#dlBtn').disabled=true;
-  try{
-    const idx=await (await fetch('audio/index.json',{cache:'no-store'})).json();
-    const urls=[...idx.map(k=>'audio/'+k+'.mp3'),...allMedia()],c=await caches.open(MEDIA);let done=0,fail=0;
-    const one=async u=>{try{if(!(await c.match(u))){const r=await fetch(u,u.startsWith('http')?{mode:'no-cors'}:{});if(r.ok||r.type==='opaque')await c.put(u,r);else fail++}}catch(e){fail++}done++;$('#dlInfo').textContent=`بننزّل… ${AR(done)} من ${AR(urls.length)}`};
-    for(let i=0;i<urls.length;i+=6)await Promise.all(urls.slice(i,i+6).map(one));
+  try{try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist()}catch(e){}
+    const c=await caches.open(MEDIA);
+    let idx=null;try{idx=await (await fetch('audio/index.json',{cache:'no-store'})).json()}catch(e){}
+    if(!idx){$('#dlInfo').textContent='محتاج نت عشان نشوف لو فيه دروس جديدة 📶';throw 0}
+    const urls=[...idx.map(k=>new URL('audio/'+k+'.mp3',location.href).href),...allMedia()];
+    // what's missing (old copies of the recitation saved the heavy way get replaced)
+    const miss=[];for(const u of urls){const r=await c.match(u);if(!r||r.type==='opaque')miss.push(u)}
+    if(!miss.length){$('#dlInfo').textContent='✔ الدروس كلها متنزّلة على الموبايل، ومفيش حاجة جديدة';store.set('dlDone',VERSION);$('#dlBtn').textContent='حدّث';throw 0}
+    if(!navigator.onLine){$('#dlInfo').textContent=`فاضل ${AR(miss.length)} ملف، ومحتاج نت عشان ننزّلهم 📶`;throw 0}
+    let done=0,fail=0;
+    const one=async u=>{try{const r=await fetch(u,{mode:'cors'});if(r.ok)await c.put(u,r);else fail++}catch(e){fail++}done++;$('#dlInfo').textContent=`بننزّل الجديد… ${AR(done)} من ${AR(miss.length)}`};
+    for(let i=0;i<miss.length;i+=6)await Promise.all(miss.slice(i,i+6).map(one));
     $('#dlInfo').textContent=fail?`اتنزّل معظمها، وفاضل ${AR(fail)} — المس «نزّل» تاني`:'✔ اتنزّلت الدروس كلها، وتقدر تستخدمها من غير نت';
     if(!fail){store.set('dlDone',VERSION);$('#dlBtn').textContent='حدّث'}
-  }catch(e){$('#dlInfo').textContent='حصلت مشكلة في التنزيل، جرّب تاني'}
+  }catch(e){if(e!==0)$('#dlInfo').textContent='حصلت مشكلة في التنزيل، جرّب تاني'}
   dlRun=false;$('#dlBtn').disabled=false;
 };
 if(store.get('dlDone',null)){$('#dlInfo').textContent='✔ الدروس متنزّلة على الموبايل. المس «حدّث» لتنزيل الدروس الجديدة';$('#dlBtn').textContent='حدّث'}
